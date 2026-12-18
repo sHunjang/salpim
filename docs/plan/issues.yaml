@@ -1,0 +1,129 @@
+# 작업 계획의 단일 출처.
+# scripts/gh_bootstrap.py가 이 파일을 읽어 GitHub 라벨·마일스톤·이슈·프로젝트를 만든다.
+# - 이미 있는 항목은 건너뛴다 (이름·제목이 같으면 같은 것으로 본다).
+# - 이 파일에서 항목을 지워도 GitHub에서는 지워지지 않는다 (삭제 기능 없음).
+# - 대상 레포 이름은 여기 쓰지 않는다. 스크립트 한 곳에서만 정의한다.
+# - 2주차 이후 이슈는 해당 주가 시작될 때 추가한다.
+
+project:
+  title: Compliance Assistant
+  visibility: private
+
+labels:
+  - { name: "type:feat",          color: "1D76DB", description: "새 기능" }
+  - { name: "type:chore",         color: "C5DEF5", description: "환경·설정·운영" }
+  - { name: "type:docs",          color: "0E8A16", description: "문서" }
+  - { name: "type:bug",           color: "D73A4A", description: "버그" }
+  - { name: "area:data",          color: "5319E7", description: "데이터 수집·정제" }
+  - { name: "area:rag",           color: "006B75", description: "청킹·검색·생성" }
+  - { name: "area:eval",          color: "FBCA04", description: "평가셋·지표·오류 분석" }
+  - { name: "area:security",      color: "B60205", description: "인증·권한·마스킹·인젝션 방어" }
+  - { name: "area:training",      color: "D93F0B", description: "합성 데이터·LoRA" }
+  - { name: "area:deploy",        color: "0052CC", description: "Docker·CI·배포" }
+  - { name: "hand-written",       color: "F9D0C4", description: "핵심 로직: 사용자가 직접 작성, Claude는 힌트와 리뷰만" }
+  - { name: "needs-verification", color: "FEF2C0", description: "공식 문서·실제 호출로 확인이 필요함" }
+
+# due_on은 날짜 문자열 (YYYY-MM-DD). 스크립트에서 파싱해 GitHub 형식으로 바꾼다.
+milestones:
+  - { title: "1주차: 환경·법령 RAG Baseline",       due_on: "2026-12-23" }
+  - { title: "2주차: 검색 개선·결정례·인용 검증",   due_on: "2026-12-30" }
+  - { title: "3주차: 인증·관리자·보안",             due_on: "2027-01-06" }
+  - { title: "4주차: 문서 점검·도구 라우팅",        due_on: "2027-01-13" }
+  - { title: "5주차: LoRA·전후 비교",               due_on: "2027-01-20" }
+  - { title: "6주차: 배포·CI·문서화",               due_on: "2027-01-28" }
+
+# 이슈는 이 순서대로 만든다 (번호가 생성 순서를 따르도록).
+# 본문은 summary + acceptance(체크리스트)로 스크립트가 조립한다.
+issues:
+  - title: "레포 뼈대와 운영 규칙"
+    labels: ["type:chore"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: >-
+      폴더 구조, 템플릿, docs 골격, 슬래시 커맨드, .env 보호 설정을 만든다.
+      부트스트랩 때 커밋하지 않은 CLAUDE.md, 구성도 이미지, .claude/settings.json도 이 PR에 포함한다.
+    acceptance:
+      - "폴더 구조: src/compliance_assistant/{api/routes,core,db,ingest,rag,checkers,routing,security}, config/checklists, eval/{dataset,reports}, training/{synth,lora,convert}, data/{raw,processed}, deploy, scripts, tests/{unit,security}, docs, .github/workflows"
+      - ".gitignore가 .env, data/raw/*, data/processed/*, models/, adapters/, *.gguf, chroma_db/, uploads/, .claude/settings.local.json을 무시하는지 git check-ignore로 확인"
+      - ".env.example: 변수 이름만 있고 값은 비어 있음"
+      - ".github/PULL_REQUEST_TEMPLATE.md와 .github/ISSUE_TEMPLATE/"
+      - "docs/ 골격 (tech-decisions, architecture, data-sources, evaluation, security, trouble-shooting, interview-prep)"
+      - "docs/architecture.md에 구성도 삽입과 CLAUDE.md의 '구성도 v0.1과의 차이' 목록"
+      - "docs/tech-decisions.md에 설치한 플러그인 3개의 선택 이유를 한 줄씩 기록"
+      - "슬래시 커맨드 start-issue, open-pr, after-merge (형식은 공식 문서로 확인)"
+      - ".claude/settings.local.json으로 .env의 Read·Edit·Write deny, 실제로 막히는지 확인한 결과 기록"
+      - "README 골격 갱신"
+      - "CLAUDE.md, docs/system-architecture.png, .claude/settings.json 포함"
+
+  - title: "uv 환경 구성"
+    labels: ["type:chore"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "uv와 Python 3.12로 src 레이아웃 프로젝트 환경을 만들고, 환경 점검 스크립트와 import 테스트를 추가한다."
+    acceptance:
+      - "pyproject.toml: Python 3.12, src 레이아웃(src/compliance_assistant), 의존성 그룹 dev(pytest, ruff)와 train(mlx-lm, 맥 전용)"
+      - "Ruff 설정: line-length 100, 규칙 E, F, I, B, UP"
+      - "scripts/check_env.py: Python 버전, 아키텍처, MLX 장치, 메모리 출력"
+      - "tests/unit/test_import.py 통과"
+      - "pyright 본체 설치와 pyright-lsp 플러그인이 .venv를 인식하는지 확인"
+      - "docs/tech-decisions.md 001(로컬 LLM 크기), 002(uv)"
+
+  - title: "데이터 출처 확인과 data-sources.md"
+    labels: ["type:docs", "area:data", "needs-verification"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "CLAUDE.md의 '이전 시도에서 확인한 사실'을 실제 호출로 다시 확인하고, 데이터 이용 조건을 확인해 문서로 남긴다."
+    acceptance:
+      - "법령(target=law), 결정문(target=ppc), 판례(target=prec)의 목록·본문 호출을 각각 1회 이상 확인"
+      - "법령ID 3개(개인정보 보호법, AI 기본법, 같은 법 시행령)가 맞는지 확인"
+      - "이전 기록과 다른 점이 있으면 표로 정리"
+      - "법제처 데이터 이용 조건(라이선스), 호출 한도, 연혁 API 접근 가능 여부: 확인한 것과 확인하지 못한 것을 구분해 기록"
+      - "문서·출력에 OC와 *Link 값이 없음"
+
+  - title: "법령 수집 스크립트"
+    labels: ["type:feat", "area:data"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "법령ID로 고정한 법령의 목록·본문을 수집해 data/raw에 저장한다."
+    acceptance:
+      - "법령ID로 본문 수집 (이름 검색의 첫 결과를 쓰지 않음)"
+      - "응답 캐시, 호출 간격 1초 이상"
+      - "저장본과 출력에서 *Link 필드 제거"
+      - "SSL: 인증서 검증을 끄지 않고 시스템 인증서로 동작하는 방법을 검증해 적용"
+      - "OC는 .env에서 읽고 로그·예외 메시지에 남기지 않음"
+      - "단위 테스트 (네트워크 없이, 가짜 응답 사용)"
+
+  - title: "조문 단위 청킹"
+    labels: ["type:feat", "area:rag", "hand-written"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "법령 본문 JSON을 조문 단위 청크로 바꾼다. 핵심 로직은 사용자가 직접 작성한다."
+    acceptance:
+      - "전문(장·절) 제목을 메타데이터로 부착"
+      - "항·호·목 평탄화 (항이 list인 경우와 dict인 경우 모두 처리)"
+      - "삭제 조문 제외"
+      - "개정 태그 분리"
+      - "긴 조문 분할: max_chars 임시 1200, 조각 chunk_id에 #순번"
+      - "인용용 (law_id, article_no, branch_no) 유지"
+      - "단위 테스트"
+
+  - title: "평가셋 JSON 형식과 20문항 이상"
+    labels: ["type:feat", "area:eval", "hand-written"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "법령 질의응답 평가셋의 JSON 형식을 정하고 초안 20문항 이상을 작성한다."
+    acceptance:
+      - "형식 정의: 질문, 정답 조문(law_id, article_no, branch_no), 범위 밖 여부 등"
+      - "20문항 이상, 범위 밖(거절해야 하는) 문항 포함"
+      - "형식 검증 테스트"
+
+  - title: "Baseline RAG와 점수"
+    labels: ["type:feat", "area:rag", "needs-verification"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "임베딩 + 벡터 검색만으로 Baseline을 만들고 평가셋으로 Recall@k를 잰다."
+    acceptance:
+      - "임베딩 모델 후보의 라이선스·한국어 지원 확인 결과 기록"
+      - "chromadb, sentence-transformers의 Python 3.12 호환 확인"
+      - "Recall@k 점수를 docs/evaluation.md 전후 비교표에 기록"
+
+  - title: "오류 분석 리포트"
+    labels: ["type:docs", "area:eval"]
+    milestone: "1주차: 환경·법령 RAG Baseline"
+    summary: "Baseline에서 틀린 문항을 유형별로 나누고 2주차 개선 방향을 정한다."
+    acceptance:
+      - "eval/reports에 실패 문항의 유형 분류 (검색 실패, 청킹 문제, 평가셋 문제 등)"
+      - "2주차 검색 개선 우선순위 제안"

@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────
+# 비밀 정보: 공개 레포이므로 가장 먼저 막는다
+# ─────────────────────────────────────────────
+.env
+# .env.local, .env.prod 같은 변형도 막되, 변수 이름만 담은 예시 파일은 올린다
+.env.*
+!.env.example
+# 인증서·개인키가 실수로 들어오는 것을 막는다
+*.pem
+*.key
+
+# Claude Code 개인 설정 (.env deny 규칙 등, 이 PC 전용)
+.claude/settings.local.json
+
+# ─────────────────────────────────────────────
+# 데이터: 수집 원문은 레포에 올리지 않고 재배포하지 않는다
+# 폴더 구조는 남기기 위해 .gitkeep만 예외로 둔다
+# ─────────────────────────────────────────────
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+uploads/
+
+# ─────────────────────────────────────────────
+# 모델·인덱스: 용량이 크고 다시 만들 수 있는 산출물
+# ─────────────────────────────────────────────
+models/
+adapters/
+*.gguf
+*.safetensors
+chroma_db/
+
+# ─────────────────────────────────────────────
+# Python·도구 캐시
+# ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS·에디터
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
