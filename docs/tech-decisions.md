@@ -9,8 +9,43 @@
 
 | 번호 | 제목 | 상태 |
 |---|---|---|
-| 001 | 로컬 LLM 크기 (3~4B 4bit 기본, 7~8B 비교용) | 예정 (#2) |
-| 002 | 패키지·환경 관리 uv | 예정 (#2) |
+| 001 | 로컬 LLM 크기 (3~4B 4bit 기본, 7~8B 비교용) | 결정 (2026-12-21) |
+| 002 | 패키지·환경 관리 uv | 결정 (2026-12-21) |
+
+### 001 · 로컬 LLM 크기: 3~4B 4bit 기본, 7~8B는 비교용
+
+**측정값** (`scripts/check_env.py`, 2026-12-21, MacBook M3 Pro)
+- 통합 메모리 18.00 GiB, MLX가 알려 준 **GPU 권장 작업 메모리 13.32 GiB** (`max_recommended_working_set_size`)
+- `iogpu.wired_limit_mb = 0` (OS 기본값, 바꾸지 않는다)
+
+**판단 근거** (아래 크기는 "파라미터 수 × 비트" 계산에 따른 **추정**이다. 실제 사용량은 5주차에 모델별로 잰다)
+- 4bit 가중치는 대략 파라미터당 0.5바이트에 양자화 부가 정보가 더해진다. 4B는 약 2GB대, 8B는 약 4GB대로 추정한다.
+- 13.32 GiB 안에는 가중치 말고도 들어갈 것이 많다.
+  - KV 캐시: RAG는 검색한 조문을 길게 넣으므로 문맥이 길어지고, 그만큼 커진다.
+  - 임베딩·리랭커 모델
+  - LoRA 학습 때의 활성값·그래디언트·옵티마이저 상태
+- 같은 통합 메모리를 OS, VS Code, 브라우저와 나눠 쓴다.
+- 그래서 학습(5주차)까지 여유가 남는 **3~4B 4bit를 기본**으로 하고, **7~8B는 추론 품질 비교용**으로만 쓴다.
+
+**대안**
+- 7~8B를 기본으로: 품질은 나을 수 있지만, 긴 문맥 + 학습에서 메모리가 빠듯하다.
+- 1B 이하: 메모리는 넉넉하지만 한국어 법령 문장 이해가 부족할 가능성이 크다 (미확인).
+
+**미확인 (정하지 않음)**: 구체적인 모델 이름, 한국어 성능, 라이선스, 모델별 실제 메모리. 후보 2~3개는 공식 모델 카드로 확인한 뒤 정한다.
+
+### 002 · 패키지·환경 관리: uv
+
+- **선택**: uv 0.13.15. Python 3.12도 uv가 설치·관리한다. 빌드 백엔드는 `uv_build`, 의존성 그룹은 `dev`(pytest, ruff)와 `train`(mlx-lm).
+- **대안**: pip + venv (잠금 파일이 없어 재현성이 약함), Poetry (그룹·잠금은 있으나 Python 버전 관리는 별도 도구 필요), conda (과학 패키지엔 강하지만 무겁고, 이 프로젝트에는 필요 없음).
+- **이유**
+  - 도구 하나로 Python 설치, 가상환경, 의존성 잠금(`uv.lock`), 실행(`uv run`)을 모두 한다.
+  - 의존성 그룹은 표준(PEP 735) `[dependency-groups]` 형식이다.
+  - 스크립트 인라인 의존성(PEP 723)도 지원해서 `gh_bootstrap.py`를 가상환경 없이 돌릴 수 있었다.
+  - 설치가 빠르다.
+- **버전 전략**: `pyproject.toml`에는 하한(`>=`)만 적고, 정확한 버전은 커밋된 `uv.lock`이 고정한다 (애플리케이션이라 재현성이 우선).
+- **주의**
+  - `uv.lock`은 uv 전용 형식이다.
+  - 그냥 `uv sync`를 하면 지정하지 않은 그룹(`train`)의 패키지를 **지운다**. `train`이 필요하면 `uv sync --group train`으로 설치한다. `uv run`은 지우지 않는다.
 
 ## 개발 도구·운영 결정
 
@@ -47,3 +82,14 @@
 - 선택: `start-issue`, `open-pr`, `after-merge`를 `.claude/skills/<이름>/SKILL.md`로. 모두 `disable-model-invocation: true`.
 - 대안: `.claude/commands/*.md` (여전히 동작하지만, 공식 문서는 새 작업에 스킬을 권장).
 - 이유: 스킬은 보조 파일을 둘 수 있다. git·GitHub 상태를 바꾸는 작업이라 사용자가 입력할 때만 실행되게 했고, 확인 없이 실행되는 `allowed-tools`에는 읽기 명령만 넣었다.
+
+### 2026-12-21 · MLX(`train` 그룹)는 필요할 때만 설치
+- 선택: `uv sync --group train`으로 필요할 때만 설치한다. 기본 그룹은 `dev`만.
+- 대안: `[tool.uv] default-groups = ["dev", "train"]`로 맥에서 항상 설치.
+- 이유: 1~4주차에는 MLX를 쓰지 않는다. `train`은 의존 패키지 38개(Metal 라이브러리 약 79MiB 포함)라 기본 설치를 가볍게 둔다. Linux(CI·Docker)에서는 플랫폼 조건(`sys_platform == 'darwin' and platform_machine == 'arm64'`)으로 어차피 건너뛴다.
+
+### 2026-12-21 · pyright 본체는 Homebrew로 설치
+- 선택: `brew install pyright` (1.1.414, MIT). 프로젝트 쪽 설정은 `pyproject.toml`의 `[tool.pyright]`(`venvPath`, `venv=".venv"`).
+- 대안: `dev` 그룹에 넣기(`.venv/bin`은 가상환경을 켜야 PATH에 잡힘), `uv tool install`(설치 위치 `~/.local/bin`이 이 맥의 PATH에 없음).
+- 이유: pyright-lsp 플러그인은 `pyright-langserver`를 **PATH에서** 찾는다. Homebrew의 `/opt/homebrew/bin`은 PATH에 있다. 확인 결과 셸에 다른 가상환경이 켜져 있어도 프로젝트 `.venv`를 기준으로 검사한다.
+- 한계: 시스템 전역 설치라 다른 PC에서는 따로 설치해야 한다. CI에서 타입 검사를 하게 되면 그때 `dev` 그룹 추가를 다시 검토한다.
