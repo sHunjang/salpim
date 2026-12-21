@@ -22,7 +22,6 @@ import argparse
 import json
 import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 
 import yaml
@@ -74,12 +73,9 @@ def load_plan(path: Path) -> dict:
     label_names = {label["name"] for label in plan["labels"]}
     milestone_titles = {m["title"] for m in plan["milestones"]}
     errors = []
-    for m in plan["milestones"]:
-        try:
-            # 날짜는 문자열로 비교하지 않고 파싱해서 검증한다 (CLAUDE.md 규칙).
-            date.fromisoformat(m["due_on"])
-        except (ValueError, TypeError):
-            errors.append(f"마일스톤 날짜 형식 오류: {m['title']} → {m['due_on']!r}")
+    if len(milestone_titles) != len(plan["milestones"]):
+        # 마일스톤도 제목으로 기존 것을 찾으므로, 제목이 겹치면 하나는 영영 안 만들어진다.
+        errors.append("마일스톤 제목 중복")
     titles_seen = set()
     for issue in plan["issues"]:
         if issue["title"] in titles_seen:
@@ -151,21 +147,11 @@ def sync_milestones(repo: str, milestones: list[dict], dry_run: bool) -> None:
         if m["title"] in existing:
             print(f"  = 마일스톤 있음: {m['title']}")
             continue
-        # GitHub API는 마감일을 ISO 8601 시각으로 받는다. 날짜만 있으므로 UTC 자정으로 보낸다.
-        # (주의) UI에 표시되는 날짜가 하루 어긋나는지는 실제 생성 후 확인이 필요하다.
-        due_on = f"{date.fromisoformat(m['due_on']).isoformat()}T00:00:00Z"
-        print(f"  + 마일스톤 생성: {m['title']} (마감 {m['due_on']})")
+        # 마감일(due_on)은 보내지 않는다. API로 넣은 날짜가 하루 앞당겨 저장되는 문제가 있어
+        # 쓰지 않기로 했다 (docs/trouble-shooting.md 2026-12-18). 일정의 기준은 CLAUDE.md "일정".
+        print(f"  + 마일스톤 생성: {m['title']}")
         if not dry_run:
-            gh(
-                "api",
-                "--method",
-                "POST",
-                f"repos/{repo}/milestones",
-                "-f",
-                f"title={m['title']}",
-                "-f",
-                f"due_on={due_on}",
-            )
+            gh("api", "--method", "POST", f"repos/{repo}/milestones", "-f", f"title={m['title']}")
 
 
 def sync_project(repo: str, spec: dict, dry_run: bool) -> int | None:
@@ -266,7 +252,13 @@ def sync_issues(repo: str, issues: list[dict], project_number: int | None, dry_r
             "--format",
             "json",
         )["items"]
-        in_project = {(it.get("content") or {}).get("url") for it in items} - {None}
+        # 초안(draft) 항목은 content에 url이 없다. 조건문으로 걸러야 타입 검사기가
+        # "여기부터는 None이 아니다"를 알아듣는다 (집합 빼기 `- {None}`로는 타입이 좁혀지지 않음).
+        # 이름을 item_url로 둔 이유: 컴프리헨션 안의 :=는 바깥 함수 변수로 새어 나가므로,
+        # 아래 루프의 url과 겹치지 않게 한다.
+        in_project = {
+            item_url for it in items if (item_url := (it.get("content") or {}).get("url"))
+        }
 
     for issue in issues:
         url = existing.get(issue["title"])
