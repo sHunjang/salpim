@@ -158,7 +158,8 @@
 - 진행: **Step 1 완료** (2026-12-18). 부트스트랩 커밋 `87a9ab5`를 main에 푸시, 기본 브랜치 main 확인. 다음은 Step 2(`gh_bootstrap.py --dry-run` → 승인 → 실행). 미커밋(이슈 #1 PR 대상): CLAUDE.md, 구성도 이미지, `.claude/settings.json`, `docs/interview-prep.md`.
 - 진행: Step 2 실행 (2026-12-18). 라벨 12, 마일스톤 6, 이슈 #1~#8, 프로젝트 **#7** "Compliance Assistant"(private, salpim 연결, 8개 항목 Todo). 재실행 멱등 확인(재연결 오류 없음). **문제: 마일스톤 마감일이 하루 앞당겨 저장됨**(`T00:00:00Z`로 보냄 → 12-22 등) → **사용자 결정: 마일스톤 마감일을 쓰지 않는다**(6개 모두 `due_on=null`로 제거 완료). 일정은 이 문서의 "일정"이 기준. 이슈 #1 PR에서 `issues.yaml`의 `due_on`과 스크립트의 마감일 처리를 제거하고, `trouble-shooting.md`에 기록. 프로젝트 워크플로: GraphQL에 활성화·설정 mutation 없음(삭제만 있음) → UI에서 설정. Auto-add는 사용자가 UI에서 켬. In Progress 전환은 `start-issue`에서 `gh project item-edit`로 처리 예정.
 - 진행: **Step 2 완료** (2026-12-18). 다음은 Step 3: 이슈 #1 `start-issue`.
-- 진행: 이슈 #1 작업 (2026-12-18 ~ 12-21, 브랜치 `chore/1-repo-skeleton`, 보드 In Progress). 묶음 A(.env 보호·폴더 뼈대) · B(GitHub 템플릿) · C(스킬 3개) · D(architecture·tech-decisions·trouble-shooting) · E(data-sources·evaluation·security) · F-1(마감일 제거·README)·F-2(이 문서 정리) 작성·리뷰 완료. 커밋·PR 전. 남은 확인: 이슈·PR 템플릿의 웹 화면, 스킬이 `/` 메뉴에 뜨는지(VS Code·CLI), security-guidance가 실제 레포 커밋에서 도는지.
+- 진행: 이슈 #1 작업 (2026-12-18 ~ 12-21, 브랜치 `chore/1-repo-skeleton`, 보드 In Progress). 묶음 A(.env 보호·폴더 뼈대) · B(GitHub 템플릿) · C(스킬 3개) · D(architecture·tech-decisions·trouble-shooting) · E(data-sources·evaluation·security) · F-1(마감일 제거·README)·F-2(이 문서 정리) 작성·리뷰 완료.
+- 진행: **이슈 #1 완료** (2026-12-21). 커밋 4개 → PR #9(`/open-pr` 스킬로 생성) → 사용자가 웹에서 merge commit(`44b2125`) → `/after-merge 1`로 정리, 이슈 CLOSED·보드 Done. 스킬 3개 실전 동작 확인(Context 자동 실행, 머지 전 중단 포함). 원격 브랜치 `origin/chore/1-repo-skeleton`은 남김(스킬은 원격을 지우지 않음). 면접 질문 3개 모범 답안을 `docs/interview-prep.md`에 추가. 이 두 파일 변경은 #2 브랜치의 첫 커밋에 포함. 후속: `/open-pr` 안전 검사가 자기 정규식과 security.md 설명을 오탐하므로 패턴을 좁힌다. 다음은 이슈 #2 uv 환경. 남은 확인: 이슈·PR 템플릿의 웹 화면, 스킬이 `/` 메뉴에 뜨는지(VS Code·CLI), security-guidance가 실제 레포 커밋에서 도는지.
 
 ## 확인 필요 항목 (추측 금지)
 - 로컬 LLM 후보 2~3개의 한국어 성능·라이선스·메모리
