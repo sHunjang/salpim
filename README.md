@@ -8,7 +8,7 @@
 
 ## 현재 상태
 
-2026-12-18 기준으로 레포 초기 세팅 단계입니다. 아래 기능은 모두 **예정**입니다.
+2026-12-21 기준: 레포 뼈대와 운영 규칙을 구성했습니다 (#1). 아래 기능은 모두 **예정**입니다.
 
 | 기능 | 상태 |
 |---|---|
@@ -28,7 +28,19 @@
 
 ## 문서
 
-- 구성도 (v0.1 초안): `docs/system-architecture.png` (이슈 #1에서 추가 예정)
-- 작업 계획: [`docs/plan/issues.yaml`](docs/plan/issues.yaml)
+- [아키텍처](docs/architecture.md): 구성도(v0.1 초안)와, 구성도와 현재 결정의 차이
+- [기술 결정](docs/tech-decisions.md): 무엇을 왜 골랐는지
+- [데이터 출처](docs/data-sources.md): 공식 출처, 수집 원칙, 미확인 항목
+- [평가](docs/evaluation.md): 지표와 전후 비교표
+- [보안](docs/security.md): 비밀 정보 보호와 서비스 보안 계획
+- [트러블슈팅](docs/trouble-shooting.md): 겪은 문제와 해결
+- [면접 대비](docs/interview-prep.md): 단계별 질문과 모범 답안
+- [작업 계획](docs/plan/issues.yaml): 라벨·마일스톤·이슈의 단일 출처
+
+## 작업 방식
+
+- 이슈 1개 → 브랜치(`type/N-slug`) 1개 → PR 1개. PR은 웹에서 "Create a merge commit"으로 병합합니다.
+- Claude Code 스킬로 흐름을 맞춥니다: `/start-issue N` → 작업 → `/open-pr` → (병합) → `/after-merge N`.
+- 공개 레포이므로 키, 인증값, 수집 원문, 회사 이름은 커밋하지 않습니다. 자세한 장치는 [보안](docs/security.md)에 있습니다.
 
 설치·실행 방법은 기능이 만들어지는 대로 추가합니다.
