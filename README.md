@@ -43,4 +43,18 @@
 - Claude Code 스킬로 흐름을 맞춥니다: `/start-issue N` → 작업 → `/open-pr` → (병합) → `/after-merge N`.
 - 공개 레포이므로 키, 인증값, 수집 원문, 회사 이름은 커밋하지 않습니다. 자세한 장치는 [보안](docs/security.md)에 있습니다.
 
-설치·실행 방법은 기능이 만들어지는 대로 추가합니다.
+## 개발 환경
+
+필요한 것: [uv](https://docs.astral.sh/uv/). Python 3.12는 uv가 설치합니다. 학습용 MLX는 Apple Silicon 맥에서만 설치됩니다.
+
+```bash
+uv sync                                  # .venv 생성 + 기본 의존성 + dev 그룹(pytest, ruff)
+uv run pytest -q                         # 테스트
+uv run ruff check . && uv run ruff format --check .
+uv run python scripts/check_env.py       # Python·메모리·MLX 장치 점검
+uv sync --group train                    # 학습용 MLX가 필요할 때만 (그냥 uv sync는 이를 다시 지움)
+```
+
+타입 검사는 시스템에 설치한 pyright를 씁니다 (`brew install pyright`, 설정은 `pyproject.toml`의 `[tool.pyright]`).
+
+서비스 실행 방법은 기능이 만들어지는 대로 추가합니다.

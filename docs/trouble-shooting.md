@@ -38,3 +38,24 @@
 - **원인**: Claude Code 공식 문서에 따르면 파일 권한은 `Read(...)`와 `Edit(...)` 규칙으로만 판단한다. `Write(...)`는 문법상 받아들여지지만 매칭되지 않는다.
 - **해결**: `Read(.env)`, `Edit(.env)` 두 규칙만 두었다. Write 도구, Bash 리다이렉션(`> .env`), `cat .env`가 모두 막히는 것을 시험으로 확인했다.
 - **배운 점**: 설정 파일은 "오류가 안 나는 것"과 "실제로 동작하는 것"이 다르다. 보안 설정은 반드시 막히는지 시험해서 확인한다.
+
+## 2026-12-21 · pyright-lsp 플러그인이 동작할 수 없는 상태 (본체 없음)
+
+- **증상**: 플러그인은 설치돼 있었지만 `which pyright-langserver`가 아무것도 찾지 못했다. 실패 화면을 직접 본 것은 아니고, 설정을 읽어 동작할 수 없는 상태임을 확인했다.
+- **원인**: 플러그인 설정(`plugin.json`)을 읽어 보니 `pyright-langserver --stdio`를 실행하는데, 이 명령을 **PATH에서** 찾는다. pyright 본체가 없었고, `uv tool install`의 설치 위치(`~/.local/bin`)는 이 맥의 PATH에 없었다.
+- **해결**: `brew install pyright`로 PATH에 있는 `/opt/homebrew/bin`에 설치했다. `pyproject.toml`의 `[tool.pyright]`로 프로젝트 `.venv`를 지정했다. LSP로 `mlx.core` 정의 찾기와 `yaml` hover가 동작하는 것을 확인했다.
+- **배운 점**: 플러그인·확장이 외부 명령에 기대면 "그 명령을 어디서 찾는가(PATH)"부터 확인한다. 설치했다는 사실과 찾을 수 있다는 사실은 다르다.
+
+## 2026-12-21 · 셸의 `VIRTUAL_ENV`가 다른 프로젝트 가상환경을 가리킴
+
+- **증상**: `uv run`마다 "`VIRTUAL_ENV=…/whytrace/…/.venv` does not match the project environment path `.venv` and will be ignored" 경고.
+- **원인**: 터미널에 다른 프로젝트의 가상환경이 켜진 채로 남아 있었다.
+- **해결**: uv는 경고만 하고 프로젝트 `.venv`를 쓴다 (`check_env.py` 출력의 실행 파일 경로로 확인). 경고를 없애려면 그 터미널에서 `deactivate`. pyright도 `[tool.pyright]` 설정 덕분에 프로젝트 `.venv`를 본다.
+- **배운 점**: "어느 Python으로 돌았는가"는 출력으로 확인한다. 그래서 `check_env.py`가 실행 파일 경로와 가상환경 여부를 출력하게 했다.
+
+## 2026-12-21 · 그냥 `uv sync`를 하면 MLX가 지워짐
+
+- **증상**: `uv sync --group train`으로 MLX를 설치한 뒤, `uv sync --dry-run`을 보니 mlx·mlx-lm 등 38개 패키지가 제거 대상이었다.
+- **원인**: `uv sync`는 환경을 잠금 파일의 **지정한 그룹과 정확히 맞춘다**(기본은 `dev`만). 지정하지 않은 `train` 그룹의 패키지는 지운다. 반면 `uv run`은 빠진 것만 채우고 지우지 않는다.
+- **해결**: MLX가 필요할 때는 항상 `uv sync --group train`을 쓴다 (기본 설치에 넣지 않기로 결정, tech-decisions 참고).
+- **배운 점**: 동기화 도구는 "추가"만 하는지 "정확히 맞추는지(지움 포함)"를 먼저 확인한다. 그래서 `--dry-run`으로 미리 본다.
