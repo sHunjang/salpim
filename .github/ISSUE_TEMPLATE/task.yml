@@ -1,0 +1,35 @@
+# 작업 이슈 양식 (GitHub issue forms).
+# docs/plan/issues.yaml과 같은 구조(요약 + 수락 기준)로 맞춘다.
+# 계획된 이슈는 보통 scripts/gh_bootstrap.py로 만들고, 이 양식은 웹에서 직접 등록할 때 쓴다.
+name: 작업
+description: 기능·설정·문서 작업 (요약과 수락 기준)
+body:
+  - type: markdown
+    attributes:
+      value: |
+        라벨은 등록 후 직접 붙인다: `type:*` 1개, `area:*` 0~1개, 필요하면 `hand-written`, `needs-verification`.
+        **키·OC·수집 원문·회사 이름을 적지 않는다** (공개 레포).
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 요약
+      description: 무엇을, 왜 하는가
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 수락 기준
+      description: 끝났다고 판단할 기준. 확인 가능한 문장으로 쓴다.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 참고 (선택)
+      description: 관련 문서, 확인이 필요한 사실, 대안

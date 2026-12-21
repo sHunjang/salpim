@@ -1,0 +1,40 @@
+# 버그 보고 양식 (GitHub issue forms).
+# labels의 type:bug는 레포에 이미 있는 라벨이어야 붙는다 (없으면 조용히 빠짐).
+name: 버그
+description: 예상과 다르게 동작하는 것
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **로그·출력을 붙일 때 키, OC, `*Link` 값, 업로드 원문, 개인정보, 회사 이름을 지운다** (공개 레포).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 무슨 일이 일어났나
+      description: 실제 결과
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 재현 방법
+      description: 실행한 명령과 순서
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 환경 (선택)
+      description: OS, Python 버전, 브랜치·커밋, 관련 이슈 번호
