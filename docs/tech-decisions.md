@@ -33,6 +33,49 @@
 
 **미확인 (정하지 않음)**: 구체적인 모델 이름, 한국어 성능, 라이선스, 모델별 실제 메모리. 후보 2~3개는 공식 모델 카드로 확인한 뒤 정한다.
 
+#### 후보 조사 (2026-12-21)
+
+표기 원칙: 레포·문서에 회사 이름을 쓰지 않는다는 규칙에 따라 **모델 ID만** 적고 개발사 이름은 쓰지 않는다 (사용자 결정, 2026-12-21).
+라이선스·파라미터 수·MLX 4bit 파일 크기는 Hugging Face 모델 API와 LICENSE 파일로 확인한 값이다.
+**한국어 성능은 미확인**: 3~4B급 한국어 벤치마크를 신뢰할 만한 출처에서 찾지 못했다. 우리 평가셋으로 직접 잰다.
+
+**1차 후보 (3~4B)**
+
+| 모델 ID | 라이선스 | 파라미터 | MLX 4bit 가중치 | 메모 |
+|---|---|---|---|---|
+| `Qwen/Qwen3.5-4B` | Apache 2.0 | 4.66B | 2.83 GiB (`mlx-community/Qwen3.5-4B-MLX-4bit`) | 모델 카드에 "201개 언어·방언 지원". 한국어 수치는 없음 |
+| `kakaocorp/kanana-2-3b-instruct` | 자체 오픈 라이선스 | 3.51B | 1.85 GiB (`mlx-community/kanana-2-3b-instruct-4bit`) | 한국어 특화. 제3자에게 API·클라우드 등으로 제공하려면 별도 상업 라이선스 필요 (LICENSE 4.1) |
+| `google/gemma-4-E4B-it` | Apache 2.0 | 8.00B (실효 4B) | 4.79 GiB (`mlx-community/gemma-4-e4b-it-4bit`) | 이름은 4B지만 메모리는 7B급에 가깝다 |
+
+- 대안: `Qwen/Qwen3-4B-Instruct-2507` (Apache 2.0, 4.02B, 2.11 GiB). 한 세대 이전이지만 더 가볍다.
+
+**비교용 (7~9B)**
+
+| 모델 ID | 라이선스 | 파라미터 | MLX 4bit 가중치 |
+|---|---|---|---|
+| `Qwen/Qwen3.5-9B` | Apache 2.0 | 9.65B | 5.54 GiB |
+| `LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct` | 비상업·연구 전용 (NC) | 7.82B | 4.10 GiB |
+
+**제외**
+
+| 모델 ID | 이유 |
+|---|---|
+| `LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct`, `LGAI-EXAONE/EXAONE-4.0-1.2B` | 연구 목적 전용(NC). 평가 비교에는 쓸 수 있으나 LoRA 결과 배포·클라우드 데모에 제약. 한국어 참고 비교 후보로만 남김 |
+| `CohereLabs/tiny-aya-global` | CC BY-NC 4.0 (비상업) |
+| `meta-llama/Llama-3.2-3B-Instruct` | 모델 카드의 언어 목록에 한국어 없음, 승인 필요 |
+| `microsoft/Phi-4-mini-instruct` | MIT지만 모델 카드의 언어 목록에 한국어 없음 |
+| `google/gemma-3-4b-it` | 이전 세대, 별도 약관·승인 필요 |
+| `naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-1.5B` | 3B 이상 텍스트 모델 없음, 자체 라이선스 |
+
+**추천 (잠정)**: 1차 후보 3개 + 비교용 `Qwen/Qwen3.5-9B`. Apache 2.0 모델이 둘이라 배포·데모에 제약이 없고, 한국어 특화 모델을 대조군으로 둔다.
+**최종 선정**: 2주차에 평가셋 점수와 메모리 실측으로 정한다.
+
+**선정 전에 확인할 것**
+1. 후보별 한국어 법령 질의 품질 (평가셋)
+2. 설치된 mlx-lm(0.32.2)이 각 모델 구조를 불러오는지 (실제 로드)
+3. llama.cpp(GGUF) 변환 지원 여부 (6주차 배포 경로)
+4. 무료 공개 클라우드 데모가 `kanana-2-3b-instruct` 라이선스 4.1의 "제3자 제공"에 해당하는지. 해당하면 데모용은 Apache 2.0 모델로 한다
+
 ### 002 · 패키지·환경 관리: uv
 
 - **선택**: uv 0.13.15. Python 3.12도 uv가 설치·관리한다. 빌드 백엔드는 `uv_build`, 의존성 그룹은 `dev`(pytest, ruff)와 `train`(mlx-lm).
