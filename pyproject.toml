@@ -10,7 +10,10 @@ readme = "README.md"
 # 3.12로 고정한다. 3.13 이상은 mlx·chromadb 등 의존성 호환을 확인하지 않았다.
 requires-python = ">=3.12,<3.13"
 # 서비스 의존성(FastAPI 등)은 쓰는 이슈에서 추가한다. 쓰지 않는 패키지를 미리 넣지 않는다.
-dependencies = []
+dependencies = [
+    "chromadb>=1.5",
+    "sentence-transformers>=6.3",
+]
 
 [dependency-groups]
 # 버전은 하한만 둔다 (2026-12-21 PyPI 최신 기준). 정확한 버전은 uv.lock이 고정한다.
