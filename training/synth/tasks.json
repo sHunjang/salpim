@@ -1,0 +1,33 @@
+{
+  "clause_type": {
+    "per_label": 20,
+    "instruction": "개인정보 처리방침의 문장을 읽고 가장 알맞은 종류 하나를 고른다. 아래 이름 중 하나만 답한다.",
+    "labels": {
+      "purpose": "개인정보를 처리하는 목적",
+      "items": "수집하거나 처리하는 개인정보의 항목",
+      "retention": "처리 및 보유 기간",
+      "third_party": "다른 사업자나 기관이 자기 목적으로 쓰도록 제공",
+      "outsourcing": "우리 업무를 대신할 업체에 처리를 위탁",
+      "destruction": "파기 절차와 방법",
+      "rights": "정보주체와 법정대리인의 권리·의무와 행사 방법",
+      "officer": "보호책임자나 담당 부서의 이름과 연락처",
+      "auto_collect": "쿠키 등 자동 수집 장치와 거부 방법",
+      "safety": "안전성 확보 조치",
+      "sensitive": "민감정보가 공개될 가능성과 비공개 선택 방법",
+      "pseudonym": "가명정보의 처리",
+      "other": "위의 어느 것도 아닌 문장"
+    }
+  },
+  "tool_choice": {
+    "per_label": 25,
+    "instruction": "사용자의 요청을 처리할 도구 하나를 고른다. 아래 이름 중 하나만 답한다.",
+    "labels": {
+      "law_search": "개인정보 보호법과 AI 기본법의 조문을 찾아 답한다",
+      "decision_search": "실제 처분 결정문이나 판례를 찾는다",
+      "policy_check": "사용자가 가진 개인정보 처리방침을 점검한다",
+      "ai_notice_check": "사용자가 쓴 AI 고지·표시 문구를 점검한다",
+      "high_impact_check": "사용자의 AI가 고영향 인공지능인지 자가진단한다",
+      "refuse": "이 서비스가 다루지 않는 요청이라 거절한다"
+    }
+  }
+}
