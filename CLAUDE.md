@@ -164,6 +164,7 @@
 - 진행: 이슈 #3 작업 (2026-12-21, 브랜치 `docs/3-data-sources`). `scripts/verify_sources.py`와 `ingest/redact.py`(OC 3겹 제거) 작성·리뷰 완료, 법제처 API 11회 호출로 "확인한 사실" 재검증(결정문 918→920, 법령ID 3개 일치, `eflaw`·연혁 API는 신청 항목 수정 후 열림), `docs/data-sources.md`·trouble-shooting 3건 리뷰 완료. 커밋·PR 전.
 - 진행: **이슈 #3 완료** (2026-12-21). PR #11 머지(`aab8be5`), `/after-merge 3`으로 정리, 이슈 CLOSED·보드 Done. 면접 Q9~Q11 모범 답안 추가. 후속: `/open-pr` 안전 검사에 "실제 OC 값 비교"를 넣어 정규식 오탐 대체 검토. 다음은 이슈 #4 법령 수집(1주차 범위 결정 대기).
 - 2026-12-21: **1주차 범위 A안 확정**(사용자 결정). #4~#6(수집·청킹·평가셋)은 1주차, #7~#8(Baseline 점수·오류 분석)은 2주차 초. 로컬 LLM 후보 조사(tech-decisions 001), 로드맵 `docs/roadmap.md` 추가. 이슈 #4 시작(브랜치 `feat/4-law-collector`).
+- 진행: **이슈 #4 완료** (2026-12-23). PR #12 머지(`f680d18`), `/after-merge 4`로 정리, 이슈 CLOSED·보드 Done. 법령 3개 본문과 manifest를 `data/raw/laws`에 갖춤(014820·015032는 API 지연으로 #3 저장본 복사). 버전 목록(`eflaw` 목록)은 시간 초과·404로 받지 못해 기본 수집에서 제외. 남은 일: API가 회복되면 `--refresh`로 다시 받아 해시 비교. 면접 Q12~Q14 추가. 다음은 이슈 #5 조문 청킹(hand-written).
 
 ## 확인 필요 항목 (추측 금지)
 - 로컬 LLM 후보의 한국어 성능·실제 메모리·mlx-lm/llama.cpp 지원 (후보와 라이선스는 2026-12-21 조사, `docs/tech-decisions.md` 001. 2주차 실측·선정)
