@@ -1,0 +1,24 @@
+{"id": "law-001", "question": "거래가 끝난 손님 연락처를 계속 가지고 있어도 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 21, "branch_no": 0}], "note": "필요 없어진 개인정보의 파기 의무와 보존 예외"}
+{"id": "law-002", "question": "초등학생이 앱에 가입하면 부모 허락을 받아야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 22, "branch_no": 2}], "note": "만 14세 미만은 법정대리인 동의가 필요"}
+{"id": "law-003", "question": "가게 천장에 CCTV를 달고 싶은데 뭘 지켜야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 25, "branch_no": 0}], "note": "고정형 영상정보처리기기. 질문의 \"CCTV\"는 조문에 없는 말"}
+{"id": "law-004", "question": "해킹으로 고객 명단이 새어 나갔어요. 회사는 누구한테 알려야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 34, "branch_no": 0}], "note": "정보주체 통지와 기관 신고가 모두 이 조문에 있음"}
+{"id": "law-005", "question": "쇼핑몰이 나에 대해 뭘 알고 있는지 보여 달라고 할 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 35, "branch_no": 0}], "note": "자신의 개인정보 열람 요구"}
+{"id": "law-006", "question": "고객 상담을 외주 업체에 맡기려고 해요. 계약서에 어떤 내용을 넣어야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 26, "branch_no": 0}], "note": "업무위탁 문서에 들어갈 내용"}
+{"id": "law-007", "question": "AI 면접에서 떨어졌는데 사람이 다시 봐 달라고 할 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 37, "branch_no": 2}], "note": "자동화된 결정의 거부와 사람에 의한 재처리"}
+{"id": "law-008", "question": "회원 정보를 미국에 있는 서버에 저장해도 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 28, "branch_no": 8}], "note": "국외 이전에는 보관도 포함됨"}
+{"id": "law-009", "question": "손님의 병력을 허락 없이 모으면 징역까지 갈 수 있나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 23, "branch_no": 0}, {"law_id": "011357", "article_no": 71, "branch_no": 0}], "note": "건강 정보는 민감정보(제23조), 위반 시 형사처벌(제71조제4호)"}
+{"id": "law-010", "question": "정보 유출을 고객에게 숨기면 회사는 돈을 얼마나 물게 되나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 34, "branch_no": 0}, {"law_id": "011357", "article_no": 75, "branch_no": 0}], "note": "통지 의무(제34조)와 미통지 과태료(제75조제2항제17호)"}
+{"id": "law-011", "question": "회사 실수로 내 정보가 새어 나갔어요. 소송하면 얼마까지 받을 수 있나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 39, "branch_no": 0}, {"law_id": "011357", "article_no": 39, "branch_no": 2}], "note": "손해배상과 5배 한도(제39조), 300만원 이하 법정손해배상(제39조의2)"}
+{"id": "law-012", "question": "챗봇으로 손님을 응대하는데, 사람이 아니라고 미리 말해 줘야 하나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 31, "branch_no": 0}], "note": "생성형 인공지능 사용 사실의 사전 고지"}
+{"id": "law-013", "question": "우리 서비스가 고영향 AI인지 헷갈리는데 정부에 물어볼 수 있나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 33, "branch_no": 0}], "note": "해당 여부 확인 요청"}
+{"id": "law-014", "question": "외국에서 만든 AI라도 한국 사람이 쓰면 우리 법을 따라야 하나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 4, "branch_no": 0}], "note": "국외 행위에 대한 적용 범위"}
+{"id": "law-015", "question": "나라의 AI 정책을 정하는 위원회는 누가 이끄나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 7, "branch_no": 0}], "note": "국가인공지능전략위원회의 위원장"}
+{"id": "law-016", "question": "한국에 사무실이 없는 AI 회사가 국내 담당자를 안 두면 어떻게 되나요?", "type": "multi", "answers": [{"law_id": "014820", "article_no": 36, "branch_no": 0}, {"law_id": "014820", "article_no": 43, "branch_no": 0}], "note": "국내대리인 지정 의무(제36조)와 과태료(제43조제1항제2호)"}
+{"id": "law-017", "question": "대출 심사를 해 주는 AI도 특별 관리 대상인가요? 그렇다면 만든 회사는 뭘 해야 하나요?", "type": "multi", "answers": [{"law_id": "014820", "article_no": 2, "branch_no": 0}, {"law_id": "014820", "article_no": 34, "branch_no": 0}], "note": "고영향 인공지능의 정의(제2조제4호)와 사업자의 책무(제34조)"}
+{"id": "law-018", "question": "매출이 얼마나 되는 외국 AI 회사가 한국에 대리인을 둬야 하나요?", "type": "single", "answers": [{"law_id": "015032", "article_no": 29, "branch_no": 0}], "note": "매출액과 이용자 수 기준은 법이 아니라 시행령에 있음"}
+{"id": "law-019", "question": "학습에 계산을 얼마나 많이 쓴 AI부터 안전 의무가 생기나요?", "type": "single", "answers": [{"law_id": "015032", "article_no": 24, "branch_no": 0}], "note": "누적 연산량 기준은 법이 아니라 시행령에 있음"}
+{"id": "law-020", "question": "AI로 만든 사진이라는 표시는 꼭 해야 하나요? 한다면 어떤 식으로 하면 되나요?", "type": "multi", "answers": [{"law_id": "014820", "article_no": 31, "branch_no": 0}, {"law_id": "015032", "article_no": 23, "branch_no": 0}], "note": "표시 의무는 법(제31조), 방법은 시행령(제23조)"}
+{"id": "law-021", "question": "월세 계약을 중간에 깨면 보증금을 돌려받을 수 있나요?", "type": "out_of_scope", "answers": [], "note": "주제가 전혀 다름"}
+{"id": "law-022", "question": "유럽에서 GDPR을 어기면 과징금이 최대 얼마인가요?", "type": "out_of_scope", "answers": [], "note": "주제는 비슷하지만 외국 법. 국내 과징금 조문으로 답하면 틀림"}
+{"id": "law-023", "question": "개인정보 보호책임자가 되려면 경력이 몇 년 필요한가요?", "type": "out_of_scope", "answers": [], "note": "제31조는 자격요건을 대통령령에 맡김. 그 시행령은 수집하지 않음"}
+{"id": "law-024", "question": "누가 내 블로그 글을 그대로 베꼈는데 신고할 수 있나요?", "type": "out_of_scope", "answers": [], "note": "저작권 문제. \"신고\"라는 말 때문에 개인정보 침해 신고 조문이 잘못 검색될 수 있음"}
