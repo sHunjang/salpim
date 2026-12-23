@@ -3,7 +3,7 @@
 개인정보·AI 컴플라이언스 어시스턴트 (개인 포트폴리오 프로젝트).
 개인정보 보호법과 AI 기본법에 대한 질의응답·문서 점검을 돕는 로컬 모델 기반 **정보 제공·점검 보조 도구**다.
 법률 자문이 아니며, 특정 기업이 법을 위반했다고 단정하거나 기업명을 붙여 공개하지 않는다.
-특정 회사와 무관한 개인 프로젝트이므로 어떤 회사 이름도 레포·문서에 쓰지 않는다.
+특정 회사와 무관한 개인 프로젝트이므로 어떤 회사 이름도 레포·문서에 쓰지 않는다. (공개 모델은 재현을 위해 **모델 ID만** 적고 개발사 이름은 쓰지 않는다. 2026-12-21 사용자 결정)
 
 - 로컬 폴더: `privacy-ai-compliance-assistant` / 원격 레포: `https://github.com/sHunjang/salpim.git` (이름이 다른 것은 의도된 것. README에 한 줄로 밝힐 것)
 - 구성도: `docs/system-architecture.png` (v0.1 초안). 이 문서와 다르면 **이 문서가 우선**이다. 차이는 아래 "구성도 v0.1과의 차이"에 있고, 구성도 수정은 나중에 한꺼번에 한다.
@@ -162,9 +162,11 @@
 - 진행: **이슈 #1 완료** (2026-12-21). 커밋 4개 → PR #9(`/open-pr` 스킬로 생성) → 사용자가 웹에서 merge commit(`44b2125`) → `/after-merge 1`로 정리, 이슈 CLOSED·보드 Done. 스킬 3개 실전 동작 확인(Context 자동 실행, 머지 전 중단 포함). 원격 브랜치 `origin/chore/1-repo-skeleton`은 남김(스킬은 원격을 지우지 않음). 면접 질문 3개 모범 답안을 `docs/interview-prep.md`에 추가. 이 두 파일 변경은 #2 브랜치의 첫 커밋에 포함. 후속: `/open-pr` 안전 검사가 자기 정규식과 security.md 설명을 오탐하므로 패턴을 좁힌다. 다음은 이슈 #2 uv 환경. 남은 확인: 이슈·PR 템플릿의 웹 화면, 스킬이 `/` 메뉴에 뜨는지(VS Code·CLI), security-guidance가 실제 레포 커밋에서 도는지.
 - 진행: **이슈 #2 완료** (2026-12-21). PR #10 머지(`a86ac67`), `/after-merge 2`로 정리, 이슈 CLOSED·보드 Done. uv 0.13.15·Python 3.12.16·`.venv`, `dev`/`train` 그룹(MLX는 필요할 때만 `uv sync --group train`), `check_env.py`(GPU 권장 작업 메모리 13.32 GiB 측정), pyright 1.1.414(brew)로 pyright-lsp 동작 확인. 면접 Q6~Q8 모범 답안 추가. 다음은 이슈 #3 데이터 출처 확인(브랜치 `docs/3-data-sources`, 보드 In Progress).
 - 진행: 이슈 #3 작업 (2026-12-21, 브랜치 `docs/3-data-sources`). `scripts/verify_sources.py`와 `ingest/redact.py`(OC 3겹 제거) 작성·리뷰 완료, 법제처 API 11회 호출로 "확인한 사실" 재검증(결정문 918→920, 법령ID 3개 일치, `eflaw`·연혁 API는 신청 항목 수정 후 열림), `docs/data-sources.md`·trouble-shooting 3건 리뷰 완료. 커밋·PR 전.
+- 진행: **이슈 #3 완료** (2026-12-21). PR #11 머지(`aab8be5`), `/after-merge 3`으로 정리, 이슈 CLOSED·보드 Done. 면접 Q9~Q11 모범 답안 추가. 후속: `/open-pr` 안전 검사에 "실제 OC 값 비교"를 넣어 정규식 오탐 대체 검토. 다음은 이슈 #4 법령 수집(1주차 범위 결정 대기).
+- 2026-12-21: **1주차 범위 A안 확정**(사용자 결정). #4~#6(수집·청킹·평가셋)은 1주차, #7~#8(Baseline 점수·오류 분석)은 2주차 초. 로컬 LLM 후보 조사(tech-decisions 001), 로드맵 `docs/roadmap.md` 추가. 이슈 #4 시작(브랜치 `feat/4-law-collector`).
 
 ## 확인 필요 항목 (추측 금지)
-- 로컬 LLM 후보 2~3개의 한국어 성능·라이선스·메모리
+- 로컬 LLM 후보의 한국어 성능·실제 메모리·mlx-lm/llama.cpp 지원 (후보와 라이선스는 2026-12-21 조사, `docs/tech-decisions.md` 001. 2주차 실측·선정)
 - chromadb, sentence-transformers 등의 Python 3.12 호환 (#7)
 - 임베딩·리랭커 서빙 방식, llama.cpp의 Docker 맥 GPU 사용 가능 여부 (6주차)
 - 법제처 저작권 안내 원문(출처 표시 조건은 검색 요약으로만 확인), 숫자로 된 호출 한도
