@@ -4,7 +4,13 @@ from datetime import date
 
 import pytest
 
-from compliance_assistant.ingest.decision_collect import decision_id, parse_date, pick_sample
+from compliance_assistant.ingest.decision_collect import (
+    PAGE_SIZE,
+    decision_id,
+    fetch_all_lists,
+    parse_date,
+    pick_sample,
+)
 
 
 def item(number: int, day: str) -> dict:
@@ -40,3 +46,19 @@ def test_sample_respects_limit_and_short_lists():
 def test_decision_id_rejects_unsafe_names():
     with pytest.raises(ValueError):
         decision_id({"결정문일련번호": "../x"})
+
+
+def test_all_lists_stops_at_last_page_and_drops_duplicates():
+    pages = {
+        "1": [item(n, "2024.1.1.") for n in range(PAGE_SIZE)],
+        "2": [item(PAGE_SIZE - 1, "2024.1.1."), item(PAGE_SIZE, "")],
+    }
+    asked = []
+
+    class FakeClient:
+        def get(self, _endpoint, params, **_kwargs):
+            asked.append(params["page"])
+            return {"Ppc": {"totalCnt": "101", "ppc": pages[params["page"]]}}
+
+    assert len(fetch_all_lists(FakeClient())) == PAGE_SIZE + 1
+    assert asked == ["1", "2"]

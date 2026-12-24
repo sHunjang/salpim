@@ -85,6 +85,21 @@ def fetch_list(client: LawApiClient, page: int = 1, *, refresh: bool = False) ->
     return find_items(data)[1]
 
 
+def fetch_all_lists(client: LawApiClient, *, max_pages: int = 20) -> list[dict]:
+    """목록을 끝까지 받아 합친다. 같은 번호가 두 번 나오면 한 번만 남긴다.
+
+    한 쪽이 PAGE_SIZE보다 적게 오면 마지막 쪽이다. max_pages는 끝없이 부르지 않게 하는 안전장치다.
+    """
+    found: dict[str, dict] = {}
+    for page in range(1, max_pages + 1):
+        items = fetch_list(client, page)
+        for item in items:
+            found.setdefault(decision_id(item), item)
+        if len(items) < PAGE_SIZE:
+            break
+    return list(found.values())
+
+
 def fetch_body(client: LawApiClient, number: str, *, refresh: bool = False) -> dict:
     """결정문 한 건의 본문을 받는다."""
     return client.get(
