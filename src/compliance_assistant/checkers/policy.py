@@ -25,11 +25,17 @@ NOTICE = (
     "정해진 규칙으로 찾은 결과입니다. 표현이 다르면 놓칠 수 있고, 법 위반 여부를 뜻하지 않습니다."
 )
 
-_CONTACT = re.compile(r"\d{2,4}\s*[-.)]\s*\d{3,4}\s*[-.]\s*\d{4}|1\d{3}-\d{4}|[\w.+-]+@[\w-]+\.\w+")
+_CONTACT = re.compile(
+    r"(?<!\d)0\d{1,2}\s?[-.)]?\s?\d{3,4}\s?[-.]?\s?\d{4}(?!\d)|(?<!\d)1\d{3}[-\s]?\d{4}(?!\d)"
+    r"|[\w.+-]{1,64}@[\w-]{1,64}\.\w"
+)
+# "제1조", "2.", "가.", "Q1."처럼 번호가 붙은 줄
+_NUMBERED = re.compile(r"[\W_]*(제\s*\d+\s*조|\d+\s*[.)]|[가-하]\.|Q)")
 _SENTENCE_END = re.compile(r"(?<=[다요]\.)\s+")
 # 점검 항목은 아니지만 처리방침에 흔한 제목. 앞 제목의 "내용"으로 잘못 세지 않게 한다
 _OTHER_HEADING = re.compile(r"목차|안전성|수집.{0,6}항목|방침.{0,6}변경|부칙|시행일|권익침해")
 _HEADING_MAX = 45  # 이보다 길면 제목으로 보지 않는다
+_LINE_MAX = 1000  # 이보다 긴 줄은 자른다. 아주 긴 줄에서 검사가 느려지지 않게 한다
 _CONTACT_LINES = 6  # 책임자를 적은 줄부터 몇 줄 안에 연락처가 있어야 하는지
 
 
@@ -74,7 +80,13 @@ def split_lines(text: str) -> list[str]:
     """줄로 나누고, 한 줄에 이어 쓴 글은 문장으로 더 나눈다."""
     text = unicodedata.normalize("NFC", text)
     parts = (s.strip() for line in text.splitlines() for s in _SENTENCE_END.split(line))
-    return [s for s in parts if s]
+    # 글자가 없는 줄(구분선 "---", 표의 "|---|")은 내용으로 잘못 세지 않게 버린다
+    return [
+        s[i : i + _LINE_MAX]
+        for s in parts
+        if re.search(r"\w", s.replace("_", ""))
+        for i in range(0, len(s), _LINE_MAX)
+    ]
 
 
 def check_policy(text: str) -> PolicyReport:
@@ -94,7 +106,12 @@ def _is_heading(line: str, rules: list[Rule]) -> bool:
 def _find(rule: Rule, lines: list[str], headings: list[bool]) -> int | None:
     for i, line in enumerate(lines):
         if headings[i]:
-            has_body = i + 1 < len(lines) and not headings[i + 1]
+            # 번호 붙은 제목 아래의 번호 없는 줄은 제목처럼 짧아도 내용이다
+            # (예: "3. 파기 방법" 아래의 "복구할 수 없게 삭제 후 파기")
+            has_body = i + 1 < len(lines) and (
+                not headings[i + 1]
+                or bool(_NUMBERED.match(line) and not _NUMBERED.match(lines[i + 1]))
+            )
             if rule.heading and rule.heading.search(line) and has_body:
                 return i + 1
             continue
