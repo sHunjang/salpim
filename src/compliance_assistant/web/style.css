@@ -95,3 +95,11 @@ textarea#document { width: 100%; min-height: 260px; }
 .checks li > div p { margin: 0; }
 .quote { font-family: var(--law); }
 .missing { font-family: var(--sans); font-size: 15px; border: 2px dashed #b8506f; padding: 10px 14px; margin-top: 14px; }
+
+/* AI 자가진단 */
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 22px 0 0; padding: 0; }
+legend { float: left; width: 100%; padding: 14px 0 0; font-weight: 600; }
+legend + * { clear: both; }
+.choices { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.choice { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+.choice input { width: 20px; height: 20px; min-height: 0; flex: none; accent-color: var(--ink); }

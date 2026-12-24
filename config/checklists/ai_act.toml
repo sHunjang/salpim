@@ -1,0 +1,106 @@
+# AI 고지·표시와 고영향 AI 자가진단의 질문.
+# 약칭: 법 = 인공지능 발전과 신뢰 기반 조성 등에 관한 기본법, 시행령 = 같은 법 시행령
+# 답은 yes / no / unsure 셋이다. 판정 규칙은 checkers/ai_act.py에 있다.
+
+basis = "AI 기본법(2026년 1월 22일 시행)과 시행령(2026년 8월 20일 시행)"
+
+[[question]]
+id = "provider"
+text = "AI를 이용한 제품이나 서비스를 다른 사람에게 제공하나요?"
+help = "직접 만든 AI뿐 아니라 다른 곳의 AI를 가져다 쓴 경우도 포함합니다."
+article = "법 제2조 제7호"
+
+[[question]]
+id = "generative"
+text = "글, 소리, 그림, 영상 같은 결과물을 만들어 내는 생성형 AI인가요?"
+article = "법 제2조 제5호"
+
+[[question]]
+id = "realistic"
+text = "실제와 구분하기 어려운 가상의 소리, 이미지, 영상을 제공하나요?"
+article = "법 제31조 제3항"
+
+[[question]]
+id = "impact"
+text = "사람의 생명, 신체의 안전, 기본권에 중대한 영향을 줄 우려가 있나요?"
+help = "아래의 영역에 쓰이는 것만으로는 부족하고, 이 조건도 함께 맞아야 고영향 AI입니다."
+article = "법 제2조 제4호"
+
+[[question]]
+id = "internal"
+text = "사업자의 내부 업무에만 쓰나요?"
+article = "시행령 제23조 제4항 제2호"
+
+[[question]]
+id = "obvious"
+text = "이름이나 화면의 문구만 봐도 AI를 쓴다는 것이 명백한가요?"
+article = "시행령 제23조 제4항 제1호"
+
+[[question]]
+id = "notice_done"
+text = "AI를 이용한 제품이나 서비스라는 것을 이용자에게 미리 알리고 있나요?"
+help = "약관이나 설명서에 적기, 화면에 표시하기, 제공하는 장소에 게시하기 같은 방법이 있습니다."
+article = "시행령 제23조 제1항"
+
+[[question]]
+id = "label_done"
+text = "결과물에 생성형 AI가 만들었다는 표시를 하고 있나요?"
+help = "기계만 읽을 수 있는 표시라면 안내 문구나 음성도 한 번 이상 제공해야 합니다."
+article = "시행령 제23조 제2항"
+
+[[question]]
+id = "clear_done"
+text = "실제와 구분하기 어려운 결과물에, 이용자가 분명히 알 수 있는 고지나 표시를 하고 있나요?"
+help = "주된 이용자의 나이와 신체적·사회적 조건도 고려해야 합니다."
+article = "시행령 제23조 제3항"
+
+# 고영향 AI의 영역. 카목(대통령령으로 정하는 영역)은 모아 둔 시행령에서 정한 조문을 찾지 못해 뺐다
+[[area]]
+id = "energy"
+text = "에너지 공급"
+article = "법 제2조 제4호 가목"
+
+[[area]]
+id = "water"
+text = "먹는물 생산"
+article = "법 제2조 제4호 나목"
+
+[[area]]
+id = "health"
+text = "보건의료의 제공과 이용체계"
+article = "법 제2조 제4호 다목"
+
+[[area]]
+id = "medical_device"
+text = "의료기기, 디지털의료기기"
+article = "법 제2조 제4호 라목"
+
+[[area]]
+id = "nuclear"
+text = "핵물질, 원자력시설의 관리"
+article = "법 제2조 제4호 마목"
+
+[[area]]
+id = "biometric"
+text = "범죄 수사나 체포를 위한 얼굴, 지문 등 생체인식정보 분석"
+article = "법 제2조 제4호 바목"
+
+[[area]]
+id = "judgement"
+text = "채용, 대출 심사처럼 권리와 의무에 중대한 영향을 주는 판단이나 평가"
+article = "법 제2조 제4호 사목"
+
+[[area]]
+id = "traffic"
+text = "교통수단, 교통시설, 교통체계의 주요한 작동과 운영"
+article = "법 제2조 제4호 아목"
+
+[[area]]
+id = "public"
+text = "공공서비스 자격 확인, 비용 징수 등 국가기관등의 의사결정"
+article = "법 제2조 제4호 자목"
+
+[[area]]
+id = "school"
+text = "유아, 초등, 중등교육의 학생 평가"
+article = "법 제2조 제4호 차목"
