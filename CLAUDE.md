@@ -113,7 +113,7 @@
 - 날짜를 문자열로 비교하지 않는다 (`2026.9.9.` vs `2026.11.25.`). 파싱해서 비교한다.
 
 ## Git·GitHub 운영
-- 브랜치 `type/N-slug` (예: `feat/5-article-chunking`), 이슈 1개당 PR 1개, PR 본문에 `Closes #N`, **병합은 사용자가 웹에서 "Create a merge commit"으로** 한다. 사용자가 요청하지 않으면 `gh pr merge`를 쓰지 않는다.
+- 브랜치 `type/N-slug` (예: `feat/5-article-chunking`), 이슈 1개당 PR 1개, PR 본문에 `Closes #N`, **테스트와 코드 검토를 통과한 PR은 Claude가 `gh pr merge N --merge`(merge commit)로 병합한다** (2026-12-24 사용자 결정). 검사가 실패했거나 충돌이 있으면 병합하지 않고 알린다. 원격 브랜치는 지우지 않는다.
 - `git add .`를 쓰지 않는다. 파일을 하나씩 지정하고, 커밋 전에 `git diff --cached --stat`으로 확인한다.
 - 병합 확인 전에는 로컬 브랜치를 정리하지 않는다. `gh pr view`로 MERGED를 확인한 뒤에만 `git switch main && git pull && git fetch --prune && git branch -d <브랜치>`.
 - 최초 한 번만 부트스트랩 최소 세트(README, `docs/plan/issues.yaml`, `scripts/gh_bootstrap.py`, `.gitignore`)를 main에 직접 푸시한다. 이후는 전부 이슈 → 브랜치 → PR.
@@ -147,7 +147,7 @@
 - Step 0 사전 점검: `pwd`, 폴더 상태(미리 놓인 `CLAUDE.md`와 `docs/system-architecture.png`만 있어야 함, 숨김 파일 포함), `gh auth status`, `gh repo view sHunjang/salpim --json nameWithOwner,visibility,isEmpty,defaultBranchRef` 결과 보고 (PUBLIC이면 알려 줄 것, 기본 브랜치는 main이어야 함)
 - Step 1 최소 시작: `git init -b main`, `git remote add origin https://github.com/sHunjang/salpim.git`, 원격이 비어 있지 않으면 내용을 보여 주고 방식을 제안. `gh repo set-default sHunjang/salpim`. 부트스트랩 최소 세트만 main에 직접 푸시. **미리 놓인 `CLAUDE.md`와 구성도 이미지는 여기서 커밋하지 말고 이슈 #1 PR에 포함한다.**
 - Step 2 부트스트랩: `--dry-run` 결과를 보여 주고 승인 후 실행. 프로젝트 보드 UI에서 사용자가 켤 항목 체크리스트 전달
-- Step 3 이슈 #1부터 `start-issue` → 작업 → `open-pr` → (사용자가 웹에서 병합) → `after-merge` 흐름. 각 이슈가 끝나면 "단계(이슈)가 끝날 때마다" 절차를 지킨다.
+- Step 3 이슈 #1부터 `start-issue` → 작업 → `open-pr` → (검사를 통과하면 Claude가 병합) → `after-merge` 흐름. 각 이슈가 끝나면 "단계(이슈)가 끝날 때마다" 절차를 지킨다.
 - 한 단계가 끝나면 멈추고 사용자의 확인을 기다린다. 사용자가 "계속"이라고 할 때까지 다음 단계로 넘어가지 않는다.
 
 ## 현재 상태 (이 절은 매 단계가 끝날 때 갱신)
@@ -188,7 +188,10 @@
 - 3주차 이슈 #32~#35 생성.
 - 진행: 이슈 #31 PR #36(#30 위에 쌓음). 이슈 #32 로그인 (브랜치 `feat/32-auth`, #36 위에 쌓음, 결정 013).
 - 진행: 이슈 #32 PR #37. 이슈 #33 권한·관리자 (브랜치 `feat/33-admin`, #37 위에 쌓음, 결정 014). `hand-written`이지만 자동 진행 지시에 따라 Claude가 작성.
-- **다음 시작 지점**: 마스킹 → 질의응답 API. 실제 처리방침 시험 묶음은 이용 조건부터 확인.
+- 2026-12-24 사용자 지시: 앞으로 테스트와 코드 검토를 통과한 PR은 Claude가 병합한다. 위의 "병합은 사용자"를 대신한다.
+- 진행: **이슈 #25·#31·#32·#33 완료** (2026-12-24, PR #30 `ee20f4a`, #36 `a53859e`, #37 `a63038a`, #38 `e7b6ef6` 병합).
+- 진행: 이슈 #34 개인정보 마스킹 (브랜치 `feat/34-pii-masking`).
+- **다음 시작 지점**: #35 질의응답 API와 인젝션 방어. 실제 처리방침 시험 묶음은 이용 조건부터 확인.
 
 ## 확인 필요 항목 (추측 금지)
 - gemma-4-E4B의 llama.cpp(GGUF) 실행 여부 (6주차 배포 전. 한국어 성능·메모리·mlx-lm 지원은 #19에서 확인)
