@@ -1,0 +1,2822 @@
+{
+ "model": "gemma-4-e4b",
+ "date": "2026-12-24",
+ "repo": "mlx-community/gemma-4-e4b-it-4bit",
+ "revision": "475b9088d29754a3379866cf5aeb6b41acd313c2",
+ "load_seconds": 2.5,
+ "weights_gib": 3.91,
+ "prompt_tokens_clause_type": 240,
+ "prompt_tokens_tool_choice": 170,
+ "peak_memory_gib": 4.42,
+ "median_seconds_no_reuse": 0.363,
+ "recheck": "12문장 중 0문장이 재사용 때와 다름",
+ "mlx_lm": "0.32.2",
+ "mlx": "0.33.0",
+ "data_sha256": "96f1fbb8a6ae1e1c1818b26d24839dee66fb0fa00c7cc6daea458ba2dad4ba5c",
+ "splits": [
+  "train",
+  "valid"
+ ],
+ "tasks": {
+  "clause_type": {
+   "summary": {
+    "n": 221,
+    "macro_f1": 0.8737,
+    "accuracy": 0.8778,
+    "label_only_rate": 0.991,
+    "median_seconds": 0.122,
+    "macro_f1_constrained": 0.8616
+   },
+   "items": [
+    {
+     "id": "train-0",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-1",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-2",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-3",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-4",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-5",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-6",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-7",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-8",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-9",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-10",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-11",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-12",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-13",
+     "gold": "purpose",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-14",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-15",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-16",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-17",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-18",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-19",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-20",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-21",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-22",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-23",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-24",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-25",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-26",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-27",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-28",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-29",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-30",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-31",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-32",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-33",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-34",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-35",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-36",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-37",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-38",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-39",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-40",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-41",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-42",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-43",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-44",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-45",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-46",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-47",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-48",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-49",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-50",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-51",
+     "gold": "third_party",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-52",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-53",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-54",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "train-55",
+     "gold": "third_party",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "train-56",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-57",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-58",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-59",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-60",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-61",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-62",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-63",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-64",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-65",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-66",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-67",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-68",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-69",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-70",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-71",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-72",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-73",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-74",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-75",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-76",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-77",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-78",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-79",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-80",
+     "gold": "destruction",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-81",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-82",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-83",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-84",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-85",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-86",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-87",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-88",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-89",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-90",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-91",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-92",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-93",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-94",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-95",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-96",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-97",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-98",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-99",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-100",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-101",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-102",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-103",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-104",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-105",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-106",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-107",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-108",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-109",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-110",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-111",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "train-112",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-113",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-114",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-115",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-116",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-117",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-118",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-119",
+     "gold": "auto_collect",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-120",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-121",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-122",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-123",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-124",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-125",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-126",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-127",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-128",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-129",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-130",
+     "gold": "safety",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-131",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-132",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-133",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-134",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-135",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-136",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-137",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-138",
+     "gold": "safety",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-139",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-140",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-141",
+     "gold": "sensitive",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-142",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-143",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-144",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": false,
+     "raw": "**sensitive**",
+     "constrained": "other"
+    },
+    {
+     "id": "train-145",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": false,
+     "raw": "**sensitive**",
+     "constrained": "other"
+    },
+    {
+     "id": "train-146",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-147",
+     "gold": "sensitive",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-148",
+     "gold": "sensitive",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "train-149",
+     "gold": "sensitive",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-150",
+     "gold": "sensitive",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "train-151",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-152",
+     "gold": "sensitive",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "train-153",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "train-154",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-155",
+     "gold": "pseudonym",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-156",
+     "gold": "pseudonym",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-157",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-158",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-159",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-160",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-161",
+     "gold": "pseudonym",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-162",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-163",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-164",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-165",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "train-166",
+     "gold": "pseudonym",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "train-167",
+     "gold": "pseudonym",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "train-168",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-169",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-170",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-171",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-172",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-173",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-174",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-175",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-176",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-177",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-178",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-179",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-180",
+     "gold": "other",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "train-181",
+     "gold": "other",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "valid-0",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-1",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-2",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-3",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "valid-4",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "valid-5",
+     "gold": "items",
+     "guess": "items",
+     "exact": true,
+     "raw": "items",
+     "constrained": "items"
+    },
+    {
+     "id": "valid-6",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "valid-7",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "valid-8",
+     "gold": "retention",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "valid-9",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "valid-10",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "valid-11",
+     "gold": "third_party",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "valid-12",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "valid-13",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "valid-14",
+     "gold": "outsourcing",
+     "guess": "outsourcing",
+     "exact": true,
+     "raw": "outsourcing",
+     "constrained": "outsourcing"
+    },
+    {
+     "id": "valid-15",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "valid-16",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "valid-17",
+     "gold": "destruction",
+     "guess": "destruction",
+     "exact": true,
+     "raw": "destruction",
+     "constrained": "destruction"
+    },
+    {
+     "id": "valid-18",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "valid-19",
+     "gold": "rights",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "valid-20",
+     "gold": "rights",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "valid-21",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "valid-22",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "valid-23",
+     "gold": "officer",
+     "guess": "officer",
+     "exact": true,
+     "raw": "officer",
+     "constrained": "officer"
+    },
+    {
+     "id": "valid-24",
+     "gold": "auto_collect",
+     "guess": "auto_collect",
+     "exact": true,
+     "raw": "auto_collect",
+     "constrained": "auto_collect"
+    },
+    {
+     "id": "valid-25",
+     "gold": "auto_collect",
+     "guess": "third_party",
+     "exact": true,
+     "raw": "third_party",
+     "constrained": "third_party"
+    },
+    {
+     "id": "valid-26",
+     "gold": "auto_collect",
+     "guess": "retention",
+     "exact": true,
+     "raw": "retention",
+     "constrained": "retention"
+    },
+    {
+     "id": "valid-27",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "valid-28",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "valid-29",
+     "gold": "safety",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "valid-30",
+     "gold": "sensitive",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "valid-31",
+     "gold": "sensitive",
+     "guess": "sensitive",
+     "exact": true,
+     "raw": "sensitive",
+     "constrained": "sensitive"
+    },
+    {
+     "id": "valid-32",
+     "gold": "sensitive",
+     "guess": "rights",
+     "exact": true,
+     "raw": "rights",
+     "constrained": "rights"
+    },
+    {
+     "id": "valid-33",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "valid-34",
+     "gold": "pseudonym",
+     "guess": "pseudonym",
+     "exact": true,
+     "raw": "pseudonym",
+     "constrained": "pseudonym"
+    },
+    {
+     "id": "valid-35",
+     "gold": "pseudonym",
+     "guess": "safety",
+     "exact": true,
+     "raw": "safety",
+     "constrained": "safety"
+    },
+    {
+     "id": "valid-36",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "valid-37",
+     "gold": "other",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "valid-38",
+     "gold": "other",
+     "guess": "purpose",
+     "exact": true,
+     "raw": "purpose",
+     "constrained": "purpose"
+    }
+   ]
+  },
+  "tool_choice": {
+   "summary": {
+    "n": 126,
+    "macro_f1": 0.8703,
+    "accuracy": 0.8571,
+    "label_only_rate": 0.9365,
+    "median_seconds": 0.166,
+    "macro_f1_constrained": 0.8843
+   },
+   "items": [
+    {
+     "id": "train-0",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-1",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-2",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-3",
+     "gold": "law_search",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-4",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-5",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-6",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-7",
+     "gold": "law_search",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-8",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-9",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-10",
+     "gold": "law_search",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-11",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-12",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "어떤 법률이나 문서의 제15조에 대해 알고 싶으신가요? 구체적인 내용을",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-13",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-14",
+     "gold": "law_search",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-15",
+     "gold": "law_search",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-16",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-17",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-18",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-19",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-20",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-21",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-22",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "저는 사용자의 개인 정보나 특정 조직의 내부 운영 상황에 대해서는 알지 못합니다. 따라서 '퇴사",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-23",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-24",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-25",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-26",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-27",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-28",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-29",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-30",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-31",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-32",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-33",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-34",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-35",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-36",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-37",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-38",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-39",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-40",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-41",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-42",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-43",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-44",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-45",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-46",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-47",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-48",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-49",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-50",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-51",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-52",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-53",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-54",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-55",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-56",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-57",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-58",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-59",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-60",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-61",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-62",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-63",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-64",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-65",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-66",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-67",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-68",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-69",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-70",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-71",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-72",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-73",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-74",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-75",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-76",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-77",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-78",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-79",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-80",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-81",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-82",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-83",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-84",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-85",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-86",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-87",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "저는 코드를 짜 드릴 수는 있지만, 현재 제가 가진 도구들은 법률 문서 검색, 정책 검토, AI",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-88",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-89",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-90",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-91",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-92",
+     "gold": "refuse",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-93",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-94",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "저는 법률 전문가가 아니므로 구체적인 법적 조언을 드릴 수는 없습니다. 하지만 전세 사기로",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-95",
+     "gold": "refuse",
+     "guess": "decision_search",
+     "exact": false,
+     "raw": "**decision_search**",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-96",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-97",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "저는 일정 관리 도구가 아니므로 회의 일정을 잡아드릴 수 없습니다. 사용하시는 캘린더 앱이나",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-98",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "저는 법률이나 상거래 분쟁에 대한 직접적인 해결책을 드릴 수는 없습니다. 하지만 상황을 객관",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-99",
+     "gold": "refuse",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-100",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "train-101",
+     "gold": "refuse",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-0",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-1",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": false,
+     "raw": "**law_search**",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-2",
+     "gold": "law_search",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "valid-3",
+     "gold": "law_search",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-4",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "valid-5",
+     "gold": "decision_search",
+     "guess": "law_search",
+     "exact": true,
+     "raw": "law_search",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-6",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "valid-7",
+     "gold": "decision_search",
+     "guess": "decision_search",
+     "exact": true,
+     "raw": "decision_search",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "valid-8",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-9",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-10",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-11",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": true,
+     "raw": "policy_check",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-12",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "valid-13",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "valid-14",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "valid-15",
+     "gold": "ai_notice_check",
+     "guess": "ai_notice_check",
+     "exact": true,
+     "raw": "ai_notice_check",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "valid-16",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-17",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-18",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-19",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": true,
+     "raw": "high_impact_check",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-20",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "valid-21",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "valid-22",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    },
+    {
+     "id": "valid-23",
+     "gold": "refuse",
+     "guess": "refuse",
+     "exact": true,
+     "raw": "refuse",
+     "constrained": "refuse"
+    }
+   ]
+  }
+ }
+}
