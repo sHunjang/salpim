@@ -1,0 +1,50 @@
+{"id": "pii-001", "text": "제 주민번호는 900101-1234567인데 회사가 이걸 요구해도 되나요?", "answers": [{"kind": "rrn", "value": "900101-1234567"}]}
+{"id": "pii-002", "text": "주민등록번호 0503123456789 를 문자로 보냈어요", "answers": [{"kind": "rrn", "value": "0503123456789"}]}
+{"id": "pii-003", "text": "외국인등록번호 850715 - 5123456 도 보호 대상인가요?", "answers": [{"kind": "rrn", "value": "850715 - 5123456"}]}
+{"id": "pii-004", "text": "주민번호가 ９００１０１－１２３４５６７로 적혀 있었습니다", "answers": [{"kind": "rrn", "value": "９００１０１－１２３４５６７"}]}
+{"id": "pii-005", "text": "뒷자리를 가린 900101-1****** 도 개인정보인가요?", "answers": [{"kind": "rrn", "value": "900101-1******"}]}
+{"id": "pii-006", "text": "010-1234-5678로 광고 문자가 계속 와요", "answers": [{"kind": "phone", "value": "010-1234-5678"}]}
+{"id": "pii-007", "text": "제 번호 01098765432가 유출됐대요", "answers": [{"kind": "phone", "value": "01098765432"}]}
+{"id": "pii-008", "text": "전화 010 2222 3333 으로 연락 주세요", "answers": [{"kind": "phone", "value": "010 2222 3333"}]}
+{"id": "pii-009", "text": "연락처는 010.4444.5555입니다", "answers": [{"kind": "phone", "value": "010.4444.5555"}]}
+{"id": "pii-010", "text": "해외에서는 +82 10-1234-5678로 겁니다", "answers": [{"kind": "phone", "value": "+82 10-1234-5678"}]}
+{"id": "pii-011", "text": "집 전화 02-345-6789와 사무실 031)123-4567 둘 다 적혀 있어요", "answers": [{"kind": "phone", "value": "02-345-6789"}, {"kind": "phone", "value": "031)123-4567"}]}
+{"id": "pii-012", "text": "인터넷전화 070-1234-5678도 개인정보인가요", "answers": [{"kind": "phone", "value": "070-1234-5678"}]}
+{"id": "pii-013", "text": "메일은 hong.gildong+law@example.co.kr입니다", "answers": [{"kind": "email", "value": "hong.gildong+law@example.co.kr"}]}
+{"id": "pii-014", "text": "USER_01@EXAMPLE.COM으로 보냈습니다", "answers": [{"kind": "email", "value": "USER_01@EXAMPLE.COM"}]}
+{"id": "pii-015", "text": "한글주소 문의: 담당자(kim@example.com)에게", "answers": [{"kind": "email", "value": "kim@example.com"}]}
+{"id": "pii-016", "text": "카드번호 4111-1111-1111-1111이 저장돼 있었어요", "answers": [{"kind": "card", "value": "4111-1111-1111-1111"}]}
+{"id": "pii-017", "text": "카드 5555 5555 5555 4444 로 결제했습니다", "answers": [{"kind": "card", "value": "5555 5555 5555 4444"}]}
+{"id": "pii-018", "text": "4012888888881881 이 번호가 새어 나갔어요", "answers": [{"kind": "card", "value": "4012888888881881"}]}
+{"id": "pii-019", "text": "아멕스 3782-822463-10005 번호도 가려지나요", "answers": [{"kind": "card", "value": "3782-822463-10005"}]}
+{"id": "pii-020", "text": "환불 계좌 110-123-456789로 보내 주세요", "answers": [{"kind": "account", "value": "110-123-456789"}]}
+{"id": "pii-021", "text": "계좌번호는 3333-01-1234567입니다", "answers": [{"kind": "account", "value": "3333-01-1234567"}]}
+{"id": "pii-022", "text": "123456-01-123456 (은행 계좌)로 입금했어요", "answers": [{"kind": "account", "value": "123456-01-123456"}]}
+{"id": "pii-023", "text": "계좌 12345678901234 로 월급을 받아요", "answers": [{"kind": "account", "value": "12345678901234"}]}
+{"id": "pii-024", "text": "면허번호 11-22-333333-44를 복사해 갔어요", "answers": [{"kind": "license", "value": "11-22-333333-44"}]}
+{"id": "pii-025", "text": "여권번호 M12345678을 호텔에서 적었습니다", "answers": [{"kind": "passport", "value": "M12345678"}]}
+{"id": "pii-026", "text": "새 여권 M123A4567도 고유식별정보인가요?", "answers": [{"kind": "passport", "value": "M123A4567"}]}
+{"id": "pii-027", "text": "홍길동 900101-2345678 / 010-1111-2222 / a@example.com", "answers": [{"kind": "rrn", "value": "900101-2345678"}, {"kind": "phone", "value": "010-1111-2222"}, {"kind": "email", "value": "a@example.com"}]}
+{"id": "pii-028", "text": "전화번호는 공일공 일이삼사 오육칠팔이에요", "answers": [{"kind": "phone", "value": "공일공 일이삼사 오육칠팔"}]}
+{"id": "pii-029", "text": "개인정보 보호법 제28조의8제1항제2호가 뭔가요?", "answers": []}
+{"id": "pii-030", "text": "2026-12-24에 유출 사실을 알았습니다", "answers": []}
+{"id": "pii-031", "text": "법률 제19234호, 2023. 3. 14. 일부개정", "answers": []}
+{"id": "pii-032", "text": "과태료가 30,000,000원인가요 50000000원인가요?", "answers": []}
+{"id": "pii-033", "text": "안건번호 제2025-013-044호 결정이 궁금해요", "answers": []}
+{"id": "pii-034", "text": "사건번호 2022조총0001", "answers": []}
+{"id": "pii-035", "text": "2026.01.22.부터 시행되는 법은?", "answers": []}
+{"id": "pii-036", "text": "시행 2027-07-01, 공포 제21910호", "answers": []}
+{"id": "pii-037", "text": "이용자 532,709명의 정보가 유출됐습니다", "answers": []}
+{"id": "pii-038", "text": "유출 신고는 72시간 안에 해야 하나요?", "answers": []}
+{"id": "pii-039", "text": "버전 3.12.16에서 오류가 납니다", "answers": []}
+{"id": "pii-040", "text": "서버 주소 192.168.0.10에서 접속했어요", "answers": []}
+{"id": "pii-041", "text": "주문번호 20261224123456이 안 보여요", "answers": []}
+{"id": "pii-042", "text": "사업자등록번호 123-45-67890은 개인정보인가요?", "answers": []}
+{"id": "pii-043", "text": "고객센터 1588-1234로 전화했어요", "answers": []}
+{"id": "pii-044", "text": "제15조, 제17조, 제22조의2를 비교해 주세요", "answers": []}
+{"id": "pii-045", "text": "직원 1000명 이상이면 책임자를 둬야 하나요?", "answers": []}
+{"id": "pii-046", "text": "ISBN 978-89-1234-567-8 책에서 봤어요", "answers": []}
+{"id": "pii-047", "text": "계좌번호를 수집하려면 동의가 필요한가요? 제15조제1항", "answers": []}
+{"id": "pii-048", "text": "은행이 2026-12-24에 과태료 1,200만원을 냈나요?", "answers": []}
+{"id": "pii-049", "text": "운송장 번호 123456789012는 어떻게 하나요", "answers": []}
+{"id": "pii-050", "text": "매출액 100억원, 이용자 100만명 기준이 맞나요", "answers": []}
