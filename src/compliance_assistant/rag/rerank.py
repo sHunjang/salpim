@@ -47,7 +47,9 @@ RERANKERS = {
         "Qwen/Qwen3-Reranker-0.6B", "e61197ed45024b0ed8a2d74b80b4d909f1255473"
     ),
 }
-DEFAULT_RERANKER = "qwen3-0.6b"  # 고른 이유는 docs/tech-decisions.md 009
+# 리랭커를 쓸 때의 기본값. 법령 검색에서는 기본으로 쓰지 않는다: 처음 보는 문항에서 점수가
+# 낮아졌다 (docs/tech-decisions.md 012). 이 모델을 고른 이유는 009에 있다
+DEFAULT_RERANKER = "qwen3-0.6b"
 CANDIDATES = 20  # 벡터 검색에서 넘겨받을 조문 수
 
 
