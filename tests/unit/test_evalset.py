@@ -19,6 +19,7 @@ from compliance_assistant.rag.evalset import (
     missing_answers,
     parse_question,
 )
+from compliance_assistant.training.dataset import SAME_GROUP, similarity
 
 
 def _answer(article_no: Any = 17, branch_no: Any = 0, law_id: Any = "011357") -> dict:
@@ -152,6 +153,18 @@ def test_committed_dataset_is_valid():
     """
     # 이 파일의 두 단계 위(tests/unit → 레포 맨 위)에서 찾는다. 어느 폴더에서 실행해도 같다.
     root = Path(__file__).resolve().parents[2]
-    questions = load_questions(root / "eval/dataset/law_qa.jsonl")
-    assert len(questions) >= 20
-    assert {q.type for q in questions} == {"single", "multi", "out_of_scope"}
+    for name in ("law_qa.jsonl", "law_qa_final.jsonl"):
+        questions = load_questions(root / "eval/dataset" / name)
+        assert len(questions) >= 20
+        assert {q.type for q in questions} == {"single", "multi", "out_of_scope"}
+
+
+def test_tuning_and_final_questions_do_not_overlap():
+    """조정용 문항이 최종용에 섞이면 최종 점수가 부풀므로, 거의 같은 질문도 없어야 한다."""
+    folder = Path(__file__).resolve().parents[2] / "eval/dataset"
+    tuning = load_questions(folder / "law_qa.jsonl")
+    final = load_questions(folder / "law_qa_final.jsonl")
+    assert not {q.id for q in tuning} & {q.id for q in final}
+    for a in tuning:
+        for b in final:
+            assert similarity(a.question, b.question) < SAME_GROUP, (a.id, b.id)

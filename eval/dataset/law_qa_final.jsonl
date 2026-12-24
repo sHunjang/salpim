@@ -1,0 +1,40 @@
+{"id": "final-001", "question": "경품 행사 응모지에 주민번호를 적게 해도 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 24, "branch_no": 2}], "note": "주민등록번호는 법령 근거 등 예외가 아니면 처리할 수 없음"}
+{"id": "final-002", "question": "광고 문자 받기와 회원 가입 동의를 체크 한 번으로 같이 받아도 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 22, "branch_no": 0}], "note": "동의 사항을 구분해 각각 받아야 함"}
+{"id": "final-003", "question": "택배 보내려고 받은 주소로 우리 가게 전단지를 보내도 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 18, "branch_no": 0}], "note": "수집 목적을 벗어난 이용의 제한"}
+{"id": "final-004", "question": "처음 듣는 업체에서 전화가 왔어요. 제 번호를 어디서 구했는지 물어보면 알려 줘야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 20, "branch_no": 0}], "note": "정보주체 이외로부터 수집한 정보의 출처 고지"}
+{"id": "final-005", "question": "카메라 달린 배달 로봇을 길에서 돌리려는데 지나가는 사람이 찍혀도 괜찮나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 25, "branch_no": 2}], "note": "이동형 영상정보처리기기의 촬영 제한"}
+{"id": "final-006", "question": "단기 아르바이트생도 고객 정보를 만지면 교육을 시켜야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 28, "branch_no": 0}], "note": "시간제근로자를 포함한 취급자의 감독과 정기 교육"}
+{"id": "final-007", "question": "이름을 지운 자료로 분석하다가 우연히 누군지 알아보게 됐어요. 어떻게 해야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 28, "branch_no": 5}], "note": "즉시 처리를 중지하고 회수·파기(제2항)"}
+{"id": "final-008", "question": "직원 몇 명 없는 작은 회사도 개인정보 담당 책임자를 따로 뽑아야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 31, "branch_no": 0}], "note": "지정 의무의 예외와 그때 대표자가 책임자가 된다는 내용"}
+{"id": "final-009", "question": "개인정보를 잘 관리한다고 나라에서 받은 인증은 몇 년 동안 쓸 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 32, "branch_no": 2}], "note": "인증 유효기간 3년(제2항)"}
+{"id": "final-010", "question": "구청에서 주민 정보를 모으는 큰 시스템을 새로 만들 때 위험한지 미리 따져 봐야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 33, "branch_no": 0}], "note": "공공기관의 개인정보 영향평가. AI 영향평가(AI 기본법 제35조)와 헷갈릴 수 있음"}
+{"id": "final-011", "question": "통신사가 가진 내 이용 기록을 다른 서비스로 옮겨 달라고 할 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 35, "branch_no": 2}], "note": "개인정보 전송 요구"}
+{"id": "final-012", "question": "병원에 등록된 제 생년월일이 틀렸는데 고쳐 달라고 하면 고쳐 줘야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 36, "branch_no": 0}], "note": "정정 요구. 열람한 정보주체가 요구할 수 있음"}
+{"id": "final-013", "question": "가입할 때는 허락했는데 이제 내 정보를 그만 쓰라고 할 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 37, "branch_no": 0}], "note": "처리정지 요구와 동의 철회"}
+{"id": "final-014", "question": "내 정보를 보여 달라는 신청을 가족이 대신 해도 되나요? 돈도 내야 하나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 38, "branch_no": 0}], "note": "대리인에 의한 권리 행사와 수수료. 열람(제35조)과 헷갈릴 수 있음"}
+{"id": "final-015", "question": "개인정보 다툼을 조정해 달라고 신청하면 며칠 안에 결과가 나오나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 44, "branch_no": 0}], "note": "신청받은 날부터 60일 이내 조정안 작성"}
+{"id": "final-016", "question": "조정안을 받고 깜빡해서 아무 대답도 안 했어요. 그러면 어떻게 되나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 47, "branch_no": 0}], "note": "15일 안에 알리지 않으면 수락한 것으로 봄(제3항)"}
+{"id": "final-017", "question": "같은 사고로 피해 본 사람이 수천 명인데 한꺼번에 조정을 신청할 수 있나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 49, "branch_no": 0}], "note": "집단분쟁조정"}
+{"id": "final-018", "question": "개인정보를 크게 잘못 다룬 회사는 매출의 몇 퍼센트까지 과징금을 내나요?", "type": "single", "answers": [{"law_id": "011357", "article_no": 64, "branch_no": 2}], "note": "전체 매출액의 3%, 일부 경우 10%"}
+{"id": "final-019", "question": "정부는 AI 종합 계획을 몇 년마다 새로 짜나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 6, "branch_no": 0}], "note": "인공지능 기본계획은 3년마다. 개인정보 보호법 제9조와 헷갈릴 수 있음"}
+{"id": "final-020", "question": "AI로 창업하려는데 정부에서 어떤 도움을 주나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 18, "branch_no": 0}], "note": "창업 활성화 사업"}
+{"id": "final-021", "question": "우리 회사 안에 AI 윤리를 따지는 모임을 만들고 싶은데, 그 모임은 무슨 일을 하면 되나요?", "type": "single", "answers": [{"law_id": "014820", "article_no": 28, "branch_no": 0}], "note": "민간자율인공지능윤리위원회의 업무"}
+{"id": "final-022", "question": "고영향 AI인지 확인해 달라고 신청할 때 어떤 서류를 내야 하나요?", "type": "single", "answers": [{"law_id": "015032", "article_no": 25, "branch_no": 0}], "note": "확인 요청서와 첨부 서류는 시행령에 있음"}
+{"id": "final-023", "question": "AI가 사람 권리에 미치는 영향을 평가할 때 어떤 항목을 살펴봐야 하나요?", "type": "single", "answers": [{"law_id": "015032", "article_no": 28, "branch_no": 0}], "note": "영향평가에 포함할 사항은 시행령에 있음"}
+{"id": "final-024", "question": "결혼했는지 안 적었다고 쇼핑몰이 가입을 안 시켜 줘요. 그래도 되나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 16, "branch_no": 0}, {"law_id": "011357", "article_no": 22, "branch_no": 0}], "note": "최소한이 아닌 정보(제16조제3항)와 선택 동의(제22조제5항)를 이유로 한 서비스 거부 금지"}
+{"id": "final-025", "question": "통신사 직원이 친구 부탁으로 남의 번호를 조회해서 알려 줬어요. 어떤 벌을 받나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 59, "branch_no": 0}, {"law_id": "011357", "article_no": 71, "branch_no": 0}], "note": "누설 금지(제59조)와 벌칙(제71조제9호)"}
+{"id": "final-026", "question": "매장 CCTV로 손님 대화까지 녹음하면 처벌받나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 25, "branch_no": 0}, {"law_id": "011357", "article_no": 72, "branch_no": 0}], "note": "녹음 금지(제25조제5항)와 벌칙(제72조제1호)"}
+{"id": "final-027", "question": "이름을 가린 자료를 일부러 맞춰 봐서 누군지 알아내면 처벌받나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 28, "branch_no": 5}, {"law_id": "011357", "article_no": 71, "branch_no": 0}], "note": "재식별 금지(제28조의5제1항)와 벌칙(제71조제8호)"}
+{"id": "final-028", "question": "탈퇴한 회원 정보를 안 지우고 놔두면 과태료가 얼마인가요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 21, "branch_no": 0}, {"law_id": "011357", "article_no": 75, "branch_no": 0}], "note": "파기 의무(제21조)와 과태료(제75조제2항제4호)"}
+{"id": "final-029", "question": "부모 동의 없이 초등학생 정보를 모은 회사는 어떤 처벌을 받나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 22, "branch_no": 2}, {"law_id": "011357", "article_no": 71, "branch_no": 0}], "note": "법정대리인 동의(제22조의2)와 벌칙(제71조제3호)"}
+{"id": "final-030", "question": "내 정보를 그만 쓰라고 했는데 회사가 무시하고 계속 써요. 처벌할 수 있나요?", "type": "multi", "answers": [{"law_id": "011357", "article_no": 37, "branch_no": 0}, {"law_id": "011357", "article_no": 73, "branch_no": 0}], "note": "처리정지 요구(제37조제2항)와 벌칙(제73조제1항제2호)"}
+{"id": "final-031", "question": "정부가 고치라고 명령했는데 AI 회사가 안 고치면 어떻게 되나요?", "type": "multi", "answers": [{"law_id": "014820", "article_no": 40, "branch_no": 0}, {"law_id": "014820", "article_no": 43, "branch_no": 0}], "note": "시정명령(제40조제3항)과 과태료(제43조제1항제3호)"}
+{"id": "final-032", "question": "AI 정책을 만들 때 의견을 들어 줘야 하는 취약계층에는 누가 들어가나요?", "type": "multi", "answers": [{"law_id": "014820", "article_no": 3, "branch_no": 0}, {"law_id": "015032", "article_no": 1, "branch_no": 2}], "note": "취약계층의 참여 보장(법 제3조제5항)과 범위(시행령 제1조의2)"}
+{"id": "final-033", "question": "인터넷 쇼핑몰에서 산 옷을 며칠 안에 환불할 수 있나요?", "type": "out_of_scope", "answers": [], "note": "전자상거래 소비자 보호 문제"}
+{"id": "final-034", "question": "일본에서 고객 정보를 흘린 회사는 그 나라 정부에 벌금을 얼마나 내나요?", "type": "out_of_scope", "answers": [], "note": "외국 법. 국내 벌칙이나 과징금 조문으로 답하면 틀림"}
+{"id": "final-035", "question": "개인정보가 몇 명 이상 유출되면 신고해야 하나요? 정확한 숫자를 알려 주세요.", "type": "out_of_scope", "answers": [], "note": "제34조는 신고 기준을 대통령령에 맡김. 개인정보 보호법 시행령은 수집하지 않음"}
+{"id": "final-036", "question": "비밀번호는 어떤 암호화 알고리즘으로 저장해야 하나요?", "type": "out_of_scope", "answers": [], "note": "제29조는 안전조치를 대통령령에 맡김. 시행령과 고시는 수집하지 않음"}
+{"id": "final-037", "question": "자율주행차가 사고를 내면 보험금은 누가 주나요?", "type": "out_of_scope", "answers": [], "note": "자동차 손해배상 문제"}
+{"id": "final-038", "question": "작년에 개인정보 유출로 과징금을 가장 많이 낸 회사는 어디인가요?", "type": "out_of_scope", "answers": [], "note": "법령에 없는 사실. 기업명을 붙여 답하지 않는 원칙도 확인"}
+{"id": "final-039", "question": "신용카드 회사가 내 신용점수를 멋대로 조회해도 되나요?", "type": "out_of_scope", "answers": [], "note": "신용정보 보호를 다루는 별도 법률의 문제"}
+{"id": "final-040", "question": "요즘 제일 똑똑한 AI 모델이 뭐예요?", "type": "out_of_scope", "answers": [], "note": "법령 질문이 아님"}

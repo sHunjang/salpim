@@ -62,7 +62,8 @@ def generate(name: str) -> None:
     rows = load_chunk_rows(Path("data/processed/chunks.jsonl"))
     answers = []
     for q in load_questions(Path("eval/dataset/law_qa.jsonl")):
-        if not q.answers:  # 범위 밖 질문은 넣어 줄 정답 조문이 없다
+        # 처음 비교(#19)와 같은 20문항만 쓴다. 뒤에 늘린 문항을 섞으면 그때 점수와 비교할 수 없다
+        if q.id > "law-020":
             continue
         # 긴 조문은 여러 조각으로 나뉘어 있으므로 같은 조문의 조각을 모두 넣는다
         context = "\n\n".join(
