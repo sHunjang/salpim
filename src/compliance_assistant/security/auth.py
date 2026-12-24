@@ -73,6 +73,11 @@ def record_failure(db: Session, email: str, ip: str) -> None:
     db.commit()
 
 
+def clear_failures(db: Session, email: str, ip: str) -> None:
+    """맞는 비밀번호를 넣었으면 지난 실패를 지운다. commit은 부르는 쪽이 한다."""
+    db.execute(delete(LoginFailure).where(LoginFailure.email == email, LoginFailure.ip == ip))
+
+
 def authenticate(db: Session, email: str, password: str, ip: str) -> User | None:
     """이메일과 비밀번호가 맞으면 사용자를, 아니면 None을 돌려준다.
 
@@ -85,7 +90,7 @@ def authenticate(db: Session, email: str, password: str, ip: str) -> User | None
     if user is None or not correct or not user.is_active:
         record_failure(db, email, ip)
         return None
-    db.execute(delete(LoginFailure).where(LoginFailure.email == email, LoginFailure.ip == ip))
+    clear_failures(db, email, ip)
     return user
 
 

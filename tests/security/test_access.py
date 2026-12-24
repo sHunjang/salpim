@@ -219,3 +219,14 @@ def test_cli_creates_superuser_without_printing_password(app, database_url, monk
         cli.main(["create-superuser"])
     with app.state.sessionmaker() as db:
         assert db.scalar(select(func.count()).select_from(AuditLog)) == 1
+
+
+def test_successful_password_change_forgets_earlier_typos(member):
+    browser = member("a@example.com")
+    body = {"current_password": "wrong", "new_password": "another long password"}
+    for _ in range(auth.MAX_PER_ACCOUNT_AND_IP - 1):
+        browser.post("/auth/password", json=body)
+    body["current_password"] = PASSWORD
+    assert browser.post("/auth/password", json=body).status_code == 204
+    assert sign_in(browser, "a@example.com", "typo").status_code == 401
+    assert sign_in(browser, "a@example.com", "another long password").status_code == 200

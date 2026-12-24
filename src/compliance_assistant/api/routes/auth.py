@@ -115,5 +115,6 @@ def change_password(
         raise HTTPException(400, "현재 비밀번호가 맞지 않습니다")
     if body.new_password.get_secret_value() == body.current_password.get_secret_value():
         raise HTTPException(400, "지금과 다른 비밀번호를 써야 합니다")
+    auth.clear_failures(db, user.email, ip)
     auth.change_password(db, user, body.new_password.get_secret_value())
     response.delete_cookie(COOKIE)
