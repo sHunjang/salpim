@@ -1,0 +1,42 @@
+{
+  "model": {
+    "model_id": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "query_prefix": "",
+    "document_prefix": ""
+  },
+  "reranker": null,
+  "candidates": null,
+  "rerank_seconds_median": null,
+  "dataset_sha256": "581a6383e66d3a0c17489a70c33c6213afa09e54861e72cf3dc5e48a2f6df116",
+  "chunks_sha256": "a990e14fd19a1b23c8668fdaa27710bad1243d675e35ec93b6cba08ff346c0b6",
+  "chunks": 228,
+  "truncated_chunks": 0,
+  "summary": {
+    "전체": {
+      "n": 32,
+      "recall@1": 0.7188,
+      "recall@3": 0.8438,
+      "recall@5": 0.8594,
+      "recall@10": 0.8594,
+      "mrr": 0.849
+    },
+    "single": {
+      "n": 23,
+      "recall@1": 0.8696,
+      "recall@3": 0.9565,
+      "recall@5": 0.9565,
+      "recall@10": 0.9565,
+      "mrr": 0.9058
+    },
+    "multi": {
+      "n": 9,
+      "recall@1": 0.3333,
+      "recall@3": 0.5556,
+      "recall@5": 0.6111,
+      "recall@10": 0.6111,
+      "mrr": 0.7037
+    }
+  },
+  "questions": []
+}
