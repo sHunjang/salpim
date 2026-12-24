@@ -39,3 +39,18 @@ def test_size_limits(user):
     assert user.post("/checks/privacy-policy", content=b"x" * (MAX_BODY + 1)).status_code == 413
     # 길이를 알리지 않고 조금씩 보내는 요청
     assert user.post("/checks/privacy-policy", content=iter([b"{}"])).status_code == 411
+
+
+def test_ai_check_is_saved_and_rejects_unknown_input(user):
+    body = {"answers": {"provider": "yes", "generative": "yes"}, "areas": ["none"]}
+    response = user.post("/checks/ai", json=body)
+    assert response.status_code == 200
+    saved = user.get(f"/records/{response.json()['record_id']}").json()
+    assert saved["kind"] == "ai_check" and saved["body"] == response.json()["result"]
+    for wrong in (
+        {"answers": {"nope": "yes"}, "areas": []},
+        {"answers": {"provider": "maybe"}, "areas": []},
+        {"answers": {}, "areas": ["nope"]},
+        {"answers": {}, "areas": ["none", "health"]},
+    ):
+        assert user.post("/checks/ai", json=wrong).status_code == 422

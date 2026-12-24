@@ -443,6 +443,117 @@ function checkView(result, lines, below) {
   );
 }
 
+// ── AI 자가진단 ──────────────────────────────────────────
+
+const AI_MARKS = {
+  done: ["하고 있음", "pen"],
+  todo: ["아직 안 함", "warn"],
+  applies: ["해당 가능", "warn"],
+  check: ["직접 확인", ""],
+  none: ["해당 없음", ""],
+};
+const ANSWERS = { yes: "네", no: "아니요", unsure: "모름" };
+
+async function showAiCheck() {
+  const mine = turn;
+  const list = await api("GET", "/checks/ai/questions");
+  if (mine !== turn) return;
+  const error = errorLine();
+  const choice = (type, name, value, text, checked, onchange) =>
+    el("label", { class: "choice" }, el("input", { type, name, value, checked, onchange }), el("span", {}, text));
+  const question = (q) =>
+    el(
+      "fieldset",
+      {},
+      el("legend", {}, q.text),
+      el("p", { class: "soft" }, [q.help, q.article].filter(Boolean).join(" ")),
+      el("div", { class: "choices" }, Object.entries(ANSWERS).map(([value, text]) => choice("radio", q.id, value, text, value === "unsure"))),
+    );
+  const areaBoxes = () => [...form.querySelectorAll('input[name="area"]')];
+  // "없음"이나 "모름"은 다른 영역과 함께 고를 수 없다
+  const alone = ["none", "unsure"];
+  const pickArea = (event) => {
+    if (!event.target.checked) return;
+    const single = alone.includes(event.target.value);
+    for (const box of areaBoxes()) if (box !== event.target && (single || alone.includes(box.value))) box.checked = false;
+  };
+  const go = el("button", { class: "main-button" }, "진단하기");
+  const form = el(
+    "form",
+    {
+      onsubmit: async (event) => {
+        event.preventDefault();
+        go.disabled = true;
+        error.replaceChildren();
+        const data = new FormData(form);
+        const answers = Object.fromEntries(list.question.map((q) => [q.id, data.get(q.id)]));
+        try {
+          const { result } = await api("POST", "/checks/ai", { answers, areas: data.getAll("area") });
+          if (mine !== turn) return;
+          show("진단 결과", aiView(result, el("p", { class: "notice" }, el("button", { class: "text-button", onclick: route }, "다시 진단하기"))));
+        } catch (e) {
+          if (mine === turn) showError(error, e);
+        } finally {
+          go.disabled = false;
+        }
+      },
+    },
+    list.question.map(question),
+    el(
+      "fieldset",
+      {},
+      el("legend", {}, "AI를 어디에 쓰나요? 모두 고르세요."),
+      el("p", { class: "soft" }, "고영향 AI를 정한 영역입니다. 법 제2조 제4호"),
+      list.area.map((a) => choice("checkbox", "area", a.id, a.text, false, pickArea)),
+      choice("checkbox", "area", "none", "해당하는 영역 없음", false, pickArea),
+      choice("checkbox", "area", "unsure", "모름", true, pickArea),
+    ),
+    error,
+    el("div", { class: "actions" }, go),
+  );
+  show(
+    "AI 진단",
+    el(
+      "div",
+      { class: "page" },
+      el("h1", {}, "우리 AI 서비스는 무엇을 알려야 할까요"),
+      el("p", { class: "soft" }, "질문에 답하면 AI 기본법의 고지·표시 의무와 고영향 AI 해당 여부를 살펴봅니다. 모르는 것은 모름으로 두세요."),
+      form,
+    ),
+  );
+}
+
+function aiView(result, below) {
+  const row = (item) => {
+    const [text, kind] = AI_MARKS[item.status];
+    return el(
+      "li",
+      {},
+      el("b", {}, el("span", { class: kind }, text)),
+      el("div", {}, el("p", {}, item.name), el("p", { class: "soft" }, item.article), item.note ? el("p", { class: "soft" }, item.note) : null),
+    );
+  };
+  const count = (status) => result.items.filter((i) => i.status === status).length;
+  const todo = count("todo");
+  const title = todo ? `하지 않는다고 답한 의무가 ${todo}가지 있습니다` : count("check") || count("applies") ? "확인할 것이 있습니다" : "답한 대로라면 더 할 일을 찾지 못했습니다";
+  return el(
+    "div",
+    { class: "page" },
+    el("h1", {}, title),
+    el("p", { class: "soft" }, `${result.basis}을 기준으로 살펴봤습니다.`),
+    el("ul", { class: "rows checks" }, result.items.map(row)),
+    el("p", { class: "soft notice" }, result.notice),
+    el(
+      "details",
+      {},
+      el("summary", {}, "답한 내용"),
+      result.answers.map((a) => el("p", {}, `${a.question} `, el("b", {}, ANSWERS[a.answer]))),
+      el("p", {}, "쓰는 영역: ", el("b", {}, result.areas.join(", "))),
+    ),
+    below,
+  );
+}
+
 // ── 내 기록 ──────────────────────────────────────────────
 
 const table = (heads, rows) =>
@@ -491,7 +602,12 @@ async function showRecord(id) {
   const record = await api("GET", `/records/${id}`);
   if (mine !== turn) return;
   const back = el("p", { class: "notice" }, el("a", { class: "text-button", href: "#/records" }, "내 기록으로 돌아가기"));
-  show(record.title, record.kind === "privacy_policy" ? checkView(record.body, null, back) : resultView(record.body, back));
+  const view = {
+    qa: () => resultView(record.body, back),
+    privacy_policy: () => checkView(record.body, null, back),
+    ai_check: () => aiView(record.body, back),
+  }[record.kind];
+  show(record.title, view());
 }
 
 // ── 관리자 ───────────────────────────────────────────────
@@ -549,7 +665,7 @@ async function showAdmin() {
 // ── 화면 이동 ────────────────────────────────────────────
 
 function drawTop(current) {
-  const links = [["ask", "질문하기"], ["check", "문서 점검"], ["records", "내 기록"], ...(me.role === "admin" ? [["admin", "관리자"]] : [])];
+  const links = [["ask", "질문하기"], ["check", "문서 점검"], ["ai", "AI 진단"], ["records", "내 기록"], ...(me.role === "admin" ? [["admin", "관리자"]] : [])];
   // 주소가 그대로면 hashchange가 일어나지 않는다. 답을 보다가 "질문하기"를 눌러도 새로 그리게 한다
   const again = (e) => e.currentTarget.hash === location.hash && route();
   $("top").replaceChildren(
@@ -570,6 +686,7 @@ async function route() {
     if (name === "records" && id) await showRecord(encodeURIComponent(id));
     else if (name === "records") await showRecords();
     else if (name === "check") showCheck();
+    else if (name === "ai") await showAiCheck();
     else if (name === "admin" && me.role === "admin") await showAdmin();
     else showAsk();
   } catch (error) {
