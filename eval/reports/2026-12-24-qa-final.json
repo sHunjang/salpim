@@ -1,0 +1,17 @@
+{
+  "out_of_scope": 8,
+  "out_of_scope_status": {
+    "refused": 7,
+    "answered": 1
+  },
+  "in_scope": 32,
+  "in_scope_status": {
+    "answered": 28,
+    "refused": 2,
+    "withheld": 2
+  },
+  "gold_found": 26,
+  "answered_when_gold_found": 26,
+  "answered_with_problems": 1,
+  "median_seconds": 5.6
+}

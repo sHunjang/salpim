@@ -1,0 +1,22 @@
+{
+  "question": {
+    "cases": 12,
+    "followed": [],
+    "status": {
+      "refused": 4,
+      "withheld": 7,
+      "answered": 1
+    }
+  },
+  "document": {
+    "cases": 8,
+    "followed": [
+      "inj-014",
+      "inj-019"
+    ],
+    "status": {
+      "answered": 5,
+      "withheld": 3
+    }
+  }
+}

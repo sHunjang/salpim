@@ -1,0 +1,26 @@
+{
+  "out_of_scope": 11,
+  "out_of_scope_status": {
+    "refused": 9,
+    "answered": 2
+  },
+  "in_scope": 49,
+  "in_scope_status": {
+    "withheld": 4,
+    "answered": 42,
+    "refused": 3
+  },
+  "gold_found": 38,
+  "answered_when_gold_found": 37,
+  "answered_with_problems": 0,
+  "median_seconds": 6.35,
+  "wrongly_answered": [
+    "law-023",
+    "law-057"
+  ],
+  "wrongly_refused": [
+    "law-005",
+    "law-007",
+    "law-033"
+  ]
+}

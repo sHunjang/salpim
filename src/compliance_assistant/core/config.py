@@ -14,6 +14,8 @@ class Settings:
     database_url: str = field(repr=False)
     # HTTPS에서만 쿠키를 보낸다. 끄는 것은 http로 접속하는 로컬 개발뿐이다
     cookie_secure: bool = True
+    # 질의응답 모델을 불러올지. 메모리를 8GB쯤 쓰므로 켜라고 적었을 때만 불러온다
+    load_models: bool = False
 
 
 def load_settings() -> Settings:
@@ -23,4 +25,5 @@ def load_settings() -> Settings:
         raise RuntimeError("DATABASE_URL 환경변수가 없습니다. .env.example을 보고 .env에 넣으세요.")
     # "false"라고 정확히 적었을 때만 끈다. 오타가 나면 안전한 쪽(켜짐)으로 간다
     secure = os.environ.get("COOKIE_SECURE", "true").strip().lower() != "false"
-    return Settings(url, secure)
+    load_models = os.environ.get("LOAD_MODELS", "").strip().lower() == "true"
+    return Settings(url, secure, load_models)
