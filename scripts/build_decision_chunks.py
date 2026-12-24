@@ -50,20 +50,26 @@ def shared_names(records: dict[str, dict | None]) -> list[str]:
     if LOCAL_NAMES.exists():
         lines = LOCAL_NAMES.read_text(encoding="utf-8").splitlines()
         names |= {line.strip() for line in lines if line.strip()}
-    else:
-        print(f"주의: {LOCAL_NAMES} 가 없어 서비스 이름 목록 없이 가립니다")
     return sorted(names)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="결정문 가리기와 자르기 (이슈 #25)")
     ap.add_argument("--stats", type=Path, help="연도별 건수를 저장할 JSON 경로")
+    ap.add_argument(
+        "--without-local-names", action="store_true", help="이름 목록 없이 만든다 (시험용)"
+    )
     args = ap.parse_args()
 
     years: dict[str, Counter] = defaultdict(Counter)
     reasons: Counter = Counter()
     seen: set[str] = set()
     chunks = []
+    if not LOCAL_NAMES.exists() and not args.without_local_names:
+        raise SystemExit(
+            f"{LOCAL_NAMES} 가 없습니다. 이 목록이 없으면 서비스 이름이 남습니다.\n"
+            "시험용으로만 만들려면 --without-local-names를 붙이세요."
+        )
     records = load_records()
     extra = shared_names(records)
     print(f"결정문 {len(records)}건, 함께 가릴 이름 {len(extra)}개")

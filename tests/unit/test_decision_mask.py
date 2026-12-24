@@ -83,3 +83,34 @@ def test_extra_names_are_masked_but_do_not_count_as_own_applicant():
     # 남의 이름만 찾고 자기 신청인을 못 찾았으면 여전히 제외해야 한다
     record = {"신청인": "라마바", "이유": "가나톡에서 유출되었다."}
     assert not mask_decision(record, ["가나톡"]).usable
+
+
+# 아래는 2026-12-24 코드 검토에서 찾은 구멍이다
+@pytest.mark.parametrize(
+    "text",
+    [
+        "가나다㈜에 위탁하고 라마바 주식회사는 보관했다.",
+        "가나다(주)는 라마바㈜와 계약했다.",
+        "주식회사 가나다 및 라마바 유한회사가 보관했다.",
+    ],
+)
+def test_company_mark_on_either_side(text):
+    masked = text_of({"이유": text})
+    assert "가나다" not in masked and "라마바" not in masked
+
+
+def test_word_before_front_mark_is_kept():
+    assert text_of({"이유": "피심인은 ㈜가나다에 위탁했다."}).startswith("피심인은 ○○")
+
+
+@pytest.mark.parametrize("alias", ["가나리서치조사", "한국개인정보협회"])
+def test_alias_containing_a_common_word_is_still_suspicious(alias):
+    assert not mask_decision({"이유": f"피심인(이하 '{alias}')은 위반했다."}).usable
+
+
+def test_every_applicant_must_be_found():
+    record = {"신청인": "1. 가나다\n2. 라마바", "이유": "가나다의 위반"}
+    assert not mask_decision(record).usable
+    # 대표자 이름만 찾은 것은 회사를 찾은 것이 아니다
+    record = {"신청인": "가나다 대표자 홍길동", "이유": "홍길동이 운영한다."}
+    assert not mask_decision(record).usable

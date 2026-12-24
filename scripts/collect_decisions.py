@@ -35,6 +35,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="결정문 표본 수집 (이슈 #25)")
     ap.add_argument("--limit", type=int, default=20, help=f"본문을 받을 건수 (최대 {MAX_LIMIT})")
     ap.add_argument("--all", action="store_true", help="전부 받는다 (약 920건)")
+    ap.add_argument(
+        "--refresh-list", action="store_true", help="--all에서 목록을 다시 받아 새 결정문을 찾는다"
+    )
     ap.add_argument("--dry-run", action="store_true", help="서버를 부르지 않고 계획만 보여 준다")
     ap.add_argument("--timeout", type=float, default=30.0, help="요청 1회당 최대 대기 시간(초)")
     args = ap.parse_args()
@@ -51,7 +54,7 @@ def main() -> None:
     try:
         client = LawApiClient(oc_from_env(), DEFAULT_DIR, timeout=args.timeout)
         if args.all:
-            sample = fetch_all_lists(client)
+            sample = fetch_all_lists(client, refresh=args.refresh_list)
         else:
             sample = pick_sample(fetch_list(client), args.limit)
     except LawApiError as e:
