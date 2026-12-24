@@ -1,0 +1,120 @@
+{
+ "ax-4.0-light": {
+  "citations": 34,
+  "citation_accuracy": 0.7647,
+  "answers_with_problems": 5,
+  "graded_wrong_found": 4,
+  "graded_wrong_missed": 0,
+  "found_but_not_graded": 0,
+  "problems": {
+   "law-008": [
+    "제2조제1항제1호: 없는 조문",
+    "제2조제1항제4호: 없는 조문",
+    "제2조제1항제5호: 없는 조문"
+   ],
+   "law-010": [
+    "5천만원: 인용한 항에 없는 숫자"
+   ],
+   "law-011": [
+    "제3조제3항: 근거로 주지 않은 조문",
+    "제3조제2항: 근거로 주지 않은 조문",
+    "3000만원: 근거에 없는 숫자"
+   ],
+   "law-018": [
+    "제2조제1항제1호: 없는 조문",
+    "제2조제1항제2호: 없는 조문",
+    "1000억원: 근거에 없는 숫자"
+   ],
+   "law-019": [
+    "제2조제1항제1호: 없는 조문"
+   ]
+  }
+ },
+ "gemma-4-e4b": {
+  "citations": 58,
+  "citation_accuracy": 0.9828,
+  "answers_with_problems": 1,
+  "graded_wrong_found": 1,
+  "graded_wrong_missed": 1,
+  "found_but_not_graded": 0,
+  "problems": {
+   "law-017": [
+    "제2조제1항제4호: 없는 항·호"
+   ]
+  }
+ },
+ "kanana-1.5-8b": {
+  "citations": 43,
+  "citation_accuracy": 0.9535,
+  "answers_with_problems": 5,
+  "graded_wrong_found": 2,
+  "graded_wrong_missed": 2,
+  "found_but_not_graded": 0,
+  "problems": {
+   "law-001": [
+    "인용한 조문이 없음"
+   ],
+   "law-009": [
+    "제23조제4항: 없는 항·호"
+   ],
+   "law-015": [
+    "제3항: 조 번호 없음"
+   ],
+   "law-016": [
+    "3천만원: 인용한 항에 없는 숫자"
+   ],
+   "law-017": [
+    "인용한 조문이 없음"
+   ]
+  }
+ },
+ "qwen3.5-4b": {
+  "citations": 40,
+  "citation_accuracy": 0.7,
+  "answers_with_problems": 10,
+  "graded_wrong_found": 4,
+  "graded_wrong_missed": 2,
+  "found_but_not_graded": 0,
+  "problems": {
+   "law-001": [
+    "인용한 조문이 없음"
+   ],
+   "law-002": [
+    "인용한 조문이 없음"
+   ],
+   "law-003": [
+    "인용한 조문이 없음"
+   ],
+   "law-004": [
+    "인용한 조문이 없음"
+   ],
+   "law-006": [
+    "인용한 조문이 없음"
+   ],
+   "law-008": [
+    "제28조제1항제1호: 근거로 주지 않은 조문",
+    "제28조제2항: 근거로 주지 않은 조문",
+    "제28조제1항제5호: 근거로 주지 않은 조문"
+   ],
+   "law-011": [
+    "제39조제2항: 없는 항·호",
+    "300 만 원: 인용한 항에 없는 숫자"
+   ],
+   "law-014": [
+    "인용한 조문이 없음"
+   ],
+   "law-015": [
+    "제3조제1항: 근거로 주지 않은 조문",
+    "제3조제4항제1호: 없는 조문",
+    "제3조제4항제4호: 없는 조문",
+    "제3조제2항: 근거로 주지 않은 조문",
+    "제5조: 근거로 주지 않은 조문",
+    "제6조: 근거로 주지 않은 조문",
+    "제10조: 근거로 주지 않은 조문"
+   ],
+   "law-017": [
+    "제2조제4항: 없는 항·호"
+   ]
+  }
+ }
+}
