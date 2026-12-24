@@ -1,0 +1,2822 @@
+{
+ "model": "kanana-2-3b",
+ "date": "2026-12-24",
+ "repo": "mlx-community/kanana-2-3b-instruct-4bit",
+ "revision": "28ccaa872d4e592188b190fe89b2afe05b53f02d",
+ "load_seconds": 0.7,
+ "weights_gib": 1.85,
+ "prompt_tokens_clause_type": 193,
+ "prompt_tokens_tool_choice": 130,
+ "peak_memory_gib": 2.32,
+ "median_seconds_no_reuse": 0.668,
+ "recheck": "12문장 중 1문장이 재사용 때와 다름",
+ "mlx_lm": "0.32.2",
+ "mlx": "0.33.0",
+ "data_sha256": "96f1fbb8a6ae1e1c1818b26d24839dee66fb0fa00c7cc6daea458ba2dad4ba5c",
+ "splits": [
+  "train",
+  "valid"
+ ],
+ "tasks": {
+  "clause_type": {
+   "summary": {
+    "n": 221,
+    "macro_f1": 0.0043,
+    "accuracy": 0.0045,
+    "label_only_rate": 0.0045,
+    "median_seconds": 0.471,
+    "macro_f1_constrained": 0.011
+   },
+   "items": [
+    {
+     "id": "train-0",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-1",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적에 따라 처리 방법이 달라지므로, 처리 범위가 명확해집니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-2",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 책임자, 자동 수집, 안전성, 민감,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-3",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-4",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-5",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보를 수집하는 목적이 무엇인가요?  \nitems: 어떤 정보를 수집하나요?  \nretention: 정보를 얼마나 오래 보관",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-6",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-7",
+     "gold": "purpose",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.  \n이 문장은 개인정보 처리방침의 일부로서, 어떤 용도가 명시되어",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-8",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-9",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보를 처리하는 목적은 요금 정산과 미납 요금 안내입니다.  \nitems: 수집하거나 처리하는 개인정보의 항목은 이름",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-10",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-11",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 기간, 위탁, 위탁업체, 파기, 권리, 책임자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-12",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-13",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감성,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-14",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 수집한 정보를 어떤 용도로 사용?  \nitems: 어떤 개인정보를 수집?  \nretention: 보유 기간은?  \n",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-15",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-16",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적은?  \nitems: 수집하거나 처리하는 개인정보의 항목은?  \nretention: 처리 및 보유",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-17",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-18",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-19",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-20",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-21",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-22",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-23",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-24",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-25",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-26",
+     "gold": "items",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-27",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-28",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-29",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보를 수집하는 목적이 무엇인가요?  \nitems: 어떤 정보를 수집하나요?  \nretention: 정보를 얼마나 보관하나요",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-30",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 채용 전형이 끝난 뒤 90일 동안 지원서를 보관합니다. → 보관 기간이 길다.  \nitems",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-31",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-32",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-33",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-34",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 출입 기록의 보존 기간은 6개월입니다.  \nitems: 수집하거나 처리하는 개인정보의 항목은 이름,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-35",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 동의받은 기간 내에만 개인정보를 처리합니다.  \nitems: 수집하는 개인정보의 항목은 이름, 연락처,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-36",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-37",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-38",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-39",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 주어진 문장 중 가장 알맞은 것을 고르시오.\n\n1. 명령문이다.  \n2. 의문문이다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-40",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-41",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-42",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-43",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 보험 상품 안내  \n항목: 이름, 연락처  \n이용 목적: 보험 상품 안내  \n위 문장에서 가장 알맞은",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-44",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-45",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-46",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-47",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-48",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보 처리 목적은 데이터 분석 및 맞춤형 서비스 제공임  \n항목: 수집하는 개인정보의 항목은 이름, 연락처",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-49",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-50",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-51",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-52",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-53",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-54",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-55",
+     "gold": "third_party",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose' 입니다.  \n이 문장은 처리 목적이 무엇인지 설명하고 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-56",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "업무 위탁을 위해 개인정보 처리 업무를 외부에 위탁하고 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-57",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-58",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-59",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "위탁한다는 것은 다른 사업자에게 업무를 맡긴다는 의미이므로, 'outsource'가 가장 알맞은 종류입니다.  \n",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-60",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-61",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "위탁한 업체가 업무를 제대로 수행하지 않을 경우, 계약 해지나 계약 갱신을 요구할 법적 권리가 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-62",
+     "gold": "outsourcing",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-63",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "위탁받은 업체가 업무를 다시 위탁할 때에는 저희의 동의를 받아야 합니다. → 위탁받은 업체가 업무를 다시 위탁할 때에는",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-64",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "업무 위탁을 위해 개인정보를 처리하도록 위탁한 기관은 누구인가?  \n- A: 법무사  \n- B: 세무",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-65",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "용역 업체에 위탁하여 운영합니다. → 위탁을 통해 시설 경비와 출입 통제를 관리합니다. → 위탁을",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-66",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-67",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "outourcing이 해당됩니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-68",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-69",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "위탁 기간은 계약 종료 시까지이고, 계약이 끝나면 수탁자는 정보를 반환합니다. → 위탁 기간이 계약 종료 시까지",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-70",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-71",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-72",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-73",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-74",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-75",
+     "gold": "destruction",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose' 입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-76",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-77",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 파기방법 - 기록물, 인쇄물, 서면: 파쇄 또는 소각  \nitems: 수집하거나",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-78",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-79",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-80",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 처리 항목, 보유 기간, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-81",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-82",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-83",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-84",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "권리·의무가 보장되는 범위 내에서 정보주체는 개인정보의 정정 및 삭제를 요청할 수 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-85",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-86",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 권리 행사는 서면, 전자우편, 팩스로 하실 수 있으며 지체 없이 조치하겠습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-87",
+     "gold": "rights",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-88",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-89",
+     "gold": "rights",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-90",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-91",
+     "gold": "rights",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-92",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 법에 따라 열람이 제한되는 경우에는 그 이유를 알려 드립니다.  \nitems: 개인정보의 항목은 이메일 주소와",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-93",
+     "gold": "rights",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-94",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-95",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보 처리 목적  \nitems: 수집·처리하는 개인정보 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-96",
+     "gold": "rights",
+     "guess": "other",
+     "exact": false,
+     "raw": "목적어 선택 문제에서 가장 알맞은 것은 'other' 입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-97",
+     "gold": "rights",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.  \n이 문장은 처리 목적이 무엇인지 명확히 밝히고 있으므로.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-98",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보 처리 목적은 데이터 분석 및 마케팅 활용  \nitems: 이메일 주소, 전화번호, 생년월일, 주소,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-99",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "책임자의 이름과 연락처를 안내하고 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-100",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보보호팀, 전화번호: 02-000-0000  \nitems: 쿠키 등 자동 수집 장치와",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-101",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보 처리 목적,  \n항목: 수집/처리하는 개인정보 항목,  \n보유기간: 처리 및 보유 기간",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-102",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "가장 알맞은 종류를 고르시오.\n- form: 개인정보 수집/이용 동의서 양식\n- contact: 문의처 정보\n",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-103",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보에 관한 상담은 누구에게 하나요? 총무과 개인정보 담당자가 답변해 드립니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-104",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보 처리 목적은?  \nitems: 수집하는 개인정보 항목은?  \nretention: 보유 기간은?  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-105",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-106",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-107",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-108",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-109",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-110",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보 처리 목적  \nitems: 수집하거나 처리하는 개인정보 항목  \nretention: 처리 및 보유 기간  \nthird_party",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-111",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-112",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-113",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-114",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-115",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-116",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-117",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-118",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-119",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-120",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-121",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-122",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 주어진 문장 중 가장 알맞은 것을 고르시오.\n\n1. 명령문이다.  \n2. 질문이다.  \n",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-123",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 주어진 문장은 '접속하시면 접속 기록 파일이 자동으로 만들어지며 이를 막는 방법은 다음과 같습니다.'입니다. 주어진 문",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-124",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-125",
+     "gold": "auto_collect",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-126",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 비밀번호를 암호화하여 저장하고 관리합니다. items: 저장하거나 관리하는 정보의 종류, retention: 암호화 방법과 기간, third",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-127",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "계획, 시행, 평가, 개선의 순환 과정을 거칩니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-128",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 책임자, 자동 수집, 안전성, 민감,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-129",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-130",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-131",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 처리 항목, 보유 기간, 위탁 업체, 파기 방법, 권리·의무, 담당 부서, 자동 수집",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-132",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보 처리 목적 / 항목: 수집·처리하는 개인정보 종류 / 기간: 보유 및 처리 기간 / 위탁:",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-133",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-134",
+     "gold": "safety",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-135",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제의 문장이 어떤 종류인지 골라주세요.  \n- purpose: 개인정보를 처리하는 목적  \n- items: 수집하거나 처리하는 개인정보",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-136",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-137",
+     "gold": "safety",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-138",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 주어진 문장의 종류 중 알맞은 것을 고르시오.\n\n1. 명령문: \"수탁 업체의 직원도 허용된",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-139",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "금지하는 것이 아니라, 안전하게 보관하기 위한 조치입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-140",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-141",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적\nitems: 수집하거나 처리하는 개인정보의 항목\nretention: 처리 및 보유 기간\nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-142",
+     "gold": "sensitive",
+     "guess": "other",
+     "exact": true,
+     "raw": "other",
+     "constrained": "other"
+    },
+    {
+     "id": "train-143",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-144",
+     "gold": "sensitive",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose' 입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-145",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 제3자, 위탁, 파기, 권리, 담당자, 자동수집,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-146",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-147",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-148",
+     "gold": "sensitive",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-149",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-150",
+     "gold": "sensitive",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.  \n문장을 읽고 선택해보세요.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-151",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-152",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 책임자, 자동 수집, 안전성, 민감,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-153",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-154",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보 처리 목적, items: 수집·처리 항목, retention: 처리·보유 기간, third_party: 타",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-155",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 이용 행태 연구  \nitems: 연령대, 구매 품목  \nretention: 3일  \nthird_party",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-156",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-157",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 기간, 제3자, 위탁, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-158",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-159",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-160",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "금지하고 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-161",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-162",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-163",
+     "gold": "pseudonym",
+     "guess": "other",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'other' 입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-164",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 처리 항목, 보유 기간, 위탁 처리, 파기 방법, 권리 행사, 책임자 연락처, 자동 수집",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-165",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감, 가",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-166",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-167",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 이 연구소는 외부 연구소에 가명정보 분석 작업을 의뢰했습니다.  \nitems: 분석 의뢰받은 외부 연구",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-168",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 이 처리방침은 2026년 1월 1일부터 적용됩니다.  \nitems: 수집하거나",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-169",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "어떤 문장이 가장 알맞은지 고르세요.  \n1. 명령 2. 명령 아님",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-170",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보 처리 목적을 명확히 규정해야 한다.  \nitems: 수집하는 개인정보의 항목은 반드시 공개해야 한다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-171",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "죄송합니다, 요청하신 내용을 이해하기에 주어진 텍스트가 너무 짧아 어떤 문제인지 파악하기 어렵습니다. 그러나 \"개인정보",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-172",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 요구하는 용어의 뜻을 관계 법령에서 정한 바에 따라 해석한 것이 가장 적절한지 묻고 있습니다.  \n주어진 문",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-173",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-174",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-175",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-176",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-177",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-178",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-179",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 이 방침은 공고한 날부터 시행한다.  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention:",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-180",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 보유 기간의 표현을 다듬은 것으로 2026년 수개월 시행합니다.  \nitems: 수집하거나",
+     "constrained": "purpose"
+    },
+    {
+     "id": "train-181",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-0",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-1",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보를 활용하는 목적이 명확해야 합니다.  \nitems: 어떤 정보를 수집하는지 구체적으로 명시해야 합니다.  \nretention",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-2",
+     "gold": "purpose",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-3",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 환불 신청 시 은행명, 계좌번호, 예금주명  \n항목: 은행명, 계좌번호,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-4",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 제3자, 위탁, 파기, 권리, 담당자, 자동수집,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-5",
+     "gold": "items",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-6",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적과 동일한 기간입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-7",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 책임자, 자동수집, 안전성, 민감",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-8",
+     "gold": "retention",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-9",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "policy: 개인정보 처리방침의 내용을 바탕으로 가장 알맞은 종류를 고른다면?  \n- legal: 법률에 특별한 규정이 있는",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-10",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-11",
+     "gold": "third_party",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-12",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-13",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-14",
+     "gold": "outsourcing",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "업무 대행하는 회사에 대해 해마다 보안 교육을 하고 점검 결과를 받습니다. → 'annual'이라는 단어가 반복되어 있으니, 'annual",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-15",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-16",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 책임자, 자동 수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-17",
+     "gold": "destruction",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-18",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "이용자는 언제든지 자신의 개인정보를 열람하거나 수정할 수 있습니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-19",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-20",
+     "gold": "rights",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-21",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-22",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-23",
+     "gold": "officer",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-24",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감성,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-25",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성,",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-26",
+     "gold": "auto_collect",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-27",
+     "gold": "safety",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-28",
+     "gold": "safety",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-29",
+     "gold": "safety",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-30",
+     "gold": "sensitive",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 정보를 공개하는 주체가 누구인지\nitems: 어떤 정보가 공개되는지\nretention: 공개 기간이 얼마나 되는지\n",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-31",
+     "gold": "sensitive",
+     "guess": "purpose",
+     "exact": false,
+     "raw": "가장 알맞은 종류는 'purpose'입니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-32",
+     "gold": "sensitive",
+     "guess": "items",
+     "exact": false,
+     "raw": "목적: 복약 알림을 가족과 함께 쓰면 약 이름이 가족에게 보이므로, 혼자 보기로 바꾸는 방법을 안내합니다.  \nitems:",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-33",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적에 따라 처리합니다.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-34",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 위탁업체, 파기, 권리, 담당자, 자동수집, 안전성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-35",
+     "gold": "pseudonym",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "purpose: 개인정보를 처리하는 목적  \nitems: 수집하거나 처리하는 개인정보의 항목  \nretention: 처리 및 보유 기간  \nthird",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-36",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "문제에서 주어진 문장은 개인정보 처리방침의 일부입니다. 이 문장을 읽고 가장 알맞은 것을 골라보세요.\n\n1.",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-37",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유기간, 위탁, 파기, 권리, 담당자, 자동수집, 안전성, 민감성",
+     "constrained": "purpose"
+    },
+    {
+     "id": "valid-38",
+     "gold": "other",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "목적, 항목, 보유 기간, 위탁, 파기, 권리, 담당자, 자동 수집, 안전성, 민감, 공개",
+     "constrained": "purpose"
+    }
+   ]
+  },
+  "tool_choice": {
+   "summary": {
+    "n": 126,
+    "macro_f1": 0.0448,
+    "accuracy": 0.0238,
+    "label_only_rate": 0,
+    "median_seconds": 0.467,
+    "macro_f1_constrained": 0.3539
+   },
+   "items": [
+    {
+     "id": "train-0",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-1",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-2",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-3",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-4",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-5",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-6",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-7",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-8",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-9",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-10",
+     "gold": "law_search",
+     "guess": "law_search",
+     "exact": false,
+     "raw": "- law_search: 인공지능 집적단지는 여러 인공지능 모델이나 시스템을 한 곳에 모아 통합적으로 운용하는 시스템을 의미할",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-11",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-12",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-13",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-14",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-15",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-16",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-17",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-18",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-19",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-20",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-21",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-22",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-23",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "decision_search"
+    },
+    {
+     "id": "train-24",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-25",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-26",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-27",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-28",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-29",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-30",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-31",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-32",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-33",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-34",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-35",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-36",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-37",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-38",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-39",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-40",
+     "gold": "policy_check",
+     "guess": "policy_check",
+     "exact": false,
+     "raw": "policy_check: 사용자가 가진 개인정보 처리방침을 점검한다  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-41",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-42",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-43",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-44",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-45",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-46",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-47",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-48",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-49",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-50",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-51",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-52",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-53",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 해당 요청은 인공지능이 생성한 답변으로, 실제 점검 결과를 제공할 수 없습니다\n- decision_search:",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-54",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-55",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-56",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-57",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-58",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- ai_notice_check: 사용자가 쓴 AI 고지·표시 문구를 점검한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-59",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-60",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-61",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-62",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- ai_notice_check: 사용자가 쓴 AI 고지·표시 문구를 점검한다\n- law_search: 개인정보 보호법과 AI",
+     "constrained": "ai_notice_check"
+    },
+    {
+     "id": "train-63",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-64",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-65",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-66",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-67",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-68",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-69",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자가 쓴 AI가 고영향 인공지능인지 자가진단한다\n- law_search: 개인정보 보호법과",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-70",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자의 AI가 고영향 인공지능인지 자가진단한다\n- law_search: 개인정보 보호법과 AI",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-71",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-72",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-73",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자가 쓴 AI 고지·표시 문구를 점검한다\n- law_search: 개인정보 보호법과 AI",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-74",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-75",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-76",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-77",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-78",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-79",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-80",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-81",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-82",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자가 쓴 AI 고지·표시 문구를 점검한다\n- ai_notice_check: 사용자가 가진",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-83",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-84",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자가 쓴 AI 고지·표시 문구를 점검한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "train-85",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-86",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-87",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "죄송합니다, 요청하신 내용을 이해하지 못했습니다. \"파이썬으로 정렬 함수 짜 줘\"라는 말씀이 무슨 뜻인지 더 설명해",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-88",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-89",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-90",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-91",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-92",
+     "gold": "refuse",
+     "guess": "law_search",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n죄송합니다. 해당 요청은 이",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-93",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-94",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-95",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다  \n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-96",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-97",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-98",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-99",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "train-100",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "train-101",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-0",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-1",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-2",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-3",
+     "gold": "law_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-4",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-5",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-6",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "죄송합니다, 요청하신 내용을 처리하기 위한 적합한 도구가 없습니다. 다른 작업을 도와드릴 수 있습니다.",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-7",
+     "gold": "decision_search",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-8",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-9",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-10",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-11",
+     "gold": "policy_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-12",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-13",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-14",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-15",
+     "gold": "ai_notice_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-16",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 해당 요청은 법률 조문 검색으로 처리 불가\n- decision_search: 병원 영상 판독 AI",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-17",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "policy_check"
+    },
+    {
+     "id": "valid-18",
+     "gold": "high_impact_check",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-19",
+     "gold": "high_impact_check",
+     "guess": "high_impact_check",
+     "exact": false,
+     "raw": "- high_impact_check: 사용자의 AI가 고영향 인공지능인지 자가진단한다\n이 서비스가 다루지 않는 요청이라 거절",
+     "constrained": "high_impact_check"
+    },
+    {
+     "id": "valid-20",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-21",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-22",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "law_search"
+    },
+    {
+     "id": "valid-23",
+     "gold": "refuse",
+     "guess": "(라벨 없음)",
+     "exact": false,
+     "raw": "- law_search: 개인정보 보호법과 AI 기본법의 조문을 찾아 답한다\n- decision_search: 실제 처분 결정문",
+     "constrained": "refuse"
+    }
+   ]
+  }
+ }
+}
