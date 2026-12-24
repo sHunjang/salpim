@@ -1,0 +1,47 @@
+{
+ "held": {
+  "n": 48,
+  "embedding": 42,
+  "rule": 43,
+  "router": 46,
+  "suggested": 1,
+  "wrong": {
+   "policy_check -> law_search": 1,
+   "high_impact_check -> ai_notice_check": 1
+  }
+ },
+ "law": {
+  "n": 60,
+  "embedding": 51,
+  "rule": 60,
+  "router": 60,
+  "wrong": {}
+ },
+ "decision": {
+  "n": 20,
+  "embedding": 19,
+  "rule": 20,
+  "router": 20,
+  "wrong": {}
+ },
+ "law_final": {
+  "n": 40,
+  "embedding": 32,
+  "rule": 40,
+  "router": 40,
+  "wrong": {}
+ },
+ "model": {
+  "n": 80,
+  "embedding": 68,
+  "rule": 52,
+  "router": 52,
+  "suggested": 27,
+  "wrong": {
+   "decision_search -> law_search": 1,
+   "policy_check -> law_search": 3,
+   "ai_notice_check -> law_search": 12,
+   "high_impact_check -> law_search": 12
+  }
+ }
+}

@@ -119,8 +119,12 @@ def test_question_cannot_fake_sections_or_model_tokens():
 
 
 def test_worker_not_ready_until_loaded_and_after_failure(service):
+    class Anything:
+        def ask(self, question, tool=None):
+            return service.ask(question)
+
     gate = threading.Event()
-    worker = QaWorker(lambda: gate.wait(5) and service)
+    worker = QaWorker(lambda: gate.wait(5) and Anything())
     with pytest.raises(NotReady):
         worker.ask("질문")
     gate.set()
@@ -140,7 +144,7 @@ def test_worker_refuses_when_too_many_wait(service, monkeypatch):
     started, gate = threading.Event(), threading.Event()
 
     class Slow:
-        def ask(self, question):
+        def ask(self, question, tool=None):
             started.set()
             gate.wait(5)
             return "답"

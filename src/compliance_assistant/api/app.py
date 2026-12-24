@@ -19,7 +19,7 @@ from compliance_assistant.api.qa_worker import QaWorker
 from compliance_assistant.api.routes import admin, auth, checks, qa, records
 from compliance_assistant.core.config import Settings, load_settings
 from compliance_assistant.db.models import Base
-from compliance_assistant.rag.qa import load_service
+from compliance_assistant.routing.assistant import load_assistant
 from compliance_assistant.security.pii import install_log_masking
 
 WEB = Path(__file__).parent.parent / "web"
@@ -46,7 +46,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # 자동 API 문서는 끈다. 로그인 없이 관리자 기능의 목록이 보이기 때문이다
     app = FastAPI(title="Compliance Assistant", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
-    app.state.qa = QaWorker(load_service) if settings.load_models else None
+    app.state.qa = QaWorker(load_assistant) if settings.load_models else None
     app.state.engine = engine
     app.state.sessionmaker = sessionmaker(engine, expire_on_commit=False)
 

@@ -7,12 +7,16 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from compliance_assistant.rag.rerank import PairScorer
-from compliance_assistant.rag.retrieval import TextEncoder
+from compliance_assistant.rag.retrieval import EmbeddingSpec, TextEncoder
 
 COLLECTION = "decisions"
 
@@ -29,8 +33,39 @@ class DecisionHit:
     text: str
 
 
-def build_decision_index(client: Any, rows: Sequence[dict], encoder: TextEncoder) -> Any:
-    """조각을 벡터로 바꿔 저장한다. 같은 이름이 이미 있으면 오류가 난다 (조용히 섞지 않는다)."""
+def vector_key(rows: Sequence[dict], spec: EmbeddingSpec) -> str:
+    """조각의 글과 임베딩 모델이 그대로인지 확인할 지문. 하나라도 바뀌면 값이 달라진다."""
+    digest = hashlib.sha256(repr(spec).encode())
+    for r in rows:
+        digest.update(f"\0{r['chunk_id']}\0{r['text']}".encode())
+    return digest.hexdigest()
+
+
+def save_vectors(path: Path, key: str, vectors: Sequence[Sequence[float]]) -> None:
+    # 다 쓴 뒤에 이름을 바꾼다. 쓰다가 끊겨도 깨진 파일이 제자리에 남지 않는다
+    partial = path.with_name(f"partial-{path.name}")
+    np.savez(partial, key=np.array(key), vectors=np.asarray(vectors, dtype=np.float32))
+    partial.replace(path)
+
+
+def load_vectors(path: Path, key: str) -> list[list[float]]:
+    """미리 만들어 둔 벡터를 읽는다. 다른 글이나 모델로 만든 것이면 쓰지 않고 오류를 낸다."""
+    with np.load(path, allow_pickle=False) as saved:
+        if str(saved["key"]) != key:
+            raise ValueError("벡터가 지금 조각과 다릅니다. scripts/build_decision_vectors.py 실행")
+        return saved["vectors"].tolist()
+
+
+def build_decision_index(
+    client: Any,
+    rows: Sequence[dict],
+    encoder: TextEncoder,
+    vectors: Sequence[Sequence[float]] | None = None,
+) -> Any:
+    """조각을 벡터로 바꿔 저장한다. 같은 이름이 이미 있으면 오류가 난다 (조용히 섞지 않는다).
+
+    vectors를 주면 새로 계산하지 않는다. 2천 조각이 넘어 계산에 1분 이상 걸린다.
+    """
     collection = client.create_collection(
         COLLECTION, embedding_function=None, configuration={"hnsw": {"space": "cosine"}}
     )
@@ -39,7 +74,9 @@ def build_decision_index(client: Any, rows: Sequence[dict], encoder: TextEncoder
         part = rows[start : start + size]
         collection.add(
             ids=[r["chunk_id"] for r in part],
-            embeddings=encoder.encode_documents([r["text"] for r in part]),
+            embeddings=vectors[start : start + size]
+            if vectors is not None
+            else encoder.encode_documents([r["text"] for r in part]),
             documents=[r["text"] for r in part],
             metadatas=[
                 # Chroma에는 None을 넣을 수 없어 의결일이 없으면 빈 글자로 둔다
