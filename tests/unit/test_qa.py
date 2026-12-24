@@ -156,3 +156,16 @@ def test_worker_refuses_when_too_many_wait(service, monkeypatch):
     first.join(5)
     assert worker.ask("3") == "답"  # 자리가 나면 다시 받는다
     worker.close()
+
+
+def test_same_number_in_two_laws_marks_only_the_one_with_that_paragraph(service):
+    rows = [
+        row(31, "제31조(보호책임자)\n① 지정한다.\n② 알린다."),
+        row(31, "제31조(투명성)\n① 고지한다.", law_id="014820", law_name="인공지능 기본법"),
+    ]
+    service.generator.text = "알려야 합니다. (제31조 제2항)"
+    result = service.answer("질문", rows, {})
+    assert [(s.law_name, s.cited) for s in result.sources] == [
+        ("개인정보 보호법", True),
+        ("인공지능 기본법", False),
+    ]
