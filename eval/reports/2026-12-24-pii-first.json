@@ -1,0 +1,55 @@
+{
+  "values": 31,
+  "found": 30,
+  "right_kind": 30,
+  "by_kind": {
+    "rrn": [
+      6,
+      6
+    ],
+    "phone": [
+      9,
+      10
+    ],
+    "email": [
+      4,
+      4
+    ],
+    "card": [
+      4,
+      4
+    ],
+    "account": [
+      4,
+      4
+    ],
+    "license": [
+      1,
+      1
+    ],
+    "passport": [
+      2,
+      2
+    ]
+  },
+  "missed": [
+    "pii-028:phone"
+  ],
+  "clean_sentences": 22,
+  "wrongly_masked_clean": [],
+  "wrongly_masked_other": [],
+  "clean_texts": {
+    "법령 조각": [
+      0,
+      228
+    ],
+    "법령 질문(조정용)": [
+      0,
+      60
+    ],
+    "결정례 질문": [
+      0,
+      20
+    ]
+  }
+}

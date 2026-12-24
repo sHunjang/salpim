@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: 현재 브랜치로 PR 열기. 변경 파일·검사(ruff, pytest, 비밀·원문 스캔) 확인 후, 승인을 받고 푸시·PR 생성 (템플릿, Closes #N, 이슈 라벨·마일스톤 복사). 병합은 하지 않는다. 사용자가 /open-pr을 입력할 때만 실행한다.
+description: 현재 브랜치로 PR 열기. 변경 파일·검사(ruff, pytest, 비밀·원문 스캔) 확인 후, 승인을 받고 푸시·PR 생성 (템플릿, Closes #N, 이슈 라벨·마일스톤 복사). 이 스킬은 병합하지 않는다. 사용자가 /open-pr을 입력할 때만 실행한다.
 # 푸시·PR은 외부에 공개되는 작업이므로 Claude가 스스로 실행하지 못하게 한다.
 disable-model-invocation: true
 # Context용 읽기 명령만 미리 허용한다. push, pr create는 일부러 넣지 않는다 (매번 승인 받기 위해).
@@ -16,7 +16,7 @@ allowed-tools: Bash(git status:*), Bash(git branch --show-current:*), Bash(git l
 - main 대비 변경 파일: !`git diff --stat origin/main...HEAD`
 
 ## 절차
-각 단계 결과를 짧게 보고한다. 문제가 있으면 멈추고 보여준다. **`gh pr merge`는 절대 실행하지 않는다** (병합은 사용자가 웹에서 "Create a merge commit"으로 한다).
+각 단계 결과를 짧게 보고한다. 문제가 있으면 멈추고 보여준다. 이 스킬 안에서는 `gh pr merge`를 실행하지 않는다. 병합은 CLAUDE.md의 "Git·GitHub 운영" 규칙을 따른다.
 
 1. **전제 확인**
    - 브랜치가 `main`이면 멈춘다.

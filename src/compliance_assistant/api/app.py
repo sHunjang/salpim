@@ -16,9 +16,11 @@ from sqlalchemy.orm import sessionmaker
 from compliance_assistant.api.routes import admin, auth, records
 from compliance_assistant.core.config import Settings, load_settings
 from compliance_assistant.db.models import Base
+from compliance_assistant.security.pii import install_log_masking
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
+    install_log_masking()  # 무엇보다 먼저: 뒤에서 나는 오류의 로그도 가린다
     settings = settings or load_settings()
     # hide_parameters: DB 오류 메시지에 이메일이나 해시가 찍히지 않게 한다
     engine = create_engine(settings.database_url, pool_pre_ping=True, hide_parameters=True)
