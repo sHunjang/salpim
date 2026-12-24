@@ -75,3 +75,11 @@ def test_institution_names_are_masked():
 def test_alias_without_quotes_is_suspicious():
     # 2026-12-24 표본을 읽다가 찾은 실수: 따옴표가 없어서 별칭 검사를 지나갔다
     assert not mask_decision({"이유": "피심인 1(이하 가나시)은 지방자치단체이다."}).usable
+
+
+def test_extra_names_are_masked_but_do_not_count_as_own_applicant():
+    record = {"이유": "이용자가 '가나톡 계정 삭제'를 눌렀다."}
+    assert "가나톡" not in mask_decision(record, ["가나톡"]).sections["이유"]
+    # 남의 이름만 찾고 자기 신청인을 못 찾았으면 여전히 제외해야 한다
+    record = {"신청인": "라마바", "이유": "가나톡에서 유출되었다."}
+    assert not mask_decision(record, ["가나톡"]).usable

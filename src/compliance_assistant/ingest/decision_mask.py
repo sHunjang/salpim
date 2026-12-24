@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 # 검색에 쓰는 칸. 여기에 없는 칸(신청인, 위원서명, 별지 등)은 결과에 들어가지 않는다.
@@ -38,7 +39,7 @@ _BARE_ALIAS = re.compile(r"\(\s*이하\s*,?\s*([가-힣A-Za-z][^'‘’\"“”(
 # 끝말만 봐도 기관 이름인 낱말: "가나병원", "다라시청". 앞부분이 있는 것만 가린다
 _INSTITUTION = re.compile(
     r"[가-힣]+(?:시청|구청|군청|도청|특별시|광역시|특별자치시|특별자치도|병원|대학교|"
-    r"고등학교|중학교|초등학교|공단|은행)"
+    r"고등학교|중학교|초등학교|공단|은행|교육청|보건소|주민센터|행정복지센터|체육센터|문화재단)"
 )
 # "가나다(이하 '피심인')": 괄호 바로 앞 낱말이 이름 자리다
 _BEFORE_ALIAS = re.compile(rf"({_WORD}(?:[ ,]+[A-Za-z.]+)*)\s*(?=\(\s*이하\s*,?\s*['‘’\"“]피심인)")
@@ -111,17 +112,23 @@ def find_doubts(text: str) -> list[str]:
     return doubts
 
 
-def mask_decision(record: dict) -> Masked:
-    """의결서 한 건을 가린다. record는 API 응답의 '의결서' 부분이다."""
-    names = applicant_names(record.get("신청인"))
+def mask_decision(record: dict, extra_names: Sequence[str] = ()) -> Masked:
+    """의결서 한 건을 가린다. record는 API 응답의 '의결서' 부분이다.
+
+    extra_names: 이 결정문의 신청인은 아니지만 함께 가릴 이름 (다른 결정문의 신청인, 서비스 이름).
+    """
+    own = applicant_names(record.get("신청인"))
+    names = sorted({*own, *extra_names}, key=len, reverse=True)
     sections: dict[str, str] = {}
     replaced = 0
+    found_own = False
     for key in SECTIONS:
         text = _TAG.sub(" ", str(record.get(key) or ""))
         text = _URL.sub("[주소]", text)
         for name in names:
             text, n = _name_pattern(name).subn(MASK, text)
             replaced += n
+            found_own = found_own or (n > 0 and name in own)
         for pattern in (rf"{_MARK}\s*{_WORD}", rf"{_WORD}\s*{_MARK}"):
             text, n = re.subn(pattern, MASK, text)
             replaced += n
@@ -132,7 +139,7 @@ def mask_decision(record: dict) -> Masked:
         if text.strip():
             sections[key] = text.strip()
     result = Masked(sections, replaced, find_doubts("\n".join(sections.values())))
-    if names and not replaced:
+    if own and not found_own:
         # 신청인 이름이 있는데 본문에서 하나도 못 찾았다 = 다른 표기로 적혀 있을 수 있다
         result.doubts.append("신청인 이름을 본문에서 찾지 못함")
     return result

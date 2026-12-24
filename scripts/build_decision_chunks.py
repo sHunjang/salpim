@@ -18,11 +18,41 @@ from dataclasses import asdict
 from pathlib import Path
 
 from compliance_assistant.ingest.decision_collect import parse_date
-from compliance_assistant.ingest.decision_mask import mask_decision
+from compliance_assistant.ingest.decision_mask import applicant_names, mask_decision
 from compliance_assistant.rag.decision_chunking import build_decision_chunks
 
 INPUT = Path("data/raw/decisions")
+# 사람이 찾은 서비스·기관 이름 (한 줄에 하나). 회사 이름이라 레포가 아니라 이 컴퓨터에만 둔다
+LOCAL_NAMES = Path("data/raw/decisions/extra_names.txt")
+MIN_SHARED = 4  # 다른 결정문에도 적용할 신청인 이름의 최소 글자 수. 짧으면 일반 낱말까지 가린다
 OUTPUT = Path("data/processed/decision_chunks.jsonl")
+
+
+def load_records() -> dict[str, dict | None]:
+    """저장본을 모두 읽는다. 본문이 없는 응답은 None으로 둔다."""
+    records: dict[str, dict | None] = {}
+    for path in sorted(INPUT.glob("ppc_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        record = data.get("PpcService", {}).get("의결서")
+        records[path.stem.removeprefix("ppc_")] = record if isinstance(record, dict) else None
+    return records
+
+
+def shared_names(records: dict[str, dict | None]) -> list[str]:
+    """모든 결정문에서 가릴 이름: 신청인 이름 전체 + 사람이 찾은 이름."""
+    names = {
+        name
+        for record in records.values()
+        if record
+        for name in applicant_names(record.get("신청인"))
+        if len(name.replace(" ", "")) >= MIN_SHARED
+    }
+    if LOCAL_NAMES.exists():
+        lines = LOCAL_NAMES.read_text(encoding="utf-8").splitlines()
+        names |= {line.strip() for line in lines if line.strip()}
+    else:
+        print(f"주의: {LOCAL_NAMES} 가 없어 서비스 이름 목록 없이 가립니다")
+    return sorted(names)
 
 
 def main() -> None:
@@ -34,16 +64,16 @@ def main() -> None:
     reasons: Counter = Counter()
     seen: set[str] = set()
     chunks = []
-    for path in sorted(INPUT.glob("ppc_*.json")):
-        number = path.stem.removeprefix("ppc_")
-        data = json.loads(path.read_text(encoding="utf-8"))
-        record = data.get("PpcService", {}).get("의결서")
-        if not isinstance(record, dict):
+    records = load_records()
+    extra = shared_names(records)
+    print(f"결정문 {len(records)}건, 함께 가릴 이름 {len(extra)}개")
+    for number, record in records.items():
+        if record is None:
             years["없음"]["본문 없음"] += 1
             continue
         day = parse_date(record.get("의결연월일")) or parse_date(record.get("의결일자"))
         count = years[str(day.year) if day else "없음"]
-        masked = mask_decision(record)
+        masked = mask_decision(record, extra)
         body = masked.sections.get("이유", "") + masked.sections.get("주문", "")
         if not masked.usable:
             count["제외"] += 1
