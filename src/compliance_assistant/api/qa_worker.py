@@ -13,7 +13,7 @@ from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from threading import BoundedSemaphore
 
-from compliance_assistant.rag.qa import QaResult, QaService
+from compliance_assistant.routing.assistant import Assistant, Reply
 
 log = logging.getLogger(__name__)
 MAX_WAITING = 4  # 답 하나에 몇 초가 걸린다. 더 쌓이면 기다리게 하지 않고 바로 알린다
@@ -28,20 +28,20 @@ class NotReady(Exception):
 
 
 class QaWorker:
-    def __init__(self, load: Callable[[], QaService]) -> None:
+    def __init__(self, load: Callable[[], Assistant]) -> None:
         self._thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="qa")
         self._slots = BoundedSemaphore(MAX_WAITING)
         # 서버가 켜지는 것을 막지 않게, 불러오기도 이 스레드에서 한다
-        self._service: Future[QaService] = self._thread.submit(load)
+        self._service: Future[Assistant] = self._thread.submit(load)
         self._service.add_done_callback(_log_failure)
 
-    def ask(self, question: str) -> QaResult:
+    def ask(self, question: str, tool: str | None = None) -> Reply:
         if not self._service.done() or self._service.exception():
             raise NotReady
         if not self._slots.acquire(blocking=False):
             raise Busy
         try:
-            return self._thread.submit(self._service.result().ask, question).result()
+            return self._thread.submit(self._service.result().ask, question, tool).result()
         finally:
             self._slots.release()
 
@@ -49,6 +49,6 @@ class QaWorker:
         self._thread.shutdown(wait=False, cancel_futures=True)
 
 
-def _log_failure(loaded: Future[QaService]) -> None:
+def _log_failure(loaded: Future[Assistant]) -> None:
     if not loaded.cancelled() and (error := loaded.exception()):
         log.error("질의응답 모델을 불러오지 못했습니다", exc_info=error)

@@ -299,20 +299,76 @@ function showAsk(value = "", error) {
   if (value) $("question").focus();
 }
 
-async function ask(question) {
+// 질문과 맞는 기능. 서버가 고르고, 사용자가 바꿀 수 있다
+const TOOLS = {
+  policy_check: { title: "문서 점검에서 할 수 있어요", text: "처리방침 내용을 붙여 넣으면 빠진 항목을 찾아봅니다.", href: "#/check", go: "문서 점검 열기", name: "처리방침 점검" },
+  ai_notice_check: { title: "AI 진단에서 할 수 있어요", text: "질문에 답하면 AI를 쓴다는 고지와 생성물 표시 의무를 살펴봅니다. 문구 자체를 평가하지는 않습니다.", href: "#/ai", go: "AI 진단 열기", name: "AI 고지 진단" },
+  high_impact_check: { title: "AI 진단에서 할 수 있어요", text: "질문에 답하면 고영향 AI에 해당할 수 있는지 살펴봅니다.", href: "#/ai", go: "AI 진단 열기", name: "고영향 AI 진단" },
+};
+
+const askWith = (question, tool, text) => el("button", { type: "button", class: "text-button", onclick: () => ask(question, tool) }, text);
+
+/** 질문 대신 다른 화면이 맞을 때. 잘못 골랐으면 법령에서 찾을 수 있게 한다 */
+function guideView(tool, question) {
+  const t = TOOLS[tool];
+  return el(
+    "div",
+    { class: "page" },
+    el("h1", {}, t.title),
+    el("p", {}, question),
+    el("p", { class: "soft notice" }, t.text),
+    el("div", { class: "actions" }, el("a", { class: "main-button", href: t.href }, t.go), askWith(question, "law_search", "법령에서 답 찾기")),
+  );
+}
+
+const decisionTitle = (d) => `${d.decided_on ? `${lawDate(d.decided_on)} 결정` : "날짜 없는 결정"}, ${d.kind} 부분`;
+
+/** 찾은 결정문. 첫 건만 펼쳐 둔다 */
+function decisionView(result, below) {
+  const masked = maskedText(result.masked);
+  const found = result.decisions.map((d, i) =>
+    el("details", { open: i === 0 }, el("summary", {}, decisionTitle(d)), el("article", { class: "law" }, d.text.split("\n").map((line) => el("p", {}, line)))),
+  );
+  const none = result.available ? "비슷한 결정문을 찾지 못했습니다." : "이 서버에는 결정문이 없어 찾아볼 수 없습니다.";
+  return el(
+    "div",
+    { class: "page" },
+    el("h1", {}, result.question),
+    masked && el("p", { class: "soft" }, masked),
+    el("h2", {}, found.length ? `비슷한 결정 ${found.length}건` : none),
+    found,
+    found.length ? el("p", { class: "soft notice" }, result.notice) : null,
+    below,
+  );
+}
+
+/** 법령에서 찾은 답 아래에 두는 다른 길 */
+function otherWay(question, suggest) {
+  if (TOOLS[suggest]) return el("p", { class: "notice" }, "찾던 것이 아닌가요? ", el("a", { class: "text-button", href: TOOLS[suggest].href }, `${TOOLS[suggest].name} 열기`));
+  return el("p", { class: "notice" }, askWith(question, "decision_search", "비슷한 결정 사례 찾기"));
+}
+
+function replyView(reply, question) {
+  const again = askForm("이어서 질문하기");
+  if (!reply.result) return guideView(reply.tool, question);
+  if (reply.tool === "decision_search") return decisionView(reply.result, [el("p", { class: "notice" }, askWith(question, "law_search", "법령에서 답 찾기")), again]);
+  return resultView(reply.result, [otherWay(question, reply.suggest), again]);
+}
+
+async function ask(question, tool) {
   const mine = ++turn;
   const seconds = el("span", {}, "0초");
   show(
-    "답을 쓰는 중",
-    el("div", { class: "page" }, el("h1", {}, "답을 쓰는 중"), el("p", {}, question), el("p", { class: "soft notice" }, "보통 5초에서 20초쯤 걸립니다. 앞에 다른 질문이 있으면 더 걸립니다. ", seconds, " 지났습니다.")),
+    "찾는 중",
+    el("div", { class: "page" }, el("h1", {}, "찾는 중"), el("p", {}, question), el("p", { class: "soft notice" }, "조문을 읽고 답을 쓰면 5초에서 20초쯤 걸립니다. 앞에 다른 질문이 있으면 더 걸립니다. ", seconds, " 지났습니다.")),
   );
   const started = Date.now();
   const timer = setInterval(() => (seconds.textContent = `${Math.round((Date.now() - started) / 1000)}초`), 1000);
   try {
-    const { result } = await api("POST", "/qa", { question });
+    const reply = await api("POST", "/qa", { question, tool });
     if (mine !== turn) return;
-    show(result.question, resultView(result, askForm("이어서 질문하기")));
-    say("답이 나왔습니다");
+    show(reply.result?.question ?? "안내", replyView(reply, question));
+    say("결과가 나왔습니다");
   } catch (error) {
     if (mine === turn && me) showAsk(question, error); // 적은 질문을 잃지 않게 다시 채워 준다
   } finally {
@@ -604,6 +660,7 @@ async function showRecord(id) {
   const back = el("p", { class: "notice" }, el("a", { class: "text-button", href: "#/records" }, "내 기록으로 돌아가기"));
   const view = {
     qa: () => resultView(record.body, back),
+    decision: () => decisionView(record.body, back),
     privacy_policy: () => checkView(record.body, null, back),
     ai_check: () => aiView(record.body, back),
   }[record.kind];

@@ -6,15 +6,22 @@ from sqlalchemy import select
 from compliance_assistant.api.qa_worker import Busy
 from compliance_assistant.db.models import Record
 from compliance_assistant.rag.qa import QaResult
+from compliance_assistant.routing.assistant import Decision, DecisionResult, Reply
 from compliance_assistant.security.pii import mask_pii
 
 ACCOUNT = {"email": "asker@example.com", "password": "correct horse battery"}
 
 
 class FakeWorker:
-    def ask(self, question):
+    def ask(self, question, tool=None):
         masked = mask_pii(question)
-        return QaResult(masked.text, "answered", "답", masked=masked.counts)
+        if tool == "decision_search":
+            found = [Decision("2025-01-02", "사실", "○○는 유출하였다")]
+            return Reply(tool, DecisionResult(masked.text, found, masked=masked.counts))
+        if "점검" in question:
+            return Reply("policy_check")
+        result = QaResult(masked.text, "answered", "답", masked=masked.counts)
+        return Reply("law_search", result, suggest="policy_check")
 
 
 @pytest.fixture
@@ -41,7 +48,7 @@ def test_not_ready_and_busy(browser, app):
     assert browser.post("/qa", json={"question": "질문입니다"}).status_code == 503
 
     class Full:
-        def ask(self, question):
+        def ask(self, question, tool=None):
             raise Busy
 
     app.state.qa = Full()
@@ -53,3 +60,23 @@ def test_not_ready_and_busy(browser, app):
 def test_bad_questions_are_rejected(browser, app, question):
     app.state.qa = FakeWorker()
     assert browser.post("/qa", json={"question": question}).status_code == 422
+
+
+def test_guide_leaves_no_record_and_decisions_do(browser, app):
+    app.state.qa = FakeWorker()
+    guide = browser.post("/qa", json={"question": "우리 방침 점검해 줘"}).json()
+    assert (guide["tool"], guide["record_id"], guide["result"]) == ("policy_check", None, None)
+    assert browser.get("/records").json() == []
+
+    body = {"question": "010-1234-5678 유출 사례", "tool": "decision_search"}
+    reply = browser.post("/qa", json=body).json()
+    saved = browser.get(f"/records/{reply['record_id']}").json()
+    assert saved["kind"] == "decision"
+    assert saved["body"]["decisions"] == reply["result"]["decisions"]
+    assert "1234" not in str(saved)
+
+
+def test_only_known_tools_can_be_picked(browser, app):
+    app.state.qa = FakeWorker()
+    for tool in ("policy_check", "admin", ""):
+        assert browser.post("/qa", json={"question": "질문", "tool": tool}).status_code == 422
