@@ -60,12 +60,23 @@ class TextEncoder(Protocol):
 class Embedder:
     """sentence-transformers로 실제 모델을 돌린다."""
 
-    def __init__(self, spec: EmbeddingSpec, *, device: str | None = None) -> None:
+    def __init__(
+        self,
+        spec: EmbeddingSpec,
+        *,
+        device: str | None = None,
+        local_files_only: bool = False,  # True면 내려받지 않는다 (서비스용)
+    ) -> None:
         # 불러오는 데 몇 초 걸리므로, 실제로 쓸 때만 가져온다 (테스트가 느려지지 않게)
         from sentence_transformers import SentenceTransformer
 
         self.spec = spec
-        self.model = SentenceTransformer(spec.model_id, revision=spec.revision, device=device)
+        self.model = SentenceTransformer(
+            spec.model_id,
+            revision=spec.revision,
+            device=device,
+            local_files_only=local_files_only,
+        )
 
     def _encode(self, texts: Sequence[str], prefix: str) -> list[list[float]]:
         # normalize: 벡터 길이를 1로 맞춘다. 그러면 방향(뜻)만 비교하게 된다
