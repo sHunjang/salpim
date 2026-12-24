@@ -14,6 +14,10 @@ from compliance_assistant.security.auth import user_for_token
 COOKIE = "session"
 
 
+def client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
 def get_db(request: Request) -> Iterator[Session]:
     with request.app.state.sessionmaker() as db:
         yield db
@@ -41,3 +45,13 @@ def current_user(user: SignedIn) -> User:
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
+
+
+def admin_user(user: CurrentUser) -> User:
+    """관리자만 통과한다. 권한은 쿠키가 아니라 매번 DB에서 읽은 값으로 본다."""
+    if user.role != "admin":
+        raise HTTPException(403, "관리자만 할 수 있습니다")
+    return user
+
+
+AdminUser = Annotated[User, Depends(admin_user)]

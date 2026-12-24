@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy.exc import IntegrityError
 
-from compliance_assistant.api.deps import COOKIE, Db, SignedIn
+from compliance_assistant.api.deps import COOKIE, Db, SignedIn, client_ip
 from compliance_assistant.db.models import User
 from compliance_assistant.security import auth
 
@@ -70,7 +70,7 @@ def signup(body: SignupIn, db: Db) -> UserOut:
 
 @router.post("/login")
 def login(body: LoginIn, request: Request, response: Response, db: Db) -> UserOut:
-    ip = request.client.host if request.client else "unknown"
+    ip = client_ip(request)
     try:
         user = auth.authenticate(db, body.email, body.password.get_secret_value(), ip)
     except auth.TooManyAttempts:
@@ -101,9 +101,17 @@ def me(user: SignedIn) -> UserOut:
 
 
 @router.post("/password", status_code=204)
-def change_password(body: PasswordIn, user: SignedIn, response: Response, db: Db) -> None:
+def change_password(
+    body: PasswordIn, user: SignedIn, request: Request, response: Response, db: Db
+) -> None:
     """비밀번호를 바꾼다. 모든 기기에서 로그아웃되므로 다시 로그인해야 한다."""
+    ip = client_ip(request)
+    try:  # 훔친 세션으로 비밀번호를 계속 맞혀 보지 못하게, 로그인과 같은 횟수로 막는다
+        auth.check_attempts(db, user.email, ip)
+    except auth.TooManyAttempts:
+        raise HTTPException(429, "시도가 너무 많습니다. 15분 뒤 다시 해 주세요") from None
     if not auth.verify_password(user.password_hash, body.current_password.get_secret_value()):
+        auth.record_failure(db, user.email, ip)
         raise HTTPException(400, "현재 비밀번호가 맞지 않습니다")
     if body.new_password.get_secret_value() == body.current_password.get_secret_value():
         raise HTTPException(400, "지금과 다른 비밀번호를 써야 합니다")

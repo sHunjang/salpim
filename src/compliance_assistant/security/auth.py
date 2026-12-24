@@ -53,7 +53,7 @@ def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def _check_attempts(db: Session, email: str, ip: str) -> None:
+def check_attempts(db: Session, email: str, ip: str) -> None:
     """최근 실패가 많으면 막는다.
 
     계정만 보고 막으면, 남의 이메일로 일부러 틀려서 그 사람을 잠글 수 있다.
@@ -66,20 +66,24 @@ def _check_attempts(db: Session, email: str, ip: str) -> None:
         raise TooManyAttempts
 
 
+def record_failure(db: Session, email: str, ip: str) -> None:
+    """실패를 적고, 오래된 기록은 이때 함께 지운다."""
+    db.execute(delete(LoginFailure).where(LoginFailure.at < utc_now() - WINDOW))
+    db.add(LoginFailure(email=email, ip=ip))
+    db.commit()
+
+
 def authenticate(db: Session, email: str, password: str, ip: str) -> User | None:
     """이메일과 비밀번호가 맞으면 사용자를, 아니면 None을 돌려준다.
 
     왜 틀렸는지(없는 계정, 틀린 비밀번호, 정지된 계정)는 알려 주지 않는다.
     """
     email = normalize_email(email)
-    _check_attempts(db, email, ip)
+    check_attempts(db, email, ip)
     user = db.scalar(select(User).where(User.email == email))
     correct = verify_password(user.password_hash if user else _DUMMY_HASH, password)
     if user is None or not correct or not user.is_active:
-        # 오래된 기록은 이때 함께 지운다
-        db.execute(delete(LoginFailure).where(LoginFailure.at < utc_now() - WINDOW))
-        db.add(LoginFailure(email=email, ip=ip))
-        db.commit()
+        record_failure(db, email, ip)
         return None
     db.execute(delete(LoginFailure).where(LoginFailure.email == email, LoginFailure.ip == ip))
     return user

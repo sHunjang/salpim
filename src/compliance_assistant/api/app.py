@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from compliance_assistant.api.routes import auth
+from compliance_assistant.api.routes import admin, auth, records
 from compliance_assistant.core.config import Settings, load_settings
 from compliance_assistant.db.models import Base
 
@@ -25,7 +25,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # 없는 표만 만든다. 표 모양이 바뀌기 시작하면 Alembic(변경 이력 관리)으로 바꾼다
     Base.metadata.create_all(engine)
 
-    app = FastAPI(title="Compliance Assistant")
+    # 자동 API 문서는 끈다. 로그인 없이 관리자 기능의 목록이 보이기 때문이다
+    app = FastAPI(title="Compliance Assistant", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.state.engine = engine
     app.state.sessionmaker = sessionmaker(engine, expire_on_commit=False)
@@ -48,5 +49,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         detail = [{"loc": e["loc"], "msg": e["msg"]} for e in exc.errors()]
         return JSONResponse({"detail": detail}, status_code=422)
 
-    app.include_router(auth.router)
+    for module in (auth, records, admin):
+        app.include_router(module.router)
     return app
