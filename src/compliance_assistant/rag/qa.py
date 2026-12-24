@@ -129,8 +129,10 @@ class QaService:
             return QaResult(question, WITHHELD, WITHHELD_TEXT, sources, problems, masked)
         cited: dict[ArticleKey, list[Citation]] = {}
         for c, status in report.citations:
+            # 두 법에 번호가 같은 조문이 있으면, 인용한 항·호가 실제로 있는 쪽만 고른다
             for key in evidence.candidates(c) if status == OK else []:
-                cited.setdefault(ArticleKey(*key), []).append(c)
+                if evidence.has(key, c):
+                    cited.setdefault(ArticleKey(*key), []).append(c)
         sources = _sources(rows, cited)
         return QaResult(question, ANSWERED, text, sources, problems, masked)
 

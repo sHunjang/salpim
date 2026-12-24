@@ -186,6 +186,9 @@ function lawLine(line) {
   return el("p", { class: "clause" }, number, first, rest);
 }
 
+/** 형광펜 표시가 생기기 전에 저장한 기록은 줄 정보가 없어 글만 보여 준다 */
+const plainLines = (text) => text.split("\n").map((line) => ({ text: line, cited: false, exceptions: [] }));
+
 function lawPage(source) {
   const later = source.partial_effective_dates.map(([where, date]) => `${where}은 ${lawDate(date)}부터 시행`);
   return el(
@@ -193,7 +196,7 @@ function lawPage(source) {
     { class: "law" },
     el("h3", {}, `${source.article} ${source.title}`),
     el("p", { class: "soft" }, [`${source.law_name}, ${lawDate(source.effective_date)} 시행`, ...later].join(". ")),
-    source.lines.slice(1).map(lawLine), // 첫 줄은 제목이라 위에 이미 적었다
+    (source.lines ?? plainLines(source.text)).map(lawLine),
   );
 }
 
