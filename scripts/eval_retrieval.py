@@ -6,6 +6,7 @@
 실행 방법 (청크 파일이 먼저 있어야 한다: uv run scripts/build_chunks.py):
     uv run scripts/eval_retrieval.py                        # 기본 모델
     uv run scripts/eval_retrieval.py --model kure-v1        # 다른 모델과 비교
+    uv run scripts/eval_retrieval.py --reranker qwen3-0.6b  # 후보 20개를 리랭커로 다시 줄 세우기
     uv run scripts/eval_retrieval.py --save eval/reports/baseline.json
 
 최종용 문항은 마지막 비교 때만 쓴다. 문항별 결과를 보고 검색기를 고치면 시험 문제를 미리 본 셈이
@@ -21,12 +22,20 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import time
 from dataclasses import asdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 from compliance_assistant.rag.evalset import load_questions
 from compliance_assistant.rag.metrics import recall_at_k, reciprocal_rank
+from compliance_assistant.rag.rerank import (
+    CANDIDATES,
+    RERANKERS,
+    Reranker,
+    group_by_article,
+    rerank,
+)
 from compliance_assistant.rag.retrieval import (
     DEFAULT_MODEL,
     EMBEDDING_MODELS,
@@ -52,6 +61,8 @@ def main() -> None:
     ap.add_argument("--model", choices=EMBEDDING_MODELS, default=DEFAULT_MODEL)
     ap.add_argument("--dataset", type=Path, default=Path("eval/dataset/law_qa.jsonl"))
     ap.add_argument("--chunks", type=Path, default=Path("data/processed/chunks.jsonl"))
+    ap.add_argument("--reranker", choices=RERANKERS, help="쓰지 않으면 벡터 검색만 한다")
+    ap.add_argument("--candidates", type=int, default=CANDIDATES, help="리랭커에 넘길 조문 수")
     ap.add_argument("--save", type=Path, help="결과를 JSON으로 저장할 파일")
     args = ap.parse_args()
 
@@ -62,16 +73,28 @@ def main() -> None:
     # 메모리에만 만든다. 평가할 때마다 새로 만들어야 옛 벡터가 섞이지 않는다
     collection = build_index(open_client(), "eval", rows, embedder)
 
+    reranker = Reranker(RERANKERS[args.reranker]) if args.reranker else None
+    chunks = group_by_article(rows)
+    if reranker:  # 첫 실행은 준비 시간이 섞여 느리므로, 시간을 재기 전에 한 번 돌려 둔다
+        reranker.score("준비", [document_text(rows[0])])
+
     results = []
+    seconds = []  # 질문마다 리랭커가 더 쓴 시간
     for q in questions:
-        hits = search(collection, embedder, q.question, top_k=max(KS))
+        depth = args.candidates if reranker else max(KS)
+        hits = search(collection, embedder, q.question, top_k=depth)
+        first_similarity = hits[0].similarity
+        if reranker:
+            started = time.perf_counter()
+            hits = rerank(q.question, hits, chunks, reranker)
+            seconds.append(time.perf_counter() - started)
         ranked = [h.article for h in hits]
         item = {
             "id": q.id,
             "type": q.type,
             "answers": [short(a) for a in q.answers],
             "top": [short(a) for a in ranked[:5]],
-            "top_similarity": round(hits[0].similarity, 4),
+            "top_similarity": round(first_similarity, 4),
         }
         if q.answers:  # 범위 밖 문항은 정답이 없어 Recall에서 뺀다
             item["recall"] = {str(k): recall_at_k(ranked, q.answers, k) for k in KS}
@@ -81,9 +104,20 @@ def main() -> None:
         results.append(item)
 
     print(f"모델 {args.model} / 청크 {len(rows)}개 / 길어서 잘린 청크 {truncated}개")
+    if reranker:
+        print(f"리랭커 {args.reranker} / 후보 {args.candidates}개 / 질문당 중앙값 ", end="")
+        print(f"{median(seconds):.2f}초, 최대 {max(seconds):.2f}초")
     summary = {}
-    for kind in ("전체", "single", "multi"):
-        group = [r for r in results if "recall" in r and kind in ("전체", r["type"])]
+    # "처음 20": 평가셋을 늘리기 전(#7)의 문항. 뒤에 더한 문항보다 어려워서 따로 본다
+    for kind in ("전체", "single", "multi", "처음 20"):
+        group = [
+            r
+            for r in results
+            if "recall" in r
+            and (kind in ("전체", r["type"]) or (kind == "처음 20" and r["id"] <= "law-020"))
+        ]
+        if not group or (kind == "처음 20" and args.dataset.name == FINAL):
+            continue
         scores = {f"recall@{k}": round(mean(r["recall"][str(k)] for r in group), 4) for k in KS}
         summary[kind] = {"n": len(group), **scores, "mrr": round(mean(r["rr"] for r in group), 4)}
         line = "  ".join(f"R@{k} {scores[f'recall@{k}']:.3f}" for k in KS)
@@ -104,6 +138,9 @@ def main() -> None:
     if args.save:
         report = {
             "model": asdict(embedder.spec),
+            "reranker": asdict(reranker.spec) if reranker else None,
+            "candidates": args.candidates if reranker else None,
+            "rerank_seconds_median": round(median(seconds), 3) if seconds else None,
             # 어떤 시험지와 어떤 청크로 낸 점수인지 나중에 확인할 수 있게 지문을 남긴다
             "dataset_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
             "chunks_sha256": hashlib.sha256(args.chunks.read_bytes()).hexdigest(),
