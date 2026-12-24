@@ -320,6 +320,129 @@ async function ask(question) {
   }
 }
 
+// ── 문서 점검 ────────────────────────────────────────────
+
+const FILE_MAX = 300_000;
+const MARKS = { found: ["찾음", "pen"], missing: ["못 찾음", "warn"], check: ["직접 확인", ""] };
+
+/** 글 파일을 읽는다. 옛 한글 파일(EUC-KR)도 받는다 */
+async function readText(file) {
+  if (!/\.(txt|md)$/i.test(file.name)) throw new Error("txt나 md 파일만 열 수 있습니다. 다른 문서는 내용을 복사해 붙여 넣으세요.");
+  if (file.size > FILE_MAX) throw new Error("파일이 너무 큽니다. 300KB까지 열 수 있습니다.");
+  const bytes = await file.arrayBuffer();
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder("euc-kr").decode(bytes);
+  }
+}
+
+function showCheck() {
+  const error = errorLine();
+  const input = el("textarea", { id: "document", rows: 12, maxlength: 100000, required: true, "aria-describedby": "keep" });
+  const file = el("input", {
+    id: "file",
+    type: "file",
+    accept: ".txt,.md",
+    onchange: async () => {
+      error.replaceChildren();
+      if (!file.files[0]) return;
+      try {
+        input.value = await readText(file.files[0]);
+        say("파일을 불러왔습니다");
+      } catch (e) {
+        showError(error, e);
+      }
+      file.value = ""; // 같은 파일을 고쳐서 다시 고를 수 있게 한다
+    },
+  });
+  const go = el("button", { class: "main-button" }, "점검하기");
+  const submit = async (event) => {
+    event.preventDefault();
+    const mine = turn;
+    go.disabled = true;
+    error.replaceChildren();
+    try {
+      if (input.value.trim().length < 30) throw new Error("처리방침 전체를 넣어 주세요. 30자보다 짧습니다.");
+      const { result, lines } = await api("POST", "/checks/privacy-policy", { text: input.value });
+      if (mine !== turn) return;
+      show("점검 결과", checkView(result, lines, el("p", { class: "notice" }, el("button", { class: "text-button", onclick: route }, "다른 문서 점검하기"))));
+    } catch (e) {
+      if (mine === turn) showError(error, e);
+    } finally {
+      go.disabled = false;
+    }
+  };
+  show(
+    "문서 점검",
+    el(
+      "div",
+      { class: "page" },
+      el("h1", {}, "처리방침에 빠진 항목이 있을까요"),
+      el("p", { class: "soft" }, "개인정보 보호법 제30조가 정한 항목이 있는지 찾아봅니다."),
+      el(
+        "form",
+        { onsubmit: submit },
+        el("label", { for: "document" }, "처리방침 내용"),
+        input,
+        el("p", { id: "keep", class: "soft" }, "문서는 저장하지 않습니다. 결과와 찾은 문장만 내 기록에 남습니다."),
+        el("label", { for: "file" }, "또는 파일에서 불러오기 (txt, md)"),
+        file,
+        error,
+        el("div", { class: "actions" }, go),
+      ),
+    ),
+  );
+}
+
+/** 점검 결과. lines가 있으면 문서에 표시해 보여 주고, 저장된 기록이면 찾은 문장만 보여 준다 */
+function checkView(result, lines, below) {
+  const row = (item) => {
+    const [text, kind] = MARKS[item.status];
+    return el(
+      "li",
+      {},
+      el("b", {}, el("span", { class: kind }, text)),
+      el(
+        "div",
+        {},
+        el("p", {}, item.name),
+        el("p", { class: "soft" }, [item.article, item.note].filter(Boolean).join(". ")),
+        !lines && item.evidence ? el("p", { class: "quote" }, item.evidence) : null,
+      ),
+    );
+  };
+  const title = result.missing ? `${result.missing}가지를 찾지 못했습니다` : "꼭 적어야 하는 항목을 모두 찾았습니다";
+  const left = el(
+    "section",
+    { class: "left" },
+    el("h1", {}, title),
+    el("p", { class: "soft" }, "개인정보 보호법 제30조 제1항과 대조했습니다."),
+    el("ul", { class: "rows checks" }, result.items.map(row)),
+    el("p", { class: "soft notice" }, result.notice),
+    below,
+  );
+  if (!lines) return left;
+  const marked = new Set(result.items.filter((i) => i.status === "found").map((i) => i.line));
+  const missing = result.items.filter((i) => i.status === "missing");
+  return el(
+    "div",
+    { class: "split" },
+    left,
+    el(
+      "section",
+      { class: "right", "aria-label": "점검한 문서" },
+      el("div", { class: "key" }, el("span", {}, el("span", { class: "pen" }, "노란 줄"), " 항목을 찾은 문장"), missing.length ? el("span", {}, el("span", { class: "warn" }, "점선 칸"), " 찾지 못한 항목") : null),
+      el(
+        "article",
+        { class: "law" },
+        lines.map((line, i) => el("p", {}, marked.has(i) ? el("span", { class: "pen" }, line) : line)),
+        missing.map((i) => el("p", { class: "missing" }, el("b", {}, i.name), ": 찾지 못했습니다. 문서에 있다면 어느 문장인지 직접 확인하세요.")),
+      ),
+    ),
+  );
+}
+
 // ── 내 기록 ──────────────────────────────────────────────
 
 const table = (heads, rows) =>
@@ -358,7 +481,7 @@ async function showRecords() {
       el("h1", {}, "내 기록"),
       el("p", { class: "soft" }, "나만 볼 수 있습니다. 관리자 화면에도 나오지 않습니다."),
       error,
-      rows.length ? table(["질문", "날짜", "할 일"], rows) : el("p", { class: "notice" }, "아직 기록이 없습니다. ", el("a", { class: "text-button", href: "#/ask" }, "첫 질문하기")),
+      rows.length ? table(["내용", "날짜", "할 일"], rows) : el("p", { class: "notice" }, "아직 기록이 없습니다. ", el("a", { class: "text-button", href: "#/ask" }, "첫 질문하기")),
     ),
   );
 }
@@ -368,7 +491,7 @@ async function showRecord(id) {
   const record = await api("GET", `/records/${id}`);
   if (mine !== turn) return;
   const back = el("p", { class: "notice" }, el("a", { class: "text-button", href: "#/records" }, "내 기록으로 돌아가기"));
-  show(record.title, resultView(record.body, back));
+  show(record.title, record.kind === "privacy_policy" ? checkView(record.body, null, back) : resultView(record.body, back));
 }
 
 // ── 관리자 ───────────────────────────────────────────────
@@ -426,7 +549,7 @@ async function showAdmin() {
 // ── 화면 이동 ────────────────────────────────────────────
 
 function drawTop(current) {
-  const links = [["ask", "질문하기"], ["records", "내 기록"], ...(me.role === "admin" ? [["admin", "관리자"]] : [])];
+  const links = [["ask", "질문하기"], ["check", "문서 점검"], ["records", "내 기록"], ...(me.role === "admin" ? [["admin", "관리자"]] : [])];
   // 주소가 그대로면 hashchange가 일어나지 않는다. 답을 보다가 "질문하기"를 눌러도 새로 그리게 한다
   const again = (e) => e.currentTarget.hash === location.hash && route();
   $("top").replaceChildren(
@@ -446,6 +569,7 @@ async function route() {
   try {
     if (name === "records" && id) await showRecord(encodeURIComponent(id));
     else if (name === "records") await showRecords();
+    else if (name === "check") showCheck();
     else if (name === "admin" && me.role === "admin") await showAdmin();
     else showAsk();
   } catch (error) {

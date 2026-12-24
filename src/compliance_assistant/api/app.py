@@ -16,7 +16,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from compliance_assistant.api.qa_worker import QaWorker
-from compliance_assistant.api.routes import admin, auth, qa, records
+from compliance_assistant.api.routes import admin, auth, checks, qa, records
 from compliance_assistant.core.config import Settings, load_settings
 from compliance_assistant.db.models import Base
 from compliance_assistant.rag.qa import load_service
@@ -24,6 +24,7 @@ from compliance_assistant.security.pii import install_log_masking
 
 WEB = Path(__file__).parent.parent / "web"
 # 브라우저에게 "이 서버의 파일만 쓰라"고 알린다. 답에 스크립트가 섞여도 실행되지 않는다
+MAX_BODY = 1_000_000  # 글자 10만 자(UTF-8로 30만 바이트쯤)를 넉넉히 담는 크기
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
@@ -59,6 +60,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             and urlsplit(origin).netloc != request.headers.get("host")
         ):
             return JSONResponse({"detail": "허용되지 않은 출처입니다"}, status_code=403)
+        # 큰 요청은 읽기 전에 거절한다. 길이를 알리지 않는 방식(chunked)은 받지 않는다
+        length = request.headers.get("content-length", "0")
+        if "transfer-encoding" in request.headers or not length.isdigit():
+            return JSONResponse({"detail": "요청의 길이를 알 수 없습니다"}, status_code=411)
+        if int(length) > MAX_BODY:
+            return JSONResponse({"detail": "내용이 너무 큽니다"}, status_code=413)
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
         # 질문과 답이 브라우저 저장 공간에 남지 않게 한다. 화면 파일은 바뀌었는지 매번 확인한다
@@ -72,7 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         detail = [{"loc": e["loc"], "msg": e["msg"]} for e in exc.errors()]
         return JSONResponse({"detail": detail}, status_code=422)
 
-    for module in (auth, records, qa, admin):
+    for module in (auth, records, qa, checks, admin):
         app.include_router(module.router)
 
     # 화면 파일에는 비밀이 없어 로그인 없이 준다. 자료는 모두 위의 API가 로그인을 확인하고 준다
