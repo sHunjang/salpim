@@ -42,7 +42,12 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="검사만 하고 저장하지 않는다")
     args = ap.parse_args()
 
-    questions = [q.question for q in load_questions(Path("eval/dataset/law_qa.jsonl"))]
+    # 조정용과 최종용을 모두 본다. 어느 쪽이든 학습 문장과 겹치면 점수를 믿을 수 없다
+    questions = [
+        q.question
+        for path in sorted(Path("eval/dataset").glob("law_qa*.jsonl"))
+        for q in load_questions(path)
+    ]
     tasks = json.loads((SOURCE / "tasks.json").read_text(encoding="utf-8"))
     ready = {}
     failed = False

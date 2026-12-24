@@ -8,6 +8,10 @@
     uv run scripts/eval_retrieval.py --model kure-v1        # 다른 모델과 비교
     uv run scripts/eval_retrieval.py --save eval/reports/baseline.json
 
+최종용 문항은 마지막 비교 때만 쓴다. 문항별 결과를 보고 검색기를 고치면 시험 문제를 미리 본 셈이
+되므로, 이 파일을 채점할 때는 평균 점수만 보여 주고 저장한다:
+    uv run scripts/eval_retrieval.py --dataset eval/dataset/law_qa_final.jsonl
+
 처음 실행하면 모델을 내려받는다(최대 약 2.3GB). 그 뒤로는 이 컴퓨터에 저장된 것을 쓴다.
 저장하는 결과에는 문항 ID, 조문 번호, 점수만 들어간다. 법령 원문은 넣지 않는다.
 """
@@ -35,6 +39,7 @@ from compliance_assistant.rag.retrieval import (
 )
 
 KS = (1, 3, 5, 10)
+FINAL = "law_qa_final.jsonl"  # 마지막 비교에만 쓰는 문항 파일
 
 
 def short(key) -> str:
@@ -84,10 +89,14 @@ def main() -> None:
         line = "  ".join(f"R@{k} {scores[f'recall@{k}']:.3f}" for k in KS)
         print(f"  {kind:6} ({len(group):2}문항)  {line}  MRR {summary[kind]['mrr']:.3f}")
 
-    print("상위 5개에서 정답을 놓친 문항:")
-    for r in results:
-        if "recall" in r and r["recall"]["5"] < 1:
-            print(f"  {r['id']} 정답 {r['answers']} 순위 {r['ranks']} / 상위 {r['top'][:3]}")
+    final = args.dataset.name == FINAL
+    if final:
+        print("최종용 문항이라 문항별 결과는 보여 주지 않습니다.")
+    else:
+        print("상위 5개에서 정답을 놓친 문항:")
+        for r in results:
+            if "recall" in r and r["recall"]["5"] < 1:
+                print(f"  {r['id']} 정답 {r['answers']} 순위 {r['ranks']} / 상위 {r['top'][:3]}")
     inside = [r["top_similarity"] for r in results if "recall" in r]
     outside = [r["top_similarity"] for r in results if "recall" not in r]
     print(f"1등 유사도: 범위 안 {min(inside):.3f}~{max(inside):.3f}, 범위 밖 {sorted(outside)}")
@@ -101,7 +110,7 @@ def main() -> None:
             "chunks": len(rows),
             "truncated_chunks": truncated,
             "summary": summary,
-            "questions": results,
+            "questions": [] if final else results,
         }
         args.save.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(report, ensure_ascii=False, indent=2)
