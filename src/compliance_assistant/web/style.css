@@ -89,3 +89,9 @@ td .text-button + .text-button { margin-left: 18px; }
   .stack tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .stack td { display: block; border: 0; padding: 2px 0; }
 }
+
+/* 문서 점검 */
+textarea#document { width: 100%; min-height: 260px; }
+.checks li > div p { margin: 0; }
+.quote { font-family: var(--law); }
+.missing { font-family: var(--sans); font-size: 15px; border: 2px dashed #b8506f; padding: 10px 14px; margin-top: 14px; }
