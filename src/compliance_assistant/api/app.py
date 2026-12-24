@@ -5,11 +5,13 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -19,6 +21,17 @@ from compliance_assistant.core.config import Settings, load_settings
 from compliance_assistant.db.models import Base
 from compliance_assistant.rag.qa import load_service
 from compliance_assistant.security.pii import install_log_masking
+
+WEB = Path(__file__).parent.parent / "web"
+# 브라우저에게 "이 서버의 파일만 쓰라"고 알린다. 답에 스크립트가 섞여도 실행되지 않는다
+SECURITY_HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+        "img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    ),
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+}
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -46,7 +59,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             and urlsplit(origin).netloc != request.headers.get("host")
         ):
             return JSONResponse({"detail": "허용되지 않은 출처입니다"}, status_code=403)
-        return await call_next(request)
+        response = await call_next(request)
+        response.headers.update(SECURITY_HEADERS)
+        # 질문과 답이 브라우저 저장 공간에 남지 않게 한다. 화면 파일은 바뀌었는지 매번 확인한다
+        is_page = request.url.path == "/" or request.url.path.startswith("/static/")
+        response.headers["Cache-Control"] = "no-cache" if is_page else "no-store"
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def hide_input(_request: Request, exc: RequestValidationError) -> JSONResponse:
@@ -56,4 +74,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     for module in (auth, records, qa, admin):
         app.include_router(module.router)
+
+    # 화면 파일에는 비밀이 없어 로그인 없이 준다. 자료는 모두 위의 API가 로그인을 확인하고 준다
+    app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        return FileResponse(WEB / "index.html")
+
     return app

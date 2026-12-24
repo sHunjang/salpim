@@ -21,8 +21,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from compliance_assistant.rag.citations import MENTIONED, OK, Evidence, check_answer
+from compliance_assistant.rag.citations import MENTIONED, OK, Citation, Evidence, check_answer
 from compliance_assistant.rag.evalset import ArticleKey
+from compliance_assistant.rag.marks import Line, mark_lines
 from compliance_assistant.rag.retrieval import TextEncoder, search
 from compliance_assistant.security.pii import mask_pii
 
@@ -68,6 +69,8 @@ class Source:
     effective_date: str
     # 조문 일부만 나중에 시행되는 경우의 날짜와 대상
     partial_effective_dates: list[Any]
+    cited: bool = False  # 답이 이 조문을 인용했는지
+    lines: list[Line] = field(default_factory=list)  # 화면에 표시할 줄
 
 
 @dataclass(frozen=True)
@@ -118,26 +121,37 @@ class QaService:
         text = re.sub(r"</?(?:조문|질문)>", "", text).strip()
         if REFUSAL_MARK in text:
             return QaResult(question, REFUSED, REFUSAL_TEXT, masked=masked)
-        report = check_answer(text, Evidence(rows), question, self.corpus)
+        evidence = Evidence(rows)
+        report = check_answer(text, evidence, question, self.corpus)
         problems = report.problems + (["답이 길어 중간에 끊김"] if cut else [])
         # 끊긴 답도 막는다. 단서("다만…")가 잘리면 뜻이 뒤집힐 수 있다
         if cut or not any(status in (OK, MENTIONED) for _, status in report.citations):
             return QaResult(question, WITHHELD, WITHHELD_TEXT, sources, problems, masked)
+        cited: dict[ArticleKey, list[Citation]] = {}
+        for c, status in report.citations:
+            for key in evidence.candidates(c) if status == OK else []:
+                cited.setdefault(ArticleKey(*key), []).append(c)
+        sources = _sources(rows, cited)
         return QaResult(question, ANSWERED, text, sources, problems, masked)
 
 
-def _sources(rows: Sequence[dict]) -> list[Source]:
+def _sources(
+    rows: Sequence[dict], cited: dict[ArticleKey, list[Citation]] | None = None
+) -> list[Source]:
     grouped: dict[ArticleKey, list[dict]] = {}
     for r in rows:
         grouped.setdefault(ArticleKey(r["law_id"], r["article_no"], r["branch_no"]), []).append(r)
+    cited = cited or {}
     return [
         Source(
             law_name=parts[0]["law_name"],
             article=f"제{key.article_no}조" + (f"의{key.branch_no}" if key.branch_no else ""),
             title=parts[0]["title"],
-            text="\n".join(p["text"] for p in parts),
+            text=(text := "\n".join(p["text"] for p in parts)),
             effective_date=parts[0]["effective_date"],
             partial_effective_dates=parts[0]["partial_effective_dates"],
+            cited=key in cited,
+            lines=mark_lines(text, cited.get(key, [])),
         )
         for key, parts in grouped.items()
     ]
