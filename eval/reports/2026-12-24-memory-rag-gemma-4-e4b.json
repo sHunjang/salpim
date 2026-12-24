@@ -1,0 +1,83 @@
+{
+ "repo": "mlx-community/gemma-4-e4b-it-4bit",
+ "revision": "475b9088d29754a3379866cf5aeb6b41acd313c2",
+ "gpu_limit_gib": 13.32,
+ "results": [
+  {
+   "case": "law-001",
+   "prompt_tokens": 2065,
+   "answer_tokens": 282,
+   "peak_gib": 4.74,
+   "embedding_gib": 2.98,
+   "with_embedding_gib": 7.72,
+   "first_token_seconds": 3.4,
+   "tokens_per_second": 37.0,
+   "finish": "stop",
+   "found": [
+    "011357:39:4",
+    "011357:27:0",
+    "011357:28:8#1",
+    "015032:27:0",
+    "011357:34:2"
+   ]
+  },
+  {
+   "case": "law-002",
+   "prompt_tokens": 2023,
+   "answer_tokens": 104,
+   "peak_gib": 4.8,
+   "embedding_gib": 2.98,
+   "with_embedding_gib": 7.78,
+   "first_token_seconds": 2.9,
+   "tokens_per_second": 37.3,
+   "finish": "stop",
+   "found": [
+    "011357:22:2",
+    "011357:38:0",
+    "011357:22:0",
+    "014820:16:0",
+    "011357:5:0"
+   ]
+  },
+  {
+   "case": "law-003",
+   "prompt_tokens": 2447,
+   "answer_tokens": 300,
+   "peak_gib": 4.75,
+   "embedding_gib": 2.98,
+   "with_embedding_gib": 7.73,
+   "first_token_seconds": 3.4,
+   "tokens_per_second": 36.8,
+   "finish": "length",
+   "found": [
+    "011357:25:0#1",
+    "011357:25:2",
+    "015032:23:0",
+    "014820:31:0",
+    "015032:27:0"
+   ]
+  },
+  {
+   "case": "4000토큰",
+   "prompt_tokens": 4067,
+   "answer_tokens": 39,
+   "peak_gib": 4.86,
+   "embedding_gib": 2.98,
+   "with_embedding_gib": 7.84,
+   "first_token_seconds": 5.9,
+   "tokens_per_second": 34.2,
+   "finish": "stop"
+  },
+  {
+   "case": "8000토큰",
+   "prompt_tokens": 8067,
+   "answer_tokens": 100,
+   "peak_gib": 4.94,
+   "embedding_gib": 2.98,
+   "with_embedding_gib": 7.92,
+   "first_token_seconds": 12.1,
+   "tokens_per_second": 31.9,
+   "finish": "length"
+  }
+ ]
+}
