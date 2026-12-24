@@ -7,6 +7,7 @@
     uv run scripts/eval_retrieval.py                        # 기본 모델
     uv run scripts/eval_retrieval.py --model kure-v1        # 다른 모델과 비교
     uv run scripts/eval_retrieval.py --reranker qwen3-0.6b  # 후보 20개를 리랭커로 다시 줄 세우기
+    uv run scripts/eval_retrieval.py --reranker qwen3-0.6b --links   # 이어진 조문도 하나 더하기
     uv run scripts/eval_retrieval.py --save eval/reports/baseline.json
 
 최종용 문항은 마지막 비교 때만 쓴다. 문항별 결과를 보고 검색기를 고치면 시험 문제를 미리 본 셈이
@@ -29,6 +30,7 @@ from statistics import mean, median
 
 from compliance_assistant.rag.evalset import load_questions
 from compliance_assistant.rag.metrics import recall_at_k, reciprocal_rank
+from compliance_assistant.rag.references import EXTRA, KEEP, add_linked, build_links
 from compliance_assistant.rag.rerank import (
     CANDIDATES,
     RERANKERS,
@@ -63,6 +65,7 @@ def main() -> None:
     ap.add_argument("--chunks", type=Path, default=Path("data/processed/chunks.jsonl"))
     ap.add_argument("--reranker", choices=RERANKERS, help="쓰지 않으면 벡터 검색만 한다")
     ap.add_argument("--candidates", type=int, default=CANDIDATES, help="리랭커에 넘길 조문 수")
+    ap.add_argument("--links", action="store_true", help="1등 조문과 이어진 조문을 더한다")
     ap.add_argument("--save", type=Path, help="결과를 JSON으로 저장할 파일")
     args = ap.parse_args()
 
@@ -78,6 +81,7 @@ def main() -> None:
     if reranker:  # 첫 실행은 준비 시간이 섞여 느리므로, 시간을 재기 전에 한 번 돌려 둔다
         reranker.score("준비", [document_text(rows[0])])
 
+    links = build_links(rows) if args.links else {}
     results = []
     seconds = []  # 질문마다 리랭커가 더 쓴 시간
     for q in questions:
@@ -98,6 +102,12 @@ def main() -> None:
         }
         if q.answers:  # 범위 밖 문항은 정답이 없어 Recall에서 뺀다
             item["recall"] = {str(k): recall_at_k(ranked, q.answers, k) for k in KS}
+            if args.links:  # 더 넣어서 오른 것인지 보려고, 같은 개수를 순위대로 넣은 점수도 낸다
+                everything = search(collection, embedder, q.question, top_k=len(chunks))
+                linked = [h.article for h in add_linked(hits, everything, links)]
+                item["linked"] = [short(a) for a in linked[KEEP:]]
+                item["recall_linked"] = recall_at_k(linked, q.answers, KEEP + EXTRA)
+                item["recall_same_size"] = recall_at_k(ranked, q.answers, KEEP + EXTRA)
             item["rr"] = reciprocal_rank(ranked, q.answers)
             # 정답마다 몇 등인지. 10등 밖이면 None
             item["ranks"] = [ranked.index(a) + 1 if a in ranked else None for a in q.answers]
@@ -122,6 +132,13 @@ def main() -> None:
         summary[kind] = {"n": len(group), **scores, "mrr": round(mean(r["rr"] for r in group), 4)}
         line = "  ".join(f"R@{k} {scores[f'recall@{k}']:.3f}" for k in KS)
         print(f"  {kind:6} ({len(group):2}문항)  {line}  MRR {summary[kind]['mrr']:.3f}")
+        if args.links:
+            for name in ("recall_linked", "recall_same_size"):
+                summary[kind][name] = round(mean(r[name] for r in group), 4)
+            print(
+                f"      상위 {KEEP} + 이어진 {EXTRA}: {summary[kind]['recall_linked']:.3f}", end=""
+            )
+            print(f"  (순위대로 {KEEP + EXTRA}: {summary[kind]['recall_same_size']:.3f})")
 
     final = args.dataset.name == FINAL
     if final:
