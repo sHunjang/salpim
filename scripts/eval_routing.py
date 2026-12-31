@@ -8,10 +8,12 @@
     라우터: 규칙 + 임베딩 (실제로 쓰는 것)
 
 묶음:
-    held      학습 데이터의 검증·시험 48문장. 규칙을 만들 때 본 문장이라 점수가 부풀 수 있다
+    claude    Claude가 쓴 150문장(eval/dataset/tool_choice.txt). 규칙을 만들 때 일부를 봤고,
+              결정 021 전에는 라우터의 예시였다. 규칙 점수는 부풀 수 있다
     law, decision  평가셋의 조정용 법령 질문 60개, 결정례 질문 20개. 역시 보고 만들었다
     law_final 최종용 법령 질문 40개. 개수만 세고 문항은 보여 주지 않는다
     model     규칙을 정한 뒤 로컬 LLM이 새로 쓴 80문장. 틀린 것을 보고 규칙을 고치지 않는다
+              지금은 라우터의 예시도 같은 LLM이 써서, 임베딩 점수는 말투가 비슷한 덕을 볼 수 있다
 
 "거절" 문장은 법령 검색으로 보내면 맞은 것으로 센다. 거절은 조문을 읽은 LLM이 한다.
 """
@@ -24,10 +26,10 @@ from collections import Counter
 from pathlib import Path
 
 from compliance_assistant.rag.retrieval import DEFAULT_MODEL, EMBEDDING_MODELS, Embedder
+from compliance_assistant.routing.assistant import EXAMPLES
 from compliance_assistant.routing.router import DECISION, LAW, REFUSE, Router, by_rule
 from compliance_assistant.training.dataset import parse_source
 
-DATA = Path("data/processed/training/tool_choice")
 EVAL = Path("eval/dataset")
 
 
@@ -35,11 +37,8 @@ def rows(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-def pairs(name: str) -> list[tuple[str, str]]:
-    return [
-        (r["messages"][1]["content"], r["messages"][2]["content"])
-        for r in rows(DATA / f"{name}.jsonl")
-    ]
+def pairs(path: Path) -> list[tuple[str, str]]:
+    return [(e.text, e.label) for e in parse_source(path.read_text(encoding="utf-8"), "tool")]
 
 
 def fold(tool: str) -> str:
@@ -52,23 +51,16 @@ def main() -> None:
     args = ap.parse_args()
 
     encoder = Embedder(EMBEDDING_MODELS[DEFAULT_MODEL], local_files_only=True)
-    source = Path("training/synth/tool_choice.txt").read_text(encoding="utf-8")
-    everything = [(e.text, e.label) for e in parse_source(source, "tool")]
-    # held는 학습 묶음만 보고 풀고, 나머지는 서비스와 똑같이 150문장을 모두 본 라우터로 푼다
-    studied, service = Router(encoder, pairs("train")), Router(encoder, everything)
-    held = [(text, fold(label)) for text, label in pairs("valid") + pairs("test")]
+    router = Router(encoder, pairs(EXAMPLES))  # 서비스와 똑같은 예시를 쓴다
     sets = {
-        "held": (studied, held),
-        "law": (service, [(r["question"], LAW) for r in rows(EVAL / "law_qa.jsonl")]),
-        "decision": (
-            service,
-            [(r["question"], DECISION) for r in rows(EVAL / "decision_qa.jsonl")],
-        ),
-        "law_final": (service, [(r["question"], LAW) for r in rows(EVAL / "law_qa_final.jsonl")]),
-        "model": (service, [(r["text"], r["tool"]) for r in rows(EVAL / "routing.jsonl")]),
+        "claude": [(text, fold(label)) for text, label in pairs(EVAL / "tool_choice.txt")],
+        "law": [(r["question"], LAW) for r in rows(EVAL / "law_qa.jsonl")],
+        "decision": [(r["question"], DECISION) for r in rows(EVAL / "decision_qa.jsonl")],
+        "law_final": [(r["question"], LAW) for r in rows(EVAL / "law_qa_final.jsonl")],
+        "model": [(r["text"], r["tool"]) for r in rows(EVAL / "routing.jsonl")],
     }
     report = {}
-    for name, (router, items) in sets.items():
+    for name, items in sets.items():
         score: Counter[str] = Counter()
         wrong: Counter[str] = Counter()
         for text, answer in items:
@@ -76,6 +68,8 @@ def main() -> None:
             score["rule"] += (by_rule(text) or LAW) == answer
             choice = router.choose(text)
             score["router"] += choice.tool == answer
+            # 맞게 보냈는데 다른 기능을 제안한 수. 답 아래에 엉뚱한 안내가 보인다
+            score["needless_suggest"] += choice.tool == answer and choice.suggest is not None
             if choice.tool != answer:
                 score["suggested"] += choice.suggest == answer
                 wrong[f"{answer} -> {choice.tool}"] += 1

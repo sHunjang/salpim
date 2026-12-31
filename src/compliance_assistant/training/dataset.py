@@ -1,4 +1,4 @@
-"""학습 문장을 읽고, 검사하고, 세 묶음(학습/검증/시험)으로 나눈다.
+"""학습 문장을 읽고, 검사하고, 묶음(학습/검증)으로 나눈다.
 
 한 줄 요약:
     사람이 읽기 쉬운 문장 파일을 받아, 문제가 있으면 모두 알려 주고, 없으면 학습용 형식으로 바꾼다.
@@ -16,7 +16,7 @@
     5) to_chat       : 모델에 넣을 대화 형식으로 바꾼다
 
 왜 나누기 전에 비슷한 문장을 묶는가:
-    거의 같은 문장이 학습과 시험에 하나씩 들어가면, 모델이 외운 것을 실력으로 착각한다(누수).
+    거의 같은 문장이 학습과 검증에 하나씩 들어가면, 모델이 외운 것을 실력으로 착각한다(누수).
 """
 
 from __future__ import annotations
@@ -28,7 +28,6 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
-SPLITS = ("train", "valid", "test")
 MIN_CHARS, MAX_CHARS = 5, 300
 NEAR_DUPLICATE = 0.8  # 이 이상 비슷하면 사실상 같은 문장으로 보고 고치게 한다
 SAME_GROUP = 0.4  # 이 이상 비슷하면 반드시 같은 묶음에 넣는다
@@ -142,6 +141,7 @@ def split(
 
     1) SAME_GROUP 이상 비슷한 문장을 한 무리로 묶는다 (a~b, b~c면 a, b, c가 한 무리)
     2) 무리를 섞고, 큰 무리부터 "정한 개수에서 가장 많이 모자란 묶음"에 넣는다
+    묶음의 이름과 비율은 ratios로 정한다 (예: {"train": 0.8, "valid": 0.2}).
     seed를 고정해서 몇 번을 돌려도 같은 결과가 나온다.
     """
     group = list(range(len(examples)))  # group[i]: i번 문장이 속한 무리의 대표 번호
@@ -155,15 +155,15 @@ def split(
         members[g].append(example)
 
     totals = Counter(e.label for e in examples)
-    room = {s: {label: n * ratios[s] for label, n in totals.items()} for s in SPLITS}
-    result: dict[str, list[Example]] = {s: [] for s in SPLITS}
+    room = {s: {label: n * ratios[s] for label, n in totals.items()} for s in ratios}
+    result: dict[str, list[Example]] = {s: [] for s in ratios}
     groups = list(members.values())
     random.Random(seed).shuffle(groups)
     # 큰 무리를 먼저 넣고, 크기가 같으면 어려운 문장부터 넣는다.
-    # 자리가 많을 때 어려운 문장을 넣어야 세 묶음에 고루 퍼진다
+    # 자리가 많을 때 어려운 문장을 넣어야 묶음마다 고루 퍼진다
     for items in sorted(groups, key=lambda g: (len(g), any(e.hard for e in g)), reverse=True):
         # 남은 자리를 비율로 나누어 비교한다. 그냥 비교하면 늘 가장 큰 train부터 찬다
-        best = max(SPLITS, key=lambda s: sum(room[s][e.label] / ratios[s] for e in items))
+        best = max(ratios, key=lambda s: sum(room[s][e.label] / ratios[s] for e in items))
         result[best] += items
         for e in items:
             room[best][e.label] -= 1

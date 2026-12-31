@@ -1,7 +1,11 @@
 """학습 문장을 검사하고 mlx-lm용 train/valid/test 파일로 저장하는 실행 스크립트.
 
 한 줄 요약:
-    training/synth/의 문장을 검사해 문제가 없을 때만 data/processed/training/에 나눠 저장한다.
+    training/synth/의 문장(로컬 LLM이 씀)은 train/valid로 나누고, eval/dataset/의 같은 이름 파일
+    (Claude가 씀)은 통째로 test로 둔다. 문제가 없을 때만 data/processed/training/에 저장한다.
+
+왜 시험 문장을 따로 두는가:
+    쓴 쪽이 다르다. 학습 문장의 말버릇만 외운 모델은 다른 글쓴이의 문장에서 점수가 떨어진다.
 
 실행 방법:
     uv run scripts/build_training_data.py           # 검사하고 저장
@@ -20,6 +24,7 @@ from statistics import median
 
 from compliance_assistant.rag.evalset import load_questions
 from compliance_assistant.training.dataset import (
+    SAME_GROUP,
     find_problems,
     parse_source,
     similarity,
@@ -28,7 +33,8 @@ from compliance_assistant.training.dataset import (
 )
 
 SOURCE = Path("training/synth")
-RATIOS = {"train": 0.7, "valid": 0.15, "test": 0.15}
+TESTS = Path("eval/dataset")
+RATIOS = {"train": 0.8, "valid": 0.2}
 
 
 def system_prompt(task: dict) -> str:
@@ -64,6 +70,11 @@ def main() -> None:
         failed |= bool(problems)
 
         parts = split(examples, RATIOS)
+        tests = parse_source((TESTS / f"{name}.txt").read_text(encoding="utf-8"), "test")
+        if unknown := {e.label for e in tests} ^ set(task["labels"]):
+            print("  고칠 곳: 시험 문장의 라벨이 과제와 다름", unknown)
+            failed = True
+        parts["test"] = tests
         for part, items in parts.items():
             per = Counter(e.label for e in items)
             hard = sum(e.hard for e in items)
@@ -72,9 +83,10 @@ def main() -> None:
                 end="",
             )
             print(f"어려운 문장 {hard})")
-        # 나눈 뒤에도 한 번 더 확인한다: 시험 문장과 가장 비슷한 학습 문장
-        closest = max(similarity(a.text, b.text) for a in parts["test"] for b in parts["train"])
-        print(f"  학습-시험 문장의 최대 유사도 {closest:.2f}")
+        # 시험 문장과 가장 비슷한 학습·검증 문장. 비슷하면 외운 것을 실력으로 착각한다
+        closest = max(similarity(a.text, b.text) for a in tests for b in examples)
+        print(f"  시험 문장과의 최대 유사도 {closest:.2f}")
+        failed |= closest >= SAME_GROUP
         ready[name] = (system_prompt(task), parts)
 
     if failed:

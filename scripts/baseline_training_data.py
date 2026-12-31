@@ -1,7 +1,8 @@
 """학습 데이터가 너무 쉽지 않은지, 파인튜닝 없는 단순한 방법으로 먼저 풀어 보는 스크립트.
 
 한 줄 요약:
-    train으로 단순 분류기를 만들어 valid+test를 풀고, 정확도와 매크로 F1, 틀린 문장을 보여 준다.
+    train으로 단순 분류기를 만들어 valid와 test를 따로 풀고, 정확도와 매크로 F1을 보여 준다.
+    틀린 문장은 valid만 보여 준다. test를 보고 고치면 마지막 점수를 믿을 수 없기 때문이다.
 
 실행 방법 (먼저 uv run scripts/build_training_data.py):
     uv run scripts/baseline_training_data.py                # 글자 조각만 쓰는 방법
@@ -92,19 +93,17 @@ def main() -> None:
     methods = {"글자 조각": naive_bayes} | ({"임베딩 중심": centroid} if args.embedding else {})
     for folder in sorted(p for p in args.data.iterdir() if p.is_dir()):
         train = load(folder / "train.jsonl")
-        held = load(folder / "valid.jsonl") + load(folder / "test.jsonl")
         for name, build in methods.items():
             predict = build(train)
-            pairs = [(label, predict(text)) for text, label in held]
-            right = sum(t == p for t, p in pairs)
-            print(
-                f"[{folder.name}] {name}: 정확도 {right}/{len(held)} = {right / len(held):.3f}",
-                end="",
-            )
-            print(f", 매크로 F1 {macro_f1(pairs):.3f}")
-            for (text, _), (t, p) in zip(held, pairs, strict=True):
-                if t != p:
-                    print(f"    정답 {t} / 예측 {p}: {text}")
+            for part in ("valid", "test"):
+                held = load(folder / f"{part}.jsonl")
+                pairs = [(label, predict(text)) for text, label in held]
+                right = sum(t == p for t, p in pairs)
+                print(f"[{folder.name}] {name} {part}: 정확도 {right}/{len(held)}", end="")
+                print(f" = {right / len(held):.3f}, 매크로 F1 {macro_f1(pairs):.3f}")
+                for (text, _), (t, p) in zip(held, pairs, strict=True):
+                    if part == "valid" and t != p:
+                        print(f"    정답 {t} / 예측 {p}: {text}")
 
 
 if __name__ == "__main__":

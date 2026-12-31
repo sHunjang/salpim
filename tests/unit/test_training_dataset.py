@@ -1,6 +1,7 @@
 """학습 데이터의 검사와 분할이 약속대로 동작하는지 확인한다."""
 
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
@@ -100,3 +101,14 @@ def test_to_chat_answers_with_label_only():
     messages = to_chat(ex(1, "문장", "purpose"), "설명")["messages"]
     assert [m["role"] for m in messages] == ["system", "user", "assistant"]
     assert messages[-1]["content"] == "purpose"
+
+
+@pytest.mark.parametrize("name", ["clause_type", "tool_choice"])
+def test_training_sentences_do_not_repeat_the_test_sentences(name):
+    """학습 문장이 시험 문장과 비슷하면, 외운 것을 실력으로 착각한다."""
+    train, test = (
+        parse_source(Path(folder, f"{name}.txt").read_text(encoding="utf-8"), "x")
+        for folder in ("training/synth", "eval/dataset")
+    )
+    close = [a.text for a in train if any(similarity(a.text, b.text) >= SAME_GROUP for b in test)]
+    assert close == []
