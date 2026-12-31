@@ -44,4 +44,4 @@ allowed-tools: Bash(git status:*), Bash(git branch --show-current:*), Bash(git b
      `gh project item-list <번호> --owner <소유자> --limit 1000 --format json --jq ".items[] | select(.content.number==$0) | .status"`
      (프로젝트 번호는 "Compliance Assistant" 제목의 열린 프로젝트로 찾는다)
 
-7. CLAUDE.md "단계(이슈)가 끝날 때마다" 절차 중 남은 것(현재 상태 갱신, 면접 질문 3개, 다음 단계 한 줄)을 안내한다.
+7. CLAUDE.md "단계(이슈)가 끝날 때마다" 절차 중 남은 것(현재 상태 갱신, `docs/progress.md`에 한 줄, 다음 단계 한 줄)을 안내한다. 면접 질문은 "지금 적용되는 진행 방식"에 따라 프로젝트가 끝난 뒤에 낸다.
