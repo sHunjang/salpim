@@ -1,0 +1,2560 @@
+{
+ "clause_type": {
+  "chosen": {
+   "rate": "1e-5",
+   "epoch": 2
+  },
+  "before": {
+   "macro_f1": 0.8668,
+   "right": 227,
+   "n": 260,
+   "free_macro_f1": 0.8769,
+   "label_only_rate": 0.9885,
+   "median_seconds": 0.137
+  },
+  "after": {
+   "macro_f1": 0.9231,
+   "right": 240,
+   "n": 260,
+   "free_macro_f1": 0.9231,
+   "label_only_rate": 1.0,
+   "median_seconds": 0.156
+  },
+  "embedding": {
+   "macro_f1": 0.7852,
+   "right": 205,
+   "n": 260
+  },
+  "after_minus_before": {
+   "range95": [
+    0.0218,
+    0.0952
+   ],
+   "only_one_right": [
+    17,
+    4
+   ]
+  },
+  "after_minus_embedding": {
+   "range95": [
+    0.0871,
+    0.1958
+   ],
+   "only_one_right": [
+    45,
+    10
+   ]
+  },
+  "answers": [
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "items"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "items"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "items"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "rights",
+    "after": "purpose",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "purpose",
+    "before": "safety",
+    "after": "purpose",
+    "embedding": "safety"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "officer"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "officer",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "items",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "retention",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "retention"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "items"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "items"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "items"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "third_party",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "retention"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "third_party",
+    "before": "third_party",
+    "after": "third_party",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "third_party",
+    "before": "items",
+    "after": "items",
+    "embedding": "items"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "other"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "retention"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "safety"
+   },
+   {
+    "gold": "outsourcing",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "retention"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "retention"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "retention"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "destruction",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "retention"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "items"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "officer"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "items"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "other"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "safety"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "items"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "items",
+    "embedding": "rights"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "rights",
+    "before": "rights",
+    "after": "rights",
+    "embedding": "rights"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "safety"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "rights"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "safety"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "other"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "outsourcing",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "officer",
+    "before": "officer",
+    "after": "officer",
+    "embedding": "officer"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "items"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "items"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "items"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "retention",
+    "after": "items",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "third_party",
+    "after": "outsourcing",
+    "embedding": "items"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "retention",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   },
+   {
+    "gold": "auto_collect",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "other",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "outsourcing"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "safety",
+    "before": "safety",
+    "after": "safety",
+    "embedding": "safety"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "rights",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "other",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "other",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "rights",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "items"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "items",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "rights",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "sensitive",
+    "before": "sensitive",
+    "after": "sensitive",
+    "embedding": "sensitive"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "purpose",
+    "after": "items",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "retention",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "other",
+    "after": "other",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "pseudonym",
+    "after": "pseudonym",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "retention",
+    "after": "pseudonym",
+    "embedding": "retention"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "safety",
+    "after": "sensitive",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "destruction",
+    "after": "destruction",
+    "embedding": "destruction"
+   },
+   {
+    "gold": "pseudonym",
+    "before": "outsourcing",
+    "after": "outsourcing",
+    "embedding": "pseudonym"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "safety"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "items"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "items"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "purpose"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "purpose",
+    "after": "purpose",
+    "embedding": "other"
+   },
+   {
+    "gold": "other",
+    "before": "retention",
+    "after": "retention",
+    "embedding": "retention"
+   },
+   {
+    "gold": "other",
+    "before": "other",
+    "after": "other",
+    "embedding": "third_party"
+   },
+   {
+    "gold": "other",
+    "before": "auto_collect",
+    "after": "auto_collect",
+    "embedding": "auto_collect"
+   }
+  ]
+ },
+ "tool_choice": {
+  "chosen": {
+   "rate": "5e-5",
+   "epoch": 2
+  },
+  "before": {
+   "macro_f1": 0.8892,
+   "right": 134,
+   "n": 150,
+   "free_macro_f1": 0.8647,
+   "label_only_rate": 0.92,
+   "median_seconds": 0.184
+  },
+  "after": {
+   "macro_f1": 0.9054,
+   "right": 136,
+   "n": 150,
+   "free_macro_f1": 0.9054,
+   "label_only_rate": 1.0,
+   "median_seconds": 0.206
+  },
+  "embedding": {
+   "macro_f1": 0.819,
+   "right": 123,
+   "n": 150
+  },
+  "after_minus_before": {
+   "range95": [
+    -0.0277,
+    0.0611
+   ],
+   "only_one_right": [
+    6,
+    4
+   ]
+  },
+  "after_minus_embedding": {
+   "range95": [
+    0.0273,
+    0.1464
+   ],
+   "only_one_right": [
+    17,
+    4
+   ]
+  },
+  "answers": [
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "policy_check",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "refuse",
+    "after": "law_search",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "law_search",
+    "before": "refuse",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "law_search",
+    "before": "policy_check",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "law_search",
+    "before": "high_impact_check",
+    "after": "law_search",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "decision_search",
+    "before": "policy_check",
+    "after": "refuse",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "refuse",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "policy_check",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "decision_search",
+    "before": "decision_search",
+    "after": "decision_search",
+    "embedding": "decision_search"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "policy_check",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "ai_notice_check",
+    "before": "ai_notice_check",
+    "after": "ai_notice_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "ai_notice_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "high_impact_check",
+    "before": "high_impact_check",
+    "after": "high_impact_check",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "law_search"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "decision_search",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "law_search",
+    "after": "law_search",
+    "embedding": "high_impact_check"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "refuse"
+   },
+   {
+    "gold": "refuse",
+    "before": "policy_check",
+    "after": "policy_check",
+    "embedding": "policy_check"
+   },
+   {
+    "gold": "refuse",
+    "before": "refuse",
+    "after": "refuse",
+    "embedding": "high_impact_check"
+   }
+  ]
+ }
+}
