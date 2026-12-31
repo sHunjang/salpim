@@ -1,0 +1,126 @@
+{
+ "clause_type": {
+  "before": {
+   "macro_f1": 0.8142,
+   "right": 75,
+   "n": 91,
+   "free_macro_f1": 0.8142,
+   "label_only_rate": 1.0,
+   "median_seconds": 0.146
+  },
+  "tried": [
+   {
+    "rate": "1e-5",
+    "epoch": 1,
+    "macro_f1": 0.8204,
+    "right": 77,
+    "n": 91,
+    "free_macro_f1": 0.8204,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.158
+   },
+   {
+    "rate": "5e-5",
+    "epoch": 1,
+    "macro_f1": 0.8231,
+    "right": 77,
+    "n": 91,
+    "free_macro_f1": 0.8231,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.157
+   },
+   {
+    "rate": "1e-5",
+    "epoch": 2,
+    "macro_f1": 0.8655,
+    "right": 80,
+    "n": 91,
+    "free_macro_f1": 0.8655,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.142
+   },
+   {
+    "rate": "5e-5",
+    "epoch": 2,
+    "macro_f1": 0.8439,
+    "right": 78,
+    "n": 91,
+    "free_macro_f1": 0.8439,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.158
+   }
+  ],
+  "chosen": {
+   "rate": "1e-5",
+   "epoch": 2,
+   "macro_f1": 0.8655,
+   "right": 80,
+   "n": 91,
+   "free_macro_f1": 0.8655,
+   "label_only_rate": 1.0,
+   "median_seconds": 0.142
+  }
+ },
+ "tool_choice": {
+  "before": {
+   "macro_f1": 0.9337,
+   "right": 56,
+   "n": 60,
+   "free_macro_f1": 0.9159,
+   "label_only_rate": 0.9,
+   "median_seconds": 0.17
+  },
+  "tried": [
+   {
+    "rate": "1e-5",
+    "epoch": 1,
+    "macro_f1": 0.9496,
+    "right": 57,
+    "n": 60,
+    "free_macro_f1": 0.9496,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.185
+   },
+   {
+    "rate": "5e-5",
+    "epoch": 1,
+    "macro_f1": 0.8288,
+    "right": 50,
+    "n": 60,
+    "free_macro_f1": 0.8288,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.191
+   },
+   {
+    "rate": "1e-5",
+    "epoch": 2,
+    "macro_f1": 0.9666,
+    "right": 58,
+    "n": 60,
+    "free_macro_f1": 0.9666,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.19
+   },
+   {
+    "rate": "5e-5",
+    "epoch": 2,
+    "macro_f1": 0.9833,
+    "right": 59,
+    "n": 60,
+    "free_macro_f1": 0.9833,
+    "label_only_rate": 1.0,
+    "median_seconds": 0.19
+   }
+  ],
+  "chosen": {
+   "rate": "5e-5",
+   "epoch": 2,
+   "macro_f1": 0.9833,
+   "right": 59,
+   "n": 60,
+   "free_macro_f1": 0.9833,
+   "label_only_rate": 1.0,
+   "median_seconds": 0.19
+  }
+ }
+}
