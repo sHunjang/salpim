@@ -1,6 +1,6 @@
 {
   "clause_type": {
-    "per_label": 20,
+    "per_label": 34,
     "instruction": "개인정보 처리방침의 문장을 읽고 가장 알맞은 종류 하나를 고른다. 아래 이름 중 하나만 답한다.",
     "labels": {
       "purpose": "개인정보를 처리하는 목적",
@@ -19,7 +19,7 @@
     }
   },
   "tool_choice": {
-    "per_label": 25,
+    "per_label": 48,
     "instruction": "사용자의 요청을 처리할 도구 하나를 고른다. 아래 이름 중 하나만 답한다.",
     "labels": {
       "law_search": "개인정보 보호법과 AI 기본법의 조문을 찾아 답한다",
