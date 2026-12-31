@@ -1,6 +1,6 @@
 """데이터 출처 재검증 스크립트 (이슈 #3).
 
-CLAUDE.md "이전 시도에서 확인한 사실"을 실제 호출로 다시 확인한다.
+.claude/rules/data-ingest.md "이전 시도에서 확인한 사실"을 실제 호출로 다시 확인한다.
 원문은 data/raw/verify/ (git 무시)에만 저장하고, 화면에는 요약(건수·필드 이름·날짜)만 찍는다.
 
 실행 (OC는 .env에서 uv가 환경변수로 넘긴다. 이 스크립트는 .env 파일을 직접 열지 않는다):
@@ -37,7 +37,7 @@ BASE = "https://www.law.go.kr/DRF/"  # 공식 가이드의 호출 주소 (2026-1
 CACHE_DIR = Path("data/raw/verify")
 MIN_INTERVAL = 1.1  # 초. 규칙은 1초 이상, 여유를 둔다.
 
-# CLAUDE.md에 고정한 법령ID. 이름 검색의 첫 결과를 쓰지 않는다.
+# .claude/rules/data-ingest.md에 고정한 법령ID. 이름 검색의 첫 결과를 쓰지 않는다.
 LAW_IDS = {
     "011357": "개인정보 보호법",
     "014820": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법",
