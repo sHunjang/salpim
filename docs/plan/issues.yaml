@@ -294,3 +294,31 @@ issues:
     acceptance:
       - "도구 선택 정확도를 임베딩 방식의 기준 점수와 비교"
       - "고르기 어려우면 법령 검색으로 보내거나 되물음"
+
+  - title: "로컬 LLM이 쓴 학습 데이터로 교체"
+    labels: ["type:feat", "area:training"]
+    milestone: "5주차: LoRA·전후 비교"
+    summary: "Claude가 쓴 문장은 이용 조건이 분명하지 않아 학습에 쓰지 않는다. 로컬 LLM이 쓴 문장으로 학습 데이터와 라우터 예시를 바꾼다."
+    acceptance:
+      - "이용 조건을 확인한 내용과 결정을 기록"
+      - "학습 문장은 로컬 LLM이 쓰고, 평가 문장과의 중복·유사 문장을 뺌"
+      - "라우터 예시를 바꾸고 같은 문장으로 다시 채점"
+
+  - title: "LoRA 학습과 전후 비교"
+    labels: ["type:feat", "area:training", "area:eval"]
+    milestone: "5주차: LoRA·전후 비교"
+    summary: "조항 분류와 도구 선택을 학습하고, 학습 전과 임베딩 방식의 점수와 비교한다."
+    acceptance:
+      - "학습 설정은 검증 문장으로만 정하고, 평가 문장은 마지막에 채점"
+      - "학습 전, 학습 후, 임베딩 방식을 같은 문장으로 비교"
+      - "임베딩보다 나을 때만 서비스에 적용하고, 아니면 결과와 이유를 기록"
+
+  - title: "CLAUDE.md를 기능별 규칙으로 나누기"
+    labels: ["type:docs"]
+    milestone: "5주차: LoRA·전후 비교"
+    summary: "세션마다 통째로 읽히는 CLAUDE.md를 줄이고, 기능별 내용은 그 기능의 파일을 다룰 때만 읽히게 한다."
+    acceptance:
+      - "CLAUDE.md는 200줄 이하이고, 보안·데이터 규칙은 전부 남김"
+      - "지난 진행 기록은 docs/progress.md로, 기능별 주의점은 .claude/rules/로 옮김"
+      - "옮기면서 빠진 내용이 없는지 줄 단위로 확인"
+      - "CLAUDE.md의 절을 가리키던 파일의 안내를 맞춤"

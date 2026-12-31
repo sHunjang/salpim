@@ -38,7 +38,7 @@ from compliance_assistant.ingest.redact import assert_no_secret
 
 # ---- 1. 설정값 -------------------------------------------------------------------
 
-# 수집할 법령 3개. 이름 검색은 쓰지 않고 법령ID로 고정한다. (CLAUDE.md "확인한 사실")
+# 수집할 법령 3개. 이름 검색은 쓰지 않고 법령ID로 고정한다. (.claude/rules/data-ingest.md)
 # 이름은 "받은 응답이 정말 이 법령이 맞는지" 대조하는 용도다. (ID가 잘못 바뀌었을 때 알아챈다)
 LAW_IDS: dict[str, str] = {
     "011357": "개인정보 보호법",
