@@ -1,0 +1,22 @@
+{
+ "law": {
+  "n": 60,
+  "before": 39,
+  "after": 52
+ },
+ "law_final": {
+  "n": 40,
+  "before": 25,
+  "after": 39
+ },
+ "decision": {
+  "n": 20,
+  "before": 11,
+  "after": 3
+ },
+ "model": {
+  "n": 80,
+  "before": 79,
+  "after": 79
+ }
+}

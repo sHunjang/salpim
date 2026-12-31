@@ -3,6 +3,7 @@
 실행 (먼저 uv run --group train scripts/train_lora.py --all):
     uv run --group train scripts/eval_lora.py valid   # 검증 문장으로 쓸 어댑터를 고른다
     uv run --group train scripts/eval_lora.py test    # 고른 것만 시험 문장으로 한 번 채점한다
+    uv run --group train scripts/eval_lora.py router  # 라우터를 채점한 문장을 그대로 풀어 비교한다
 
 규칙 (시험 문장을 열기 전에 정했다):
     - 기본 점수는 "라벨 이름만 쓸 수 있게 제한한 답"의 매크로 F1이다. 학습 전 모델이 형식을 못 지켜
@@ -30,6 +31,7 @@ from compliance_assistant.training.compare import difference_range, only_one_rig
 
 REPORTS = Path("eval/reports")
 VALID, TEST = REPORTS / "lora-valid.json", REPORTS / "lora-test.json"
+ROUTER = REPORTS / "lora-router.json"
 
 
 def solve(model, tokenizer, system: str, texts: list[str], names: list[str]) -> dict:
@@ -180,10 +182,47 @@ def run_test() -> None:
     save(TEST, report)
 
 
+def run_router() -> None:
+    """서비스의 라우터(규칙+임베딩)와 비교한다. 개수만 저장하고 문항은 보여 주지 않는다.
+
+    scripts/eval_routing.py와 같은 문장, 같은 셈법이다. "거절"은 법령 검색으로 센다.
+    """
+    from eval_routing import EVAL, fold, rows
+    from mlx_lm.tuner.utils import linear_to_lora_layers
+
+    from compliance_assistant.routing.router import DECISION, LAW
+
+    sets = {
+        "law": [(r["question"], LAW) for r in rows(EVAL / "law_qa.jsonl")],
+        "law_final": [(r["question"], LAW) for r in rows(EVAL / "law_qa_final.jsonl")],
+        "decision": [(r["question"], DECISION) for r in rows(EVAL / "decision_qa.jsonl")],
+        "model": [(r["text"], r["tool"]) for r in rows(EVAL / "routing.jsonl")],
+    }
+    system, _, gold = read("tool_choice", "valid")
+    names = sorted(set(gold))
+    chosen = json.loads(VALID.read_text(encoding="utf-8"))["tool_choice"]["chosen"]
+    model, tokenizer = load_model()
+    report: dict = {name: {"n": len(items)} for name, items in sets.items()}
+    texts = [t for items in sets.values() for t, _ in items]
+    answers = [(name, a) for name, items in sets.items() for _, a in items]
+    for when in ("before", "after"):
+        if when == "after":
+            linear_to_lora_layers(model, LAYERS, LORA)
+            path = checkpoint("tool_choice", chosen["rate"], chosen["epoch"])
+            model.load_weights(str(path), strict=False)
+        guesses = solve(model, tokenizer, system, texts, names)["limited"]
+        for name in sets:
+            report[name][when] = sum(
+                fold(g) == a for (n, a), g in zip(answers, guesses, strict=True) if n == name
+            )
+    print(json.dumps(report, ensure_ascii=False))
+    save(ROUTER, report)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="LoRA 전후 비교 (이슈 #50)")
-    ap.add_argument("part", choices=["valid", "test"])
-    run_valid() if ap.parse_args().part == "valid" else run_test()
+    ap.add_argument("part", choices=["valid", "test", "router"])
+    {"valid": run_valid, "test": run_test, "router": run_router}[ap.parse_args().part]()
 
 
 if __name__ == "__main__":
